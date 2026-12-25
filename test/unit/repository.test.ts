@@ -35,3 +35,9 @@ it('no page uses client:*, which the security policy of the mentor area blocks',
   const files = globSync('src/**/*.astro').filter((file) => /\sclient:(load|idle|visible|media|only)\b/.test(read(file)));
   expect(files, 'Use <Insel>, see docs/mentor-area.md').toEqual([]);
 });
+
+it('pages and configuration agree whether the website has been launched', () => {
+  const flag = (file: string) => /const BEFORE_LAUNCH: boolean = (true|false);/.exec(read(file))?.[1];
+  expect(flag('cloudflare.config.ts')).toBeDefined();
+  expect(flag('cloudflare.config.ts')).toBe(flag('src/lib/site.ts'));
+});

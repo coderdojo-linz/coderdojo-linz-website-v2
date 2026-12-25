@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
+import { BEFORE_LAUNCH } from '../src/lib/site.ts';
 import { expect, test } from './fixtures';
 
 /** One page per type. */
@@ -100,19 +101,16 @@ test('buttons and menu entries are big enough for a finger', async ({ page, sign
   }
 });
 
-test('the home page shows whole photos, and the buttons reach all of them', async ({ page, isMobile }) => {
-  await page.goto('/');
-  const strip = page.locator('[data-bilder]');
-  const photos = await strip.locator('img').evaluateAll((images) =>
-    images.map((i) => ({
-      shown: i.clientWidth / i.clientHeight,
-      real: Number(i.getAttribute('width')) / Number(i.getAttribute('height')),
-    })),
-  );
-  expect(photos.length).toBeGreaterThan(1);
-  // Phones show all of them as 3:2, which cuts off only a bit on the left and right of the wider ones.
-  for (const { shown, real } of photos) expect(shown).toBeCloseTo(isMobile ? 1.5 : real, 1);
+test('photos fill the width without becoming a thin strip, and the buttons reach all of them', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 700 });
+  for (const path of ['/sponsoring/', '/']) {
+    await page.goto(path);
+    const { width, height } = (await page.locator('main img').first().boundingBox()) ?? { width: 0, height: 1 };
+    expect(width, path).toBeGreaterThan(1900);
+    expect(width / height, `${path} cuts off heads`).toBeLessThan(3.4);
+  }
 
+  const strip = page.locator('[data-bilder]');
   const left = () => strip.evaluate((e) => Math.round(e.scrollLeft));
   const end = await strip.evaluate((e) => e.scrollWidth - e.clientWidth);
   await page.getByRole('button', { name: 'Voriges Bild' }).click();
@@ -140,26 +138,29 @@ test.describe('without JavaScript', () => {
   });
 });
 
-test('the contact form asks Cloudflare only when somebody uses it, and can send twice', async ({ page, foreignHosts }) => {
-  await page.goto('/#contact', { waitUntil: 'networkidle' });
-  expect(foreignHosts).toEqual([]);
-  for (const text of ['Hallo!', 'Noch etwas']) {
+test.describe('contact form', () => {
+  test.skip(BEFORE_LAUNCH, 'The contact form comes with the launch');
+  test('the contact form asks Cloudflare only when somebody uses it, and can send twice', async ({ page, foreignHosts }) => {
+    await page.goto('/#contact', { waitUntil: 'networkidle' });
+    expect(foreignHosts).toEqual([]);
+    for (const text of ['Hallo!', 'Noch etwas']) {
+      await page.getByLabel('E-Mail-Adresse').fill('eltern@example.org');
+      await page.getByLabel('Nachricht', { exact: true }).fill(text);
+      await page.getByRole('button', { name: 'Nachricht senden' }).click();
+      await expect(page.locator('[data-ergebnis]')).toContainText('Danke für deine Nachricht');
+      await expect(page.getByLabel('Nachricht', { exact: true })).toHaveValue('');
+    }
+    expect(new Set(foreignHosts.map((url) => new URL(url).host))).toEqual(new Set(['challenges.cloudflare.com']));
+  });
+  test('the contact form offers the mail address when the spam protection is blocked', async ({ page }) => {
+    await page.route('https://challenges.cloudflare.com/**', (route) => route.abort());
+    await page.goto('/#contact');
     await page.getByLabel('E-Mail-Adresse').fill('eltern@example.org');
-    await page.getByLabel('Nachricht', { exact: true }).fill(text);
+    await page.getByLabel('Nachricht', { exact: true }).fill('Hallo!');
     await page.getByRole('button', { name: 'Nachricht senden' }).click();
-    await expect(page.locator('[data-ergebnis]')).toContainText('Danke für deine Nachricht');
-    await expect(page.getByLabel('Nachricht', { exact: true })).toHaveValue('');
-  }
-  expect(new Set(foreignHosts.map((url) => new URL(url).host))).toEqual(new Set(['challenges.cloudflare.com']));
-});
-test('the contact form offers the mail address when the spam protection is blocked', async ({ page }) => {
-  await page.route('https://challenges.cloudflare.com/**', (route) => route.abort());
-  await page.goto('/#contact');
-  await page.getByLabel('E-Mail-Adresse').fill('eltern@example.org');
-  await page.getByLabel('Nachricht', { exact: true }).fill('Hallo!');
-  await page.getByRole('button', { name: 'Nachricht senden' }).click();
-  await expect(page.locator('[data-ergebnis]')).toContainText('Schreib uns bitte eine E-Mail');
-  await expect(page.getByLabel('Nachricht', { exact: true })).toHaveValue('Hallo!');
+    await expect(page.locator('[data-ergebnis]')).toContainText('Schreib uns bitte eine E-Mail');
+    await expect(page.getByLabel('Nachricht', { exact: true })).toHaveValue('Hallo!');
+  });
 });
 
 test('old addresses, downloads and headers', async ({ request }) => {

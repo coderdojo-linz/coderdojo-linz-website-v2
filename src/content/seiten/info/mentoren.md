@@ -5,7 +5,7 @@ weight: 3
 img: ../bilder/info-mentoren.jpg
 imgposition: 50% 10%
 heroImage: ../bilder/mentor-mit-kindern.jpg
-heroPosition: 50% 50%
+heroPosition: 50% 35%
 heroDescription: CoderDojo Mentoren helfen den Kindern und Jugendlichen
 aliases:
   - /infos/mentoren.html

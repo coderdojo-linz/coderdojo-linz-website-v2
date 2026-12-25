@@ -2,6 +2,10 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
+# Search engines must not list copies of the website. src/middleware.ts does the same for pages of the Worker.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex
+
 # Tutorials tell kids to load pictures and scripts from here into online editors.
 /uebungsanleitungen/*
   Access-Control-Allow-Origin: *

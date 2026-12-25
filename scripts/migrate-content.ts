@@ -84,9 +84,9 @@ const FIXES: Record<string, [string | RegExp, string][]> = {
   ],
   'info/kinder-und-jugendliche.md': [['Termine</a></p></p>', 'Termine</a></p>']],
   'info/schulen.md': [['imgposition: "50% 20%"', 'imgposition: "50% 50%"']],
-  'sponsoring.md': [['heroImagePosition: "50% 75%"', 'heroImagePosition: "50% 45%"']],
+  'sponsoring.md': [['heroImagePosition: "50% 75%"', 'heroImagePosition: "50% 30%"']],
   'linz-codes/_index.md': [
-    ["heroImagePosition: '100% 100%'", "heroImagePosition: '50% 30%'"],
+    ["heroImagePosition: '100% 100%'", "heroImagePosition: '50% 45%'"],
     ['<div id="linz-codes-header"></div>\n\n', ''],
     ['<div id="sponsored-by"></div>\n\n', ''],
     ['<div class="timetable"></div>\n\n', ''],
@@ -462,7 +462,7 @@ function migratePages() {
       convertBody(body, file, folder),
     );
   }
-  for (const name of ['mentoren.jpg', 'uni-linz.jpg', 'roboter.jpg', 'ars-electronica-festival.jpg']) image(name);
+  for (const name of ['mentoren.jpg', 'uni-linz.jpg', 'roboter.jpg']) image(name);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -533,11 +533,11 @@ function useNewPhotos() {
   change('seiten/info/mentoren.md', 'mentor-mit-kindern.jpg', 'seiten/bilder', [
     [/^imgposition: .*$/m, 'imgposition: 50% 10%'],
     [/^heroImage: .*$/m, 'heroImage: ../bilder/mentor-mit-kindern.jpg'],
-    [/^heroPosition: .*$/m, 'heroPosition: 50% 50%'],
+    [/^heroPosition: .*$/m, 'heroPosition: 50% 35%'],
   ]);
   change('seiten/info/kinder-und-jugendliche.md', 'am-loettisch.jpg', 'seiten/bilder', [
     [/^heroImage: .*$/m, 'heroImage: ../bilder/am-loettisch.jpg'],
-    [/^heroPosition: .*$/m, 'heroPosition: 50% 30%'],
+    [/^heroPosition: .*$/m, 'heroPosition: 50% 15%'],
     [/^heroDescription: .*$/m, 'heroDescription: Gemeinsam löten und basteln'],
   ]);
   change('seiten/info/kinder-und-jugendliche.md', 'zu-zweit-am-laptop.jpg', 'seiten/bilder', [

@@ -5,6 +5,7 @@ import '../styles/global.css';
 import favicon from '../assets/favicon.ico?url';
 import logo from '../assets/logo-linz.png';
 import Insel from '../components/Insel.astro';
+import Vorschau from '../components/Vorschau.astro';
 import { PUBLIC_URL } from '../lib/config';
 
 interface Props {
@@ -62,6 +63,7 @@ const links = [
         )
       }
     </header>
+    <Vorschau />
     <main id="inhalt" class="container-page max-w-3xl grow py-5 sm:py-8">
       <noscript><p class="border-l-8 border-danger bg-surface-muted px-4 py-3">Zum Antworten und Bearbeiten braucht der Mentorenbereich JavaScript.</p></noscript>
       <slot />

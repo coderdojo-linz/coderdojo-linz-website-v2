@@ -1,10 +1,38 @@
 # Betrieb
 
-Diese erste Fassung läuft nur lokal. Dieses Dokument beschreibt, was dafür eingestellt werden kann. Veröffentlichung, Umstellung der Adresse und Sicherungen stehen in den Abschnitten 10 und 11 der [Spezifikation](../specs/2026-12-25-tech-redesign.md) und kommen hierher, sobald sie ausprobiert sind.
+Es gibt genau eine Umgebung auf Cloudflare, die Produktion: https://coderdojo-linz.coderdojo-net.workers.dev. Entwickelt und getestet wird lokal. Das Konto hat seit 25. Dezember 2026 den bezahlten Workers-Plan (5 Dollar im Monat), weil eine Anmeldung mehr Rechenzeit braucht, als der kostenlose Plan erlaubt. Bis zur [Umstellung der Adresse](#umstellung-auf-linzcoderdojonet) bleibt die alte Website unter https://linz.coderdojo.net, und die neue bittet Suchmaschinen, sie nicht aufzunehmen.
+
+## Von der Änderung zur Produktion
+
+1. Jede Änderung kommt als Pull Request. GitHub prüft Texte, Code, den fertigen Build und die Website im Browser.
+2. Nach dem Merge laufen dieselben Prüfungen noch einmal auf `main`.
+3. Sind sie grün, bringt GitHub neue Migrationen in die Datenbank, veröffentlicht den geprüften Build und ruft drei Seiten zur Kontrolle auf. Sind sie rot, bleibt die Produktion, wie sie war. Dann hilft ein weiterer Pull Request.
+
+Keine Prüfung berührt die echte Datenbank:
+
+| Wo                | Datenbank                                                                      |
+| ----------------- | ------------------------------------------------------------------------------ |
+| Lokal entwickeln  | Simulation in einer Datei unter `.cloudflare/state`, gefüllt mit Beispieldaten |
+| Tests, lokal      | eigene Simulationen, bei jedem Test neu gefüllt                                |
+| Prüfung in GitHub | dieselben Simulationen auf dem Rechner von GitHub. Sie verschwinden mit ihm    |
+| Produktion        | die echte Datenbank `coderdojo-linz` in der EU. Tests haben keinen Zugang      |
+
+**Etwas ist kaputt?** Den Pull Request auf GitHub mit „Revert“ zurücknehmen und mergen. Eilt es, geht es sofort im Cloudflare-Dashboard: Worker `coderdojo-linz`, „Deployments“, ältere Version, „Rollback“. Beides nimmt keine Änderung an der Datenbank zurück.
+
+**Daten sind weg?** D1 kann [jede Minute der letzten 30 Tage](https://developers.cloudflare.com/d1/reference/time-travel/) wiederherstellen. Das ersetzt die ganze Datenbank, auch alles, was seither eingetragen wurde: `npx cf d1 time-travel --help`.
+
+### Zugang von GitHub zu Cloudflare
+
+Nur der Schritt nach dem Merge hat Zugang. Er steht auf GitHub unter Settings, Environments, `production`, und gilt nur für `main`:
+
+- Geheimnis `CLOUDFLARE_API_TOKEN`: ein Token des Kontos, das Worker bearbeiten und D1 ändern darf. Kein Recht für DNS.
+- Variable `CLOUDFLARE_ACCOUNT_ID`: die Nummer des Cloudflare-Kontos.
 
 ## Einstellungen
 
 Lokal stehen alle Einstellungen in `.dev.vars`. Die Datei entsteht mit `npm run setup` und kommt nie ins Repository.
+
+Die Werte der Produktion liegen als Geheimnisse beim Worker. Eine Veröffentlichung ändert sie nicht. Einen einzelnen Wert ändert man im Cloudflare-Dashboard: Worker `coderdojo-linz`, „Settings“, „Variables and Secrets“. Eine Änderung wirkt sofort.
 
 | Einstellung                                  | Bedeutung                                                                                 |
 | -------------------------------------------- | ----------------------------------------------------------------------------------------- |
@@ -15,9 +43,23 @@ Lokal stehen alle Einstellungen in `.dev.vars`. Die Datei entsteht mit `npm run 
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Schlüssel für den Spamschutz im Kontaktformular                                           |
 | `…_CLIENT_ID`, `…_CLIENT_SECRET`             | Zugangsdaten je Anbieter. Ist die `ID` leer, erscheint der Anbieter nicht                 |
 
+## Vor der Umstellung
+
+- Website und Mentorenbereich teilen sich noch eine Adresse. Alte Skripte in den Übungsanleitungen könnten deshalb im Namen angemeldeter Personen handeln. **Bitte noch keine echten Mentorendaten eintragen**, außer den Konten der Personen, die testen.
+- Das Kontaktformular ist ausgeschaltet, weil der Versand Einträge im DNS braucht. Wer daran arbeitet, setzt `BEFORE_LAUNCH` lokal auf `false`, in `src/lib/site.ts` und `cloudflare.config.ts`.
+
+## Umstellung auf linz.coderdojo.net
+
+Der Ablauf steht in Abschnitt 11 der [Spezifikation](../specs/2026-12-25-tech-redesign.md). Dazu kommt:
+
+1. Bei Entra, Google und GitHub die Rücksprungadresse des Mentorenbereichs **zusätzlich** eintragen. Alle drei erlauben mehrere, neue Registrierungen braucht es nicht. Personen und Rollen bleiben erhalten.
+2. `SITE_URL` und `BETTER_AUTH_URL` beim Worker ändern. Danach müssen sich alle neu anmelden.
+3. Das [Kontaktformular](#kontaktformular) einrichten.
+4. `BEFORE_LAUNCH` an beiden Stellen und `PRODUCTION_URL` in `scripts/lib/production.ts` ändern.
+
 ## Echte Anmeldung einrichten
 
-Jeder Anbieter braucht eine Registrierung mit einer Rücksprungadresse. Lokal beginnt sie mit `http://localhost:4321`, später mit der Adresse des Mentorenbereichs.
+Jeder Anbieter braucht eine Registrierung mit einer Rücksprungadresse. Lokal beginnt sie mit `http://localhost:4321`, in der Produktion mit `https://coderdojo-linz.coderdojo-net.workers.dev`.
 
 | Anbieter                | Wo                                                      | Rücksprungadresse              |
 | ----------------------- | ------------------------------------------------------- | ------------------------------ |
@@ -32,7 +74,7 @@ Für das Vereinskonto gibt es im Tenant des Vereins:
 - die Sicherheitsgruppe **CoderDojo Linz Mentors**. Wer Mitglied ist, kann sich anmelden. Andere Dojos teilen sich den Tenant, deshalb gehören nur Linzer Mentorinnen und Mentoren hinein.
 - die App-Registrierung **CoderDojo Linz Website (lokal)**. Sie erlaubt nur `http://localhost:4321`, deshalb klappt die Anmeldung nicht über die Netzwerkadresse des Entwicklungsrechners. Das Geheimnis läuft am 25. Dezember 2027 ab.
 
-Die echte Website bekommt bei der Veröffentlichung eine eigene Registrierung mit eigenem Geheimnis und derselben Gruppe.
+- die App-Registrierung **CoderDojo Linz Website** für die Produktion, mit derselben Gruppe. Ihr Geheimnis läuft am 25. Dezember 2027 ab.
 
 Wer das mit der Azure CLI verwaltet, braucht für den Vereins-Tenant ein eigenes Profil. Ohne die Variable arbeitet `az` mit der sonstigen Anmeldung des Rechners:
 

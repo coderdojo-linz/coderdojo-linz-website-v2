@@ -26,8 +26,9 @@ export const onRequest: MiddlewareHandler = async (context, next) => {
   headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   // Nothing the Worker renders may be stored by a cache, redirects included.
   headers.set('Cache-Control', 'private, no-store');
+  // The same rule for static files is in public/_headers.
+  if (isMentorPage || context.url.hostname.endsWith('.workers.dev')) headers.set('X-Robots-Tag', 'noindex');
   if (isMentorPage) {
-    headers.set('X-Robots-Tag', 'noindex');
     // The development server needs inline scripts.
     if (!import.meta.env.DEV) headers.set('Content-Security-Policy', CONTENT_SECURITY_POLICY);
   }

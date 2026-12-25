@@ -3,6 +3,7 @@ dist/
 .astro/
 .cloudflare/
 .dev.vars
+.secrets.*
 .dev.vars.*
 !.dev.vars.example
 test-results/

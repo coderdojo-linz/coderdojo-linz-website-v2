@@ -9,10 +9,11 @@ const [source] = process.argv.slice(2);
 if (!source) throw new Error('Aufruf: node scripts/add-photos.ts <Ordner mit den Originalen>');
 const target = 'src/assets/fotos';
 const PHOTOS = {
-  '7618_32.JPG': 'gemeinsam-programmieren.jpg',
   '7618_28.JPG': 'mentor-mit-kindern.jpg',
   '7743_008.JPG': 'am-loettisch.jpg',
   '7743_011.JPG': 'zu-zweit-am-laptop.jpg',
+  'PXL_20250904_094605076.jpg': 'ars-electronica-festival.jpg',
+  'PXL_20250904_094746759.jpg': 'gemeinsam-am-laptop.jpg',
   '7743_012.JPG': 'geloetetes-polizeiauto.jpg',
 };
 

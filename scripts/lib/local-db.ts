@@ -1,8 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { globSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-
-const DATABASE_ID = '5f0c6d1e-1d57-4b0e-9a55-3f2b6c1d8e90';
+import { DATABASE_ID } from './production.ts';
 
 /** Opens the simulated database that `astro dev` uses. */
 export function findLocalDb(state = '.cloudflare/state'): DatabaseSync {
