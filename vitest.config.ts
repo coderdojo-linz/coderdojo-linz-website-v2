@@ -26,11 +26,7 @@ export default defineConfig(async () => ({
           cloudflareTest({
             config: true,
             main: './test/worker/empty.ts',
-            miniflare: {
-              bindings: { ...bindings, TEST_MIGRATIONS: await readD1Migrations('./migrations') },
-              // Part of cloudflare.config.ts only after the launch, but the contact form is always tested.
-              email: { send_email: [{ name: 'CONTACT_MAIL' }] },
-            },
+            miniflare: { bindings: { ...bindings, TEST_MIGRATIONS: await readD1Migrations('./migrations') } },
           }),
         ],
         test: { name: 'worker', include: ['test/worker/**/*.test.ts'], setupFiles: ['./test/worker/setup.ts'] },

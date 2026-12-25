@@ -46,7 +46,6 @@ Die Werte der Produktion liegen als Geheimnisse beim Worker. Eine Veröffentlich
 ## Vor der Umstellung
 
 - Website und Mentorenbereich teilen sich noch eine Adresse. Alte Skripte in den Übungsanleitungen könnten deshalb im Namen angemeldeter Personen handeln. **Bitte noch keine echten Mentorendaten eintragen**, außer den Konten der Personen, die testen.
-- Das Kontaktformular ist ausgeschaltet, weil der Versand Einträge im DNS braucht. Wer daran arbeitet, setzt `BEFORE_LAUNCH` lokal auf `false`, in `src/lib/site.ts` und `cloudflare.config.ts`.
 
 ## Umstellung auf linz.coderdojo.net
 
@@ -54,8 +53,7 @@ Der Ablauf steht in Abschnitt 11 der [Spezifikation](../specs/2026-12-25-tech-re
 
 1. Bei Entra, Google und GitHub die Rücksprungadresse des Mentorenbereichs **zusätzlich** eintragen. Alle drei erlauben mehrere, neue Registrierungen braucht es nicht. Personen und Rollen bleiben erhalten.
 2. `SITE_URL` und `BETTER_AUTH_URL` beim Worker ändern. Danach müssen sich alle neu anmelden.
-3. Das [Kontaktformular](#kontaktformular) einrichten.
-4. `BEFORE_LAUNCH` an beiden Stellen und `PRODUCTION_URL` in `scripts/lib/production.ts` ändern.
+3. `BEFORE_LAUNCH` an beiden Stellen und `PRODUCTION_URL` in `scripts/lib/production.ts` ändern.
 
 ## Echte Anmeldung einrichten
 
@@ -83,22 +81,22 @@ export AZURE_CONFIG_DIR=~/.azure-coderdojo
 az login --tenant codingclublinz.onmicrosoft.com --allow-no-subscriptions
 ```
 
-Ein neues Geheimnis erzeugt `az ad app credential reset --id <ENTRA_CLIENT_ID> --append --years 1`. Es gehört nur in `.dev.vars`.
+Ein neues Geheimnis erzeugt `az ad app credential reset --id <ENTRA_CLIENT_ID> --append --years 1`. Es gehört nur in `.dev.vars` oder zu den Geheimnissen des Workers.
 
-Für Google gibt es das Projekt **CoderDojo Linz Mentors Local** (`coderdojo-linz-mentors-local`). Der Client darin erlaubt nur `http://localhost:4321`. Die Einstellungen stehen in der Google Cloud Console unter „Google Auth Platform“:
+Für Google gibt es das Projekt **CoderDojo Linz Mentors Local** (`coderdojo-linz-mentors-local`). Es enthält zwei Clients: einen für `http://localhost:4321` und einen für die Produktion. Die Einstellungen stehen in der Google Cloud Console unter „Google Auth Platform“:
 
 - Zielgruppe **Extern**. „Intern“ ließe nur Konten der eigenen Google-Organisation zu.
-- Status **Testing** genügt lokal. Eine Liste von Testpersonen braucht es nicht, weil die Website nur Name, E-Mail-Adresse und Profil abfragt ([Hilfe von Google](https://support.google.com/cloud/answer/15549945)).
-- Google zeigt das Geheimnis nur beim Anlegen. Ist es verloren, erzeugt man beim Client ein neues. Es gehört nur in `.dev.vars`.
+- Status **Testing** genügt, auch für die Produktion. Eine Liste von Testpersonen braucht es nicht, weil die Website nur Name, E-Mail-Adresse und Profil abfragt ([Hilfe von Google](https://support.google.com/cloud/answer/15549945)).
+- Google zeigt das Geheimnis nur beim Anlegen. Ist es verloren, erzeugt man beim Client ein neues. Es gehört nur in `.dev.vars` oder zu den Geheimnissen des Workers.
 - Google löscht Clients, die sechs Monate lang niemand benutzt ([Hilfe von Google](https://support.google.com/cloud/answer/15549257)).
 
-Für GitHub gibt es in der Organisation **coderdojo-linz** die OAuth App **CoderDojo Linz Website (lokal)** ([OAuth Apps der Organisation](https://github.com/organizations/coderdojo-linz/settings/applications)). Verwalten können sie die Owner der Organisation:
+Für GitHub gibt es in der Organisation **coderdojo-linz** zwei OAuth Apps, eine lokale mit dem Namen **CoderDojo Linz Website (lokal)** und eine für die Produktion ([OAuth Apps der Organisation](https://github.com/organizations/coderdojo-linz/settings/applications)). Verwalten können sie die Owner der Organisation:
 
-- Als Rücksprungadresse ist nur `http://localhost:4321/api/auth/callback/github` eingetragen. „Device Flow“ bleibt aus.
+- Jede hat nur ihre eigene Rücksprungadresse, lokal `http://localhost:4321/api/auth/callback/github`. „Device Flow“ bleibt aus.
 - „Expire user access tokens“ darf an sein. Die Website verwendet das Token nur im Moment der Anmeldung und speichert es nicht.
-- GitHub zeigt das Geheimnis nur beim Anlegen. Ist es verloren, erzeugt man ein neues und löscht das alte. Es gehört nur in `.dev.vars`.
+- GitHub zeigt das Geheimnis nur beim Anlegen. Ist es verloren, erzeugt man ein neues und löscht das alte. Es gehört nur in `.dev.vars` oder zu den Geheimnissen des Workers.
 
-Mit dem Vereinskonto, mit Google und mit GitHub (beide samt Einladung) ist die Anmeldung lokal ausprobiert. Offen ist ein Vereinskonto außerhalb der Gruppe, das abgelehnt werden muss. Die Tests spielen die Antworten der Anbieter nach.
+Mit dem Vereinskonto, mit Google und mit GitHub (beide samt Einladung) ist die Anmeldung lokal und in der Produktion ausprobiert. Offen ist ein Vereinskonto außerhalb der Gruppe, das abgelehnt werden muss. Die Tests spielen die Antworten der Anbieter nach.
 
 ## Die erste Person mit der Rolle Organisation
 
@@ -127,15 +125,14 @@ Das Skript ändert keine Datenbank. Lies `import.sql` durch, bevor du es ausfüh
 
 ## Kontaktformular
 
-Lokal wird keine Nachricht verschickt. Die Simulation legt sie als Datei ab und schreibt den Pfad in die Ausgabe von `npm run dev`. Für den Betrieb muss die Empfängeradresse einmal bei Cloudflare bestätigt und die Absender-Domain `web.linz.coderdojo.net` eingerichtet werden. Bitte nie `coderdojo.net` oder `linz.coderdojo.net` dafür registrieren, siehe Spezifikation, Abschnitt 10.
+Lokal wird keine Nachricht verschickt. Die Simulation legt sie als Datei ab und schreibt den Pfad in die Ausgabe von `npm run dev`. In der Produktion verschickt Cloudflare die Mail, von `formular@web.linz.coderdojo.net` an info@linz.coderdojo.net. Wer antwortet, schreibt direkt an die Person aus dem Formular. Dafür ist bei Cloudflare unter „Email Service“ eingerichtet:
+
+- `web.linz.coderdojo.net` als Domain zum Senden. Alle DNS-Einträge dafür liegen unterhalb dieses Namens. Bitte nie `coderdojo.net` oder `linz.coderdojo.net` dafür registrieren: Der DMARC-Eintrag, der dabei entsteht, könnte die Mails anderer Dojos treffen.
+- info@linz.coderdojo.net als bestätigte Zieladresse. Nur dorthin darf die Website schreiben.
 
 Cloudflare Turnstile schützt das Formular vor Spam. Lokal sind öffentliche Testschlüssel eingetragen, die immer zustimmen. Zum Ausprobieren gibt es [weitere Testschlüssel](https://developers.cloudflare.com/turnstile/troubleshooting/testing/), zum Beispiel `3x00000000000000000000FF` als `TURNSTILE_SITE_KEY` für das Kästchen zum Anklicken. Fehlen die beiden Einträge in `.dev.vars`, ergänzt sie `npm run setup`.
 
-Für den Betrieb braucht es ein eigenes Widget im Cloudflare-Konto, mit dem Modus „Managed“ und nur dem Hostnamen `linz.coderdojo.net`. Dieser Befehl legt es an und gibt beide Schlüssel aus:
-
-```
-npx cf turnstile widgets create --name "Kontaktformular" --domains linz.coderdojo.net --widget-mode managed
-```
+Für die Produktion gibt es im Cloudflare-Konto unter „Turnstile“ das Widget **Kontaktformular** im Modus „Managed“. Es gilt für `linz.coderdojo.net` und `coderdojo-linz.coderdojo-net.workers.dev`. Seine beiden Schlüssel liegen als Geheimnisse beim Worker.
 
 ## Aufräumen
 

@@ -18,13 +18,11 @@ export default defineConfig({
     triggers: [triggers.scheduled({ schedule: '0 3 * * *' })],
     env: {
       DB: bindings.d1({ id: DATABASE_ID, name: 'coderdojo-linz', jurisdiction: 'eu' }),
-      // The address must first be confirmed at Cloudflare, see docs/betrieb.md.
-      CONTACT_MAIL:
-        !BEFORE_LAUNCH &&
-        bindings.sendEmail({
-          destinationAddress: 'info@linz.coderdojo.net',
-          allowedSenderAddresses: ['formular@web.linz.coderdojo.net'],
-        }),
+      // Simulated locally. Both addresses are registered at Cloudflare, see docs/betrieb.md.
+      CONTACT_MAIL: bindings.sendEmail({
+        destinationAddress: 'info@linz.coderdojo.net',
+        allowedSenderAddresses: ['formular@web.linz.coderdojo.net'],
+      }),
       // Spam protection of the contact form. Locally Cloudflare's public test keys.
       TURNSTILE_SITE_KEY: bindings.secret(),
       TURNSTILE_SECRET_KEY: bindings.secret(),
