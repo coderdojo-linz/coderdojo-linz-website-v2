@@ -19,7 +19,7 @@ Alle Bilder werden als Kostüme in einer Figur zusammengefasst.
 1. :::bild
    ![Figur löschen](img/figur-loeschen.png)
 
-   Lösche als erstes die Figur Scratchy mit dem Namen *Sprite1* indem du auf das blaue X klickst oder mit der rechten Maustaste darauf klickst.
+   Lösche als erstes die Figur Scratchy mit dem Namen *Sprite1* indem du auf das Symbol mit dem Mülleimer klickst oder mit der rechten Maustaste darauf klickst.
    Im angezeigten Menü kannst du Scratchy löschen.
    :::
 
@@ -28,15 +28,15 @@ Alle Bilder werden als Kostüme in einer Figur zusammengefasst.
 
    Die Karte besteht aus zwei Kostümen: der Vorder- und der Rückseite. Die Rückseite ist grau und zeigt das Scratch Logo. Die Vorderseite ist weiß. Auf dieser werden später die Bilder angezeigt.
    Achte darauf, dass die Karte eine Breite von ca 60 und eine Höhe von ca 80 hat.<br/><br/>
-   Vergiss nicht beide Kostüme mit dem Fadenkreuz zu zentrieren.
+   Vergiss nicht, beide Kostüme zu zentrieren: Schiebe sie so, dass ihre Mitte auf dem kleinen Kreuz in der Mitte der Malfläche liegt.
    :::
 
 3. :::bild
    ![Karte hinzufügen](img/figur-bilder.png)
 
-   Die Figur Bilder besteht aus acht Kostümen, nämlich den acht verschiedenen Bilder, die auf den Karten angezeigt werden sollen. Wähle acht Bilder aus oder zeichne selber welche.
+   Die Figur Bilder besteht aus acht Kostümen, nämlich den acht verschiedenen Bildern, die auf den Karten angezeigt werden sollen. Wähle acht Bilder aus oder zeichne selber welche.
    Die Bilder müssen kleiner als die Karte sein, sonst würden sie nachher über den Rand der Karte hinausschauen.<br/><br/>
-   Vergiss nicht alle Kostüme mit dem Fadenkreuz zu zentrieren.
+   Vergiss nicht, auch hier alle Kostüme in die Mitte der Malfläche zu schieben.
    :::
 
 ## Daten anlegen
@@ -98,14 +98,14 @@ In diesem Spiel werden eine ganze Menge an Daten benötigt. Sie werden später i
 
    Nun muss bei jeder Karte auch ein Bild platziert werden. Die Bilder dürfen aber nicht einfacher nacheinander positioniert werden, sondern sie müssen per Zufallszahl verteilt werden.
 
-   Es werden 16 Klone erstellt - zwei für jedes Kostüm. Die Klone werden zufällig an den 16 Position angeordnet. Die Liste "Karten" hilft uns dabei zu erkennen,
+   Es werden 16 Klone erstellt - zwei für jedes Kostüm. Die Klone werden zufällig an den 16 Positionen angeordnet. Die Liste "Karten" hilft uns dabei zu erkennen,
    an welcher Position bereits ein Bild liegt.
    :::
 
 1. :::bild{breite=8}
    ![Bild anzeigen](img/bild-anzeigen.png)
 
-   Wird eine Karte angeklickt, schickt sie die Nachricht "KarteAngeklickt". Es muss dann überprüft werden, welcher Klon des Bilder davon betroffen ist.<br/><br/>
+   Wird eine Karte angeklickt, schickt sie die Nachricht "KarteAngeklickt". Es muss dann überprüft werden, welcher Klon der Bilder davon betroffen ist.<br/><br/>
    Handelt es sich um die erste angeklickte Karte, wird ihre Kostümnummer gespeichert.
 
    Ist dies die zweite angeklickte Karte, dann muss geprüft werden, ob die Kostümnummer gleich ist, wie bei der ersten Karte. Wenn ja, dann wurde ein Paar gefunden und die Karten können gelöscht werden.
