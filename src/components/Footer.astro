@@ -2,6 +2,7 @@
 import { CLUB, CONTACT_EMAIL } from '../lib/site';
 
 // Tall enough for a finger on phones. From sm on, three lines are as high as the logo, so that the columns line up.
+// The link to /datenschutz/ is left out until the text is finished. It has to come back before the website goes live.
 const line = 'inline-flex min-h-11 items-center text-white sm:min-h-6';
 ---
 
@@ -12,9 +13,8 @@ const line = 'inline-flex min-h-11 items-center text-white sm:min-h-6';
       {CLUB.name}<br />{CLUB.street}, {CLUB.town}<br />
       <a href={`mailto:${CONTACT_EMAIL}`} class={line}>{CONTACT_EMAIL}</a>
     </address>
-    <ul class="flex flex-wrap justify-center gap-x-6 sm:flex-col sm:justify-self-end">
+    <ul class="flex flex-wrap justify-center gap-x-6 sm:flex-col sm:self-start sm:justify-self-end">
       <li class="sm:flex"><a href="/impressum/" class={line}>Impressum</a></li>
-      <li class="sm:flex"><a href="/datenschutz/" class={line}>Datenschutz</a></li>
       <li class="sm:flex"><a href="/mentoren-bereich" class={line}>Für Mentoren</a></li>
     </ul>
   </div>
