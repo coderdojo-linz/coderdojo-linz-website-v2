@@ -2,6 +2,8 @@ import { env } from 'cloudflare:workers';
 
 export { env, waitUntil } from 'cloudflare:workers';
 
+/** Missing before the launch, see BEFORE_LAUNCH in src/lib/site.ts. */
+export const CONTACT_MAIL = (env as { CONTACT_MAIL?: SendEmail }).CONTACT_MAIL;
 export const PUBLIC_URL = env.SITE_URL;
 export const MENTOR_URL = env.BETTER_AUTH_URL;
 /** On a developer's machine one address serves both parts, whatever port or host name is used. */

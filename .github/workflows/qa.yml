@@ -1,0 +1,93 @@
+# Every pull request gets all checks. After the merge they run again, and only if they pass, the tested build goes into
+# production. The checks need no account and no secret: the database is simulated inside the runner. See docs/deployment.md.
+name: QA and deployment
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# On main one run after the other, so that two merges cannot mix their database changes.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CF_SEND_TELEMETRY: "false"
+  ASTRO_TELEMETRY_DISABLED: "1"
+
+jobs:
+  qa:
+    name: QA
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run check:content
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: # converted pictures
+          path: node_modules/.astro/assets
+          key: pictures-${{ hashFiles('package-lock.json', 'src/**/*.jpg', 'src/**/*.jpeg', 'src/**/*.png', 'src/**/*.webp') }}
+          restore-keys: pictures-
+      - run: npm run build
+      - run: npm run check:build
+      - run: npx cf deploy --prebuilt --dry-run
+      - run: npm run setup # settings for the browser tests
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run e2e
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-tests
+          path: test-results
+          if-no-files-found: ignore
+          retention-days: 7
+      - if: github.event_name == 'push'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: build
+          path: .cloudflare/output
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 0 # mostly pictures
+          retention-days: 1
+
+  deploy:
+    name: Production
+    if: github.event_name == 'push'
+    needs: qa
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://coderdojo-linz.coderdojo-net.workers.dev
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: build
+          path: .cloudflare/output
+      - run: npm run deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}

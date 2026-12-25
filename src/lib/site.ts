@@ -1,5 +1,8 @@
-/** A public trial copy, built with `--mode prototype`. It says so on every page and has no contact form. */
-export const IS_PROTOTYPE = import.meta.env.MODE === 'prototype';
+/**
+ * linz.coderdojo.net still shows the old website. Until the address moves, every page says so, search engines stay out,
+ * and there is no contact form, because sending mail needs DNS records. To work on the form, set this to false locally.
+ */
+export const BEFORE_LAUNCH: boolean = true;
 export const SITE_NAME = 'CoderDojo Linz';
 export const CONTACT_EMAIL = 'info@linz.coderdojo.net';
 /** Impressum, privacy page and footer. The bank details are in the block `::bankverbindung` on the sponsoring page. */

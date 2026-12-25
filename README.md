@@ -24,6 +24,8 @@ To start over with fresh example data: stop the server, delete the folder `.clou
 
 ## Checks
 
+Every change goes through a pull request. GitHub runs all checks there, runs them again after the merge, and then puts the website into production.
+
 | Command                           | What it does                                                                   |
 | --------------------------------- | ------------------------------------------------------------------------------ |
 | `npm run check:content`           | Missing pictures and links, picture sizes, GPS positions, with German messages |

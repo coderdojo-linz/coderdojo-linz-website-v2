@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { env } from './config';
+import { CONTACT_MAIL, env } from './config';
 import { db, newId, schema } from './db';
 import { ApiError } from './errors';
 import { CONTACT_EMAIL } from './site';
@@ -44,8 +44,8 @@ export interface ContactMessage {
 
 /** One confirmed club address receives the messages. The visitor is the reply address, never the sender. */
 export async function sendContact(message: ContactMessage) {
-  if (!env.CONTACT_MAIL) throw new ApiError('not_found', 'Das Kontaktformular ist hier ausgeschaltet. Bitte schreib uns eine E-Mail.');
-  await env.CONTACT_MAIL.send({
+  if (!CONTACT_MAIL) throw new ApiError('not_found', 'Das Kontaktformular ist hier ausgeschaltet. Bitte schreib uns eine E-Mail.');
+  await CONTACT_MAIL.send({
     from: { email: 'formular@web.linz.coderdojo.net', name: 'CoderDojo Linz Website' },
     to: CONTACT_EMAIL,
     replyTo: message.email,

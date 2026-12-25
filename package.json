@@ -10,7 +10,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy:prototype": "astro build --mode prototype && cf deploy --prebuilt --mode prototype --secrets-file .dev.vars.prototype --profile prototype",
+    "deploy": "node scripts/deploy.ts",
     "typecheck": "cf workers types && astro sync && tsc --noEmit --runExternalCode",
     "check:content": "node scripts/check-content.ts",
     "check:build": "node scripts/check-build.ts",

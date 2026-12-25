@@ -16,7 +16,7 @@ npm run check:build
 npm run e2e                   # one part: npm run e2e -- --project phone e2e/pages.spec.ts
 ```
 
-There is no CI yet. Before a commit, run lint, typecheck and test, and the rest for everything visitors or authors would notice.
+Every change goes through a pull request. GitHub runs all of this there and again after the merge, then deploys to production. Before a commit, run lint, typecheck and test, and the rest for everything visitors or authors would notice.
 
 ## Architecture
 
@@ -56,9 +56,10 @@ Read the file for the area before you change it.
 - [docs/mentor-area.md](docs/mentor-area.md): React without inline scripts, forms
 - [docs/content.md](docs/content.md): Markdown, old addresses, pictures
 - [docs/design.md](docs/design.md): phones, language, privacy of visitors
+- [docs/deployment.md](docs/deployment.md): from the pull request to production, what may use the real database
 - [docs/testing.md](docs/testing.md): what to test where, local tools
 
-For people, in German: [writing content](docs/inhalte-schreiben.md) and [operations](docs/betrieb.md). Update them when you change what they describe. The [spec](specs/2026-12-25-tech-redesign.md) explains the original decisions and the planned deployment. It is not kept up to date; code and docs win.
+For people, in German: [writing content](docs/inhalte-schreiben.md) and [operations](docs/betrieb.md). Update them when you change what they describe. The [spec](specs/2026-12-25-tech-redesign.md) explains the original decisions. It is not kept up to date; code and docs win.
 
 ## Where knowledge belongs
 
