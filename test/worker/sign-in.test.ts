@@ -165,6 +165,10 @@ describe('private accounts', () => {
     expect(await count('user', "id <> 'user-organizer'")).toBe(1);
     expect(await count('user', 'image IS NOT NULL'), 'no profile picture').toBe(0);
   });
+  it('github is asked only for the email address and lets people choose the account', async () => {
+    const { authorize } = await signInWith('github', { id: '1', email: 'a@example.org' });
+    expect(Object.fromEntries(authorize.searchParams)).toMatchObject({ scope: 'user:email', prompt: 'select_account' });
+  });
   it('microsoft-personal works without an email address', async () => {
     await addPerson('nora');
     expect((await signInWith('microsoft-personal', { id: '4711' }, await invite('nora'))).error).toBeNull();

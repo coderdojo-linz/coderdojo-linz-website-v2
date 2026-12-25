@@ -118,7 +118,15 @@ export const authOptions = {
         prompt: 'select_account',
       },
     }),
-    ...(env.GITHUB_CLIENT_ID && { github: { clientId: env.GITHUB_CLIENT_ID, clientSecret: env.GITHUB_CLIENT_SECRET } }),
+    ...(env.GITHUB_CLIENT_ID && {
+      github: {
+        clientId: env.GITHUB_CLIENT_ID,
+        clientSecret: env.GITHUB_CLIENT_SECRET,
+        disableDefaultScope: true, // the default also asks for private profile data
+        scope: ['user:email'],
+        prompt: 'select_account',
+      },
+    }),
   },
   plugins: [
     genericOAuth({
