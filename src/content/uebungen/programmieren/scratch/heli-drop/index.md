@@ -41,12 +41,12 @@ Damit wir auch das Ende des Spiels korrekt darstellen, duplizieren wir einfach d
 
 Neben den beiden Spiel-relevanten Informationen, die auch sichtbar sind:
 
-1. **Punke**
+1. **Punkte**
 1. **Zeit**
 
 benötigen wir noch 2 Variablen, die für den Spielablauf wichtig sind:
 
-1. **Aktuelle Kisten** - wie viele Kisten sind noch am Spielfeld
+1. **AktuelleKisten** - wie viele Kisten sind noch am Spielfeld
 1. **HeliHatKiste** - zeigt uns, ob der Helikopter gerade eine Kiste trägt
 :::
 
@@ -87,7 +87,7 @@ Der Helikopter sollte während des Fluges natürlich die Rotorblätter drehen. E
 
 Das Ereignis **&lt;&lt;neue kisten&gt;&gt;** wird gesendet, wenn ein neues Level beginnt. Dazu setzen wir den Helikopter auf seine Startposition am rechten Rand.
 
-**&lt;&lt;gefangen&gt;&gt;** wird gesendet, wenn eine Kiste bemerkt, dass Sie vom Helikopter berührt wird und damit aufgehoben wird. Damit der Heli sie nicht gleich wieder fallen lässt, lassen wir den Helikopter ein bisschen nach oben gehen, sodass die Kiste nicht gleich wieder auf dem Boden aufsitzt.
+**&lt;&lt;gefangen&gt;&gt;** wird gesendet, wenn eine Kiste bemerkt, dass sie vom Helikopter berührt wird und damit aufgehoben wird. Damit der Heli sie nicht gleich wieder fallen lässt, lassen wir den Helikopter ein bisschen nach oben gehen, sodass die Kiste nicht gleich wieder auf dem Boden aufsitzt.
 :::
 
 ### Kisten
@@ -116,7 +116,7 @@ Wie vorhin bereits erwähnt machen wir die Klone sichtbar, sodass wir sie als Sp
 - **ob die Leertaste gedrückt wurde** und lassen ihn dann fallen, oder
 - **ob die Kiste an einem Gebäude angestoßen ist** und lassen sie dann auch fallen.
 
-Des Weiteren benötigen wir noch die Blöcke. Erwähnenswert ist hier, dass der Block **Kiste fällt** auch überprüft, ob die Kiste zu weit nach unten gefallen ist. Dort hat die Stadt keinen Boden und wir können damit die Kiste als Punkt zählen und die verfügbaren Kisten um 1 verringern. Der Block **Kiste fällt** ist übrigens auch der einzige Block der **mit** Bildschirmaktualisierung ausgeführt wird.
+Des Weiteren benötigen wir noch die Blöcke. Erwähnenswert ist hier, dass der Block **Kiste fällt** auch überprüft, ob die Kiste zu weit nach unten gefallen ist. Dort hat die Stadt keinen Boden und wir können damit die Kiste als Punkt zählen und die verfügbaren Kisten um 1 verringern. Die Blöcke **Kiste fällt** und **Kiste loslassen** sind übrigens die einzigen, die **mit** Bildschirmaktualisierung ausgeführt werden.
 
 ![](img/crate-blocks.png)
 :::
