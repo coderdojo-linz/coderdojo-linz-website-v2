@@ -28,7 +28,7 @@ export class ApiError extends Error {
   }
 }
 
-/** D1 reports broken constraints only as text. */
+/** D1 reports broken constraints only as text. It names the table and columns, never the index. */
 export const isUniqueError = (error: unknown, column: string) => {
   for (let e = error; e instanceof Error; e = e.cause)
     if (e.message.includes('UNIQUE constraint failed') && e.message.includes(column)) return true;

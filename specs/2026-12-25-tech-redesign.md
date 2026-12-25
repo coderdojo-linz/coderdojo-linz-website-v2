@@ -1,6 +1,6 @@
 # Technical redesign of linz.coderdojo.net
 
-Status: draft for review, 2026-12-25, after a second technical review on the same day. Nothing is built yet.
+Status: the basis for the first version, 2026-12-25. That version is built and runs locally; deployment and cutover (sections 10 and 11) are still a plan. This document is not updated any more. Where it differs from the code or from `docs`, those are right.
 
 Claims are marked where it matters: **[tested]** ran in a local throwaway project, **[docs]** comes from official documentation only, **[assumption]** is not verified. Everything else was measured in the old repository or on the live site.
 

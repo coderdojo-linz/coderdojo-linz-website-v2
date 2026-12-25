@@ -15,7 +15,9 @@ export default defineConfig({
   // A browser far away from Vienna must show the same times.
   use: { baseURL: `http://localhost:${PORT}`, trace: 'retain-on-failure', locale: 'de-AT', timezoneId: 'America/New_York' },
   webServer: {
-    command: `node node_modules/.bin/astro preview --port ${PORT}`,
+    // Without --ignore-lock Astro moves the server into the background when an AI agent runs the tests, and Playwright
+    // believes that it has stopped. It also allows several servers at the same time.
+    command: `node node_modules/.bin/astro preview --ignore-lock --port ${PORT}`,
     url: `http://localhost:${PORT}/`,
     reuseExistingServer: false,
     env: { E2E_STATE: STATE },

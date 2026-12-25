@@ -46,6 +46,7 @@ export function eventTimes(event: Omit<Times, 'eventDate'>, workshops: WorkshopT
   if (event.startTime && event.endTime) return { start: event.startTime, end: event.endTime };
   const running = event.isOnline ? workshops.filter((w) => !w.cancelled) : [];
   if (running.length === 0) return undefined;
+  // Times are text, so Math.min is not possible. Biome suggests it anyway; the rule useMathMinMax is off for this reason.
   return {
     start: running.map((w) => w.startTime).reduce((a, b) => (a < b ? a : b)),
     end: running.map((w) => w.endTime).reduce((a, b) => (a > b ? a : b)),

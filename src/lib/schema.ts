@@ -1,4 +1,4 @@
-// Database schema. After a change: npx drizzle-kit generate, then read the generated SQL (docs/betrieb.md explains why).
+// Database schema. After a change: npx drizzle-kit generate, then read the generated SQL (docs/database.md explains why).
 import { sql } from 'drizzle-orm';
 import { check, index, integer, primaryKey, sqliteTable, text, unique, uniqueIndex } from 'drizzle-orm/sqlite-core';
 

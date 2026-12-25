@@ -15,13 +15,14 @@ export default defineConfig({
   trailingSlash: 'ignore',
   adapter: cloudflare({
     imageService: 'compile',
+    // Pictures and Markdown need Node while building. What this means for imports: docs/architecture.md
     prerenderEnvironment: 'node',
     // The end-to-end tests have their own local database.
     persistState: process.env['E2E_STATE'] ? { path: process.env['E2E_STATE'] } : true,
   }),
   // The default drops the space at line breaks between text and a link.
   compressHTML: true,
-  session: false,
+  session: false, // otherwise the adapter adds a key-value store that we do not use
   devToolbar: { enabled: false },
   integrations: [
     // /termine comes from the Worker, so the build does not know it.

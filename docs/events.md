@@ -1,0 +1,24 @@
+# Events
+
+## Dates and times
+
+- **Dates and times of events are Vienna wall time as text and are never converted.** A `Date` object for an event is a bug waiting for daylight saving or for a visitor in another time zone. Only "now" is converted, by `viennaClock`.
+- "Is it over, open, public?" is decided in the Worker, with `now` as a parameter so that tests can set it. SQLite's own clock is UTC and must not take part (a test checks this).
+- Texts compare correctly with `<`. `Math.min` turns them into `NaN`.
+- Never derive a time from a place or a title. The old website did, and one mistake hid the times of all in-person events for two months. Default times of a place only prefill the form.
+
+## Rules that are easy to break
+
+- **What is public is a list of allowed fields** (`toPublic`), not a list of hidden ones. A new column is internal until somebody adds it there on purpose.
+- Join links lead minors into a video call. They are public only from 24 hours before, and until then they must not be in the HTML at all. Hiding with CSS or in a data attribute is not enough.
+- "24 hours before" is the same clock time on the previous day, also when daylight saving changes in between.
+- An online event may have no times of its own. Always use `eventTimes`, also for "has it started?".
+- Cancelled events stay visible with a public reason, because families may already have planned to come. Only drafts can be deleted.
+- Answers survive when an event is moved. The organizer sees whom to ask. Do not reset them silently.
+- **Nobody is notified automatically**, and the dialogs say so. If you add notifications, change those texts.
+- Several events on one day are normal. Never use the date as a key.
+- Anchors such as `/termine/#08.01.2027` and `/termine/#Elektronikbasteln` are in old chat messages and must keep working.
+
+## Saving
+
+Two organizers can edit the same event. Forms send the `rev` they started with, and an old one is refused with a message that names the other person. A new kind of editable object needs the same.

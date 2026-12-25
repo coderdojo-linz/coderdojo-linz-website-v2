@@ -63,6 +63,23 @@
           }
         }
       }
+    },
+    {
+      "includes": ["src/**", "!src/lib/config.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "cloudflare:workers": "Import env from src/lib/config.ts. See docs/architecture.md."
+                }
+              }
+            }
+          }
+        }
+      }
     }
   ]
 }

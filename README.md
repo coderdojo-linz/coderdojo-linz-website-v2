@@ -49,9 +49,4 @@ The browser tests need the browsers once: `npx playwright install chromium webki
 | `scripts`      | Setup, checks, import of the old dates, and the one-time conversion of the old website          |
 | `test`, `e2e`  | Tests                                                                                           |
 
-Things worth knowing before changing code:
-
-- **Dates and times are Vienna wall time as text.** Only `viennaClock` converts, and only "now".
-- **Every endpoint uses `endpoint()` from `src/lib/api.ts`** and has a line in `test/worker/permissions.test.ts`. A test fails otherwise.
-- **The mentor area allows no inline scripts.** Interactive parts are listed in `src/mentor/islands.ts` and placed with `<Insel>`.
-- **Database changes:** edit `src/lib/schema.ts`, then `npx drizzle-kit generate`. Read the result: SQLite cannot change a rule of an existing table, so Drizzle rebuilds the table, and dropping `events` would delete all answers. New tables need `STRICT` added by hand.
+Before changing code, read [AGENTS.md](AGENTS.md). It is written for AI agents, but it is a good start for people too: it lists the technical documentation in `docs`, one file per topic. Claude Code and Codex find the Astro documentation server in `.mcp.json` and `.codex/config.toml` and ask once whether they may use it.
