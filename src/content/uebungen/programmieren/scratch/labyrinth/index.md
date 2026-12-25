@@ -43,7 +43,7 @@ Steuere mit den Cursortasten den Spieler (blaue Kugel). Dein Ziel ist es, das mi
 1. :::bild{breite=4}
    ![Figur laden](img/hochladen.png)
 
-   Lade die Bilder *Beton.svg* und *Mauer.svg* als Kostüme in dein Spiel. Das automatisch angelegte Kostüm *Kostüm1* kannst du löschen.
+   Lade die Bilder *beton.svg* und *mauer.svg* als Kostüme in dein Spiel. Das automatisch angelegte Kostüm *Kostüm1* kannst du löschen.
    :::
 
 1. :::bild{breite=4}
@@ -76,7 +76,7 @@ Steuere mit den Cursortasten den Spieler (blaue Kugel). Dein Ziel ist es, das mi
    Wir brauchen für unsere Figur noch weitere Variablen. Lege die Variablen an, die dir noch fehlen. Diese Variablen gelten **nur für diese Figur**.
    :::
 
-1. Das Spielfeld in Scratch ist horizontal (*x*) 480 Punkte breit. Vertikal (*y*) ist es 360 Punkte breit. Für unser Spiel teilen wir es in 30 mal 30 Punkte breite Quadrate. Wir haben also 16 mal 12 Quadrate. **Beachte, dass bei Scratch der Mittelpunkt die Koordinaten x=0 und y=0 hat.**
+1. Das Spielfeld in Scratch ist horizontal (*x*) 480 Punkte breit. Vertikal (*y*) ist es 360 Punkte hoch. Für unser Spiel teilen wir es in 30 mal 30 Punkte breite Quadrate. Wir haben also 16 mal 12 Quadrate. **Beachte, dass bei Scratch der Mittelpunkt die Koordinaten x=0 und y=0 hat.**
 
 ![Spielfeld](img/scratch-spielfeld.png)
 
@@ -84,7 +84,7 @@ Steuere mit den Cursortasten den Spieler (blaue Kugel). Dein Ziel ist es, das mi
 
 ![Variablen für Spielfeld setzen](img/code-laby-1.png)
 
-1. Damit du nicht alle Zeilen vom Bild abschreiben musst, findet du hier das Spielfeld als Text. Kopiere den Text jeder Zeile in die Zwischenablage (*Strg + C*) und füge den Text in Scratch ein (*Strg + V*). Wenn das für dich ganz neu ist, frage eine Mentorin oder einen Mentor um Hilfe.
+1. Damit du nicht alle Zeilen vom Bild abschreiben musst, findest du hier das Spielfeld als Text. Kopiere den Text jeder Zeile in die Zwischenablage (*Strg + C*) und füge den Text in Scratch ein (*Strg + V*). Wenn das für dich ganz neu ist, frage eine Mentorin oder einen Mentor um Hilfe.
 
 ```
 MMMMMMMMMMMMMMMO
@@ -104,7 +104,7 @@ MMMMMMMMMMMMBBBB
 1. :::bild{breite=8}
    ![Baue Spielfeld](img/code-laby-2.png)
 
-   Das folgende Bild zeigt den neuen Block *Baue Spielfeld*, den du anlegen musst, damit aus der Liste *Spielfeld*, die du im letzten Schritt angelegt hast, das Spielfeld gebaut wird. **Wichtig: Achte darauf, dass du die Option *Ohne Bildschirmaktualisierung laufen lassen* aktivierst wenn du den neuen Block erstellst!** Ansonsten braucht dein Spiel sehr lange zum starten.
+   Das folgende Bild zeigt den neuen Block *Baue Spielfeld*, den du anlegen musst, damit aus der Liste *Spielfeld*, die du im letzten Schritt angelegt hast, das Spielfeld gebaut wird. **Wichtig: Achte darauf, dass du die Option *Ohne Bildschirmaktualisierung laufen lassen* aktivierst wenn du den neuen Block erstellst!** Ansonsten braucht dein Spiel sehr lange zum Starten.
    :::
 
 1. :::bild{breite=8}
@@ -126,19 +126,19 @@ MMMMMMMMMMMMBBBB
 1. **Wir arbeiten als nächstes an der Figur *Spieler*.**
 
 1. :::bild
-   ![Fehlende Variablen anlegen](img/code-spieler-1.png)
+   ![Fehlende Variablen anlegen](img/spieler-daten.png)
 
    Wir brauchen für unsere Spieler-Figur noch weitere Variablen. Lege die Variablen an, die dir noch fehlen. Diese Variablen gelten **nur für diese Figur**.
    :::
 
 1. :::bild{breite=8}
-   ![Ermittle Spielfeldelement](img/code-spieler-2.png)
+   ![Ermittle Spielfeldelement](img/code-spieler-1.png)
 
    Bei der Programmierung des Spielers müssen wir oft herausfinden, welches Element sich an einer gewissen Position am Spielfeld befindet. Damit wir nicht jedes Mal die Programmelemente dafür immer wieder und wieder einfügen müssen, erstellen wir uns einen neuen Block *Ermittle Spielfeldelement* dafür. Den können wir dann überall verwenden, wo wir diese Logik brauchen. Man bezeichnet in der Praxis solche Programmteile auch als *Hilfsfunktionen*.
    :::
 
 1. :::bild{breite=8}
-   ![Aktualisiere Spielerposition](img/code-spieler-3.png)
+   ![Aktualisiere Spielerposition](img/code-spieler-2.png)
 
    Die zweite *Hilfsfunktion*, die wir brauchen, bewegt den Spieler an eine angegebene Position am Spielfeld. Auch das werden wir später mehrfach brauchen.
    :::
@@ -152,7 +152,7 @@ MMMMMMMMMMMMBBBB
 1. :::bild{breite=8}
    ![Bewege Spieler horizontal](img/code-spieler-4.png)
 
-   Für die horizonale (nach links/rechts) Bewegung sieht der Block *Bewege Horizontal* ganz ähnlich aus wie der, den du zuvor erstellt hast. **Tipp:** Programmiere nicht also nochmals neu sondern kopiere den vorigen Block und ändere ihn nur entsprechend ab.
+   Für die horizontale (nach links/rechts) Bewegung sieht der Block *Bewege Horizontal* ganz ähnlich aus wie der, den du zuvor erstellt hast. **Tipp:** Programmiere also nicht nochmals neu, sondern kopiere den vorigen Block und ändere ihn nur entsprechend ab.
    :::
 
 1. :::bild{breite=8}
