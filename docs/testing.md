@@ -18,7 +18,8 @@
 
 - They test the last build. **After a change, run `npm run build` first**, otherwise you test the old code without noticing.
 - They need `.dev.vars` (`npm run setup`) and the browsers.
-- Each port has its own database. Run the three projects at the same time with different ports (see `playwright.config.ts`).
+- Each port has its own database. Run the three projects at the same time with different ports (see `playwright.config.ts`), but start them a few seconds apart. Otherwise their servers can fight over a debugging port (`EADDRINUSE`).
+- The contact form test needs the internet: it uses the real Turnstile with Cloudflare's test keys. `test/worker` answers for Cloudflare instead.
 - The build has no test sign-in. The `signIn` fixture writes a session into the database.
 
 ## The servers

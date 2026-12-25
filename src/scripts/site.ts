@@ -82,29 +82,3 @@ if (strip) {
     });
   }
 }
-
-for (const form of document.querySelectorAll<HTMLFormElement>('form[data-kontakt]')) {
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const result = form.querySelector('[data-ergebnis]');
-    const button = form.querySelector('button');
-    if (!result || !button) return;
-    button.disabled = true;
-    result.textContent = 'Wird gesendet …';
-    try {
-      const response = await fetch(form.action, {
-        method: 'POST',
-        body: new URLSearchParams(new FormData(form) as unknown as Record<string, string>),
-        headers: { accept: 'application/json' },
-      });
-      const body = (await response.json()) as { message?: string; error?: { message: string } };
-      result.textContent = body.message ?? body.error?.message ?? '';
-      if (response.ok) form.reset();
-    } catch {
-      result.textContent =
-        'Die Nachricht konnte gerade nicht gesendet werden. Bitte versuche es später noch einmal oder schreib uns eine E-Mail.';
-    } finally {
-      button.disabled = false;
-    }
-  });
-}

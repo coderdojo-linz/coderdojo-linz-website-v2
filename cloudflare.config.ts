@@ -16,6 +16,9 @@ export default defineConfig({
         destinationAddress: 'info@linz.coderdojo.net',
         allowedSenderAddresses: ['formular@web.linz.coderdojo.net'],
       }),
+      // Spam protection of the contact form. Locally Cloudflare's public test keys.
+      TURNSTILE_SITE_KEY: bindings.secret(),
+      TURNSTILE_SECRET_KEY: bindings.secret(),
       SITE_URL: bindings.secret(),
       BETTER_AUTH_URL: bindings.secret(),
       BETTER_AUTH_SECRET: bindings.secret(),

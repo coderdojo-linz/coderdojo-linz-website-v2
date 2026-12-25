@@ -21,7 +21,7 @@
 
 ## Privacy of visitors
 
-- **A page loads nothing from another host and sets no cookie**, so the website needs no cookie banner. Fonts and icons are our own files. Videos and demos start after a click (`::einbettung`). This also rules out analytics, embedded maps and script CDNs.
+- **A page loads nothing from another host and sets no cookie**, so the website needs no cookie banner. Fonts and icons are our own files. Videos and demos start after a click (`::einbettung`), Cloudflare Turnstile when somebody selects a field of the contact form. This also rules out analytics, embedded maps and script CDNs.
 - The only cookie is the session of the mentor area.
 - Logs contain no names, addresses or request bodies. Use `logError`.
 - Personal data needs an end: extend `src/lib/clean-up.ts` when you store something new about people, and tell the user that the privacy page has to mention it.

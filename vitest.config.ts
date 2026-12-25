@@ -5,6 +5,8 @@ import { defineConfig } from 'vitest/config';
 const bindings = {
   SITE_URL: 'https://linz.example.org',
   BETTER_AUTH_URL: 'https://intern.example.org',
+  TURNSTILE_SITE_KEY: 'site-key',
+  TURNSTILE_SECRET_KEY: 'secret-key',
   BETTER_AUTH_SECRET: 'only-for-tests-only-for-tests-only-for-tests',
   CLUB_TENANT_ID: '11111111-1111-4111-8111-111111111111',
   MENTOR_GROUP_ID: '22222222-2222-4222-8222-222222222222',

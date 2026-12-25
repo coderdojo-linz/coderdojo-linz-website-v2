@@ -112,13 +112,33 @@ test.describe('without JavaScript', () => {
     if (await menu.isVisible()) await menu.click();
     await expect(page.getByRole('link', { name: 'Termine', exact: true }).first()).toBeVisible();
   });
-  test('the contact form works', async ({ page }) => {
+  test('instead of the contact form there is a mail address', async ({ page }) => {
     await page.goto('/#contact');
-    await page.getByLabel('E-Mail-Adresse').fill('eltern@example.org');
-    await page.getByLabel('Nachricht', { exact: true }).fill('Hallo!');
-    await page.getByRole('button', { name: 'Nachricht senden' }).click();
-    await expect(page.getByRole('heading', { name: 'Danke für deine Nachricht' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Nachricht senden' })).toBeHidden();
+    await expect(page.locator('#contact').getByRole('link', { name: 'info@linz.coderdojo.net' })).toBeVisible();
   });
+});
+
+test('the contact form asks Cloudflare only when somebody uses it, and can send twice', async ({ page, foreignHosts }) => {
+  await page.goto('/#contact', { waitUntil: 'networkidle' });
+  expect(foreignHosts).toEqual([]);
+  for (const text of ['Hallo!', 'Noch etwas']) {
+    await page.getByLabel('E-Mail-Adresse').fill('eltern@example.org');
+    await page.getByLabel('Nachricht', { exact: true }).fill(text);
+    await page.getByRole('button', { name: 'Nachricht senden' }).click();
+    await expect(page.locator('[data-ergebnis]')).toContainText('Danke für deine Nachricht');
+    await expect(page.getByLabel('Nachricht', { exact: true })).toHaveValue('');
+  }
+  expect(new Set(foreignHosts.map((url) => new URL(url).host))).toEqual(new Set(['challenges.cloudflare.com']));
+});
+test('the contact form offers the mail address when the spam protection is blocked', async ({ page }) => {
+  await page.route('https://challenges.cloudflare.com/**', (route) => route.abort());
+  await page.goto('/#contact');
+  await page.getByLabel('E-Mail-Adresse').fill('eltern@example.org');
+  await page.getByLabel('Nachricht', { exact: true }).fill('Hallo!');
+  await page.getByRole('button', { name: 'Nachricht senden' }).click();
+  await expect(page.locator('[data-ergebnis]')).toContainText('Schreib uns bitte eine E-Mail');
+  await expect(page.getByLabel('Nachricht', { exact: true })).toHaveValue('Hallo!');
 });
 
 test('old addresses, downloads and headers', async ({ request }) => {

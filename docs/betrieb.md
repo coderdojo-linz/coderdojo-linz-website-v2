@@ -6,13 +6,14 @@ Diese erste Fassung läuft nur lokal. Dieses Dokument beschreibt, was dafür ein
 
 Lokal stehen alle Einstellungen in `.dev.vars`. Die Datei entsteht mit `npm run setup` und kommt nie ins Repository.
 
-| Einstellung                         | Bedeutung                                                                                 |
-| ----------------------------------- | ----------------------------------------------------------------------------------------- |
-| `SITE_URL`                          | Adresse der öffentlichen Website                                                          |
-| `BETTER_AUTH_URL`                   | Adresse des Mentorenbereichs. Steht hier `localhost`, dient eine Adresse für beides       |
-| `BETTER_AUTH_SECRET`                | Zufälliger Text, mit dem Anmeldungen unterschrieben werden. Ein neuer Wert meldet alle ab |
-| `CLUB_TENANT_ID`, `MENTOR_GROUP_ID` | Microsoft-Tenant und Gruppe der Mentoren                                                  |
-| `…_CLIENT_ID`, `…_CLIENT_SECRET`    | Zugangsdaten je Anbieter. Ist die `ID` leer, erscheint der Anbieter nicht                 |
+| Einstellung                                  | Bedeutung                                                                                 |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `SITE_URL`                                   | Adresse der öffentlichen Website                                                          |
+| `BETTER_AUTH_URL`                            | Adresse des Mentorenbereichs. Steht hier `localhost`, dient eine Adresse für beides       |
+| `BETTER_AUTH_SECRET`                         | Zufälliger Text, mit dem Anmeldungen unterschrieben werden. Ein neuer Wert meldet alle ab |
+| `CLUB_TENANT_ID`, `MENTOR_GROUP_ID`          | Microsoft-Tenant und Gruppe der Mentoren                                                  |
+| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Schlüssel für den Spamschutz im Kontaktformular                                           |
+| `…_CLIENT_ID`, `…_CLIENT_SECRET`             | Zugangsdaten je Anbieter. Ist die `ID` leer, erscheint der Anbieter nicht                 |
 
 ## Echte Anmeldung einrichten
 
@@ -59,6 +60,14 @@ Das Skript ändert keine Datenbank. Lies `import.sql` durch, bevor du es ausfüh
 ## Kontaktformular
 
 Lokal wird keine Nachricht verschickt. Die Simulation legt sie als Datei ab und schreibt den Pfad in die Ausgabe von `npm run dev`. Für den Betrieb muss die Empfängeradresse einmal bei Cloudflare bestätigt und die Absender-Domain `web.linz.coderdojo.net` eingerichtet werden. Bitte nie `coderdojo.net` oder `linz.coderdojo.net` dafür registrieren, siehe Spezifikation, Abschnitt 10.
+
+Cloudflare Turnstile schützt das Formular vor Spam. Lokal sind öffentliche Testschlüssel eingetragen, die immer zustimmen. Zum Ausprobieren gibt es [weitere Testschlüssel](https://developers.cloudflare.com/turnstile/troubleshooting/testing/), zum Beispiel `3x00000000000000000000FF` als `TURNSTILE_SITE_KEY` für das Kästchen zum Anklicken. Fehlen die beiden Einträge in `.dev.vars`, ergänzt sie `npm run setup`.
+
+Für den Betrieb braucht es ein eigenes Widget im Cloudflare-Konto, mit dem Modus „Managed“ und nur dem Hostnamen `linz.coderdojo.net`. Dieser Befehl legt es an und gibt beide Schlüssel aus:
+
+```
+npx cf turnstile widgets create --name "Kontaktformular" --domains linz.coderdojo.net --widget-mode managed
+```
 
 ## Aufräumen
 

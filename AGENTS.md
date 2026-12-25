@@ -23,7 +23,7 @@ There is no CI yet. Before a commit, run lint, typecheck and test, and the rest 
 - **Astro on one Cloudflare Worker.** Public pages are built as static files. `/termine`, the mentor area and `/api` are rendered by the Worker on request.
 - **Two addresses, one Worker:** the public site and the mentor area are separate for security. Locally one address serves both.
 - **Texts are Markdown in Git, events and people are in a D1 database.** Rules and database access are in `src/lib`; pages and endpoints stay thin.
-- **React only in the mentor area** (`src/mentor`). Public pages work without JavaScript.
+- **React only in the mentor area** (`src/mentor`). Public pages work without JavaScript; only the contact form needs it.
 
 ## Your knowledge about the frameworks is probably outdated
 

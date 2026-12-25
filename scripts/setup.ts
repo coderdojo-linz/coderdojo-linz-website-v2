@@ -1,14 +1,12 @@
-// npm run setup: prepares everything for local work. It can be repeated and never overwrites anything.
+// npm run setup: prepares everything for local work. It can be repeated: it adds what is missing and never overwrites anything.
 import { randomBytes } from 'node:crypto';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { parseEnv } from 'node:util';
 import { viennaClock } from '../src/lib/time.ts';
 import { openLocalDb } from './lib/local-db.ts';
 import { seed } from './lib/seed.ts';
 
-if (!existsSync('.dev.vars')) {
-  writeFileSync(
-    '.dev.vars',
-    `# Lokale Einstellungen. Diese Datei kommt nie ins Git-Repository.
+const SETTINGS = `# Lokale Einstellungen. Diese Datei kommt nie ins Git-Repository.
 SITE_URL=http://localhost:4321
 BETTER_AUTH_URL=http://localhost:4321
 BETTER_AUTH_SECRET=${randomBytes(32).toString('base64url')}
@@ -24,9 +22,22 @@ GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
 GITHUB_CLIENT_ID=
 GITHUB_CLIENT_SECRET=
-`,
-  );
+
+# Spamschutz im Kontaktformular: öffentliche Testschlüssel von Cloudflare, die immer zustimmen (docs/betrieb.md).
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+`;
+
+if (!existsSync('.dev.vars')) {
+  writeFileSync('.dev.vars', SETTINGS);
   console.log('✓ .dev.vars angelegt');
+} else {
+  const existing = parseEnv(readFileSync('.dev.vars', 'utf8'));
+  const missing = Object.entries(parseEnv(SETTINGS)).filter(([name]) => !(name in existing));
+  if (missing.length > 0) {
+    appendFileSync('.dev.vars', `\n# Neu dazugekommen\n${missing.map(([name, value]) => `${name}=${value}\n`).join('')}`);
+    console.log(`✓ .dev.vars ergänzt: ${missing.map(([name]) => name).join(', ')}`);
+  }
 }
 
 const db = openLocalDb();

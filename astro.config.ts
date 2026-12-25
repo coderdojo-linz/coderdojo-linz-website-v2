@@ -26,7 +26,7 @@ export default defineConfig({
   devToolbar: { enabled: false },
   integrations: [
     // /termine comes from the Worker, so the build does not know it.
-    sitemap({ customPages: ['https://linz.coderdojo.net/termine/'], filter: (page) => !page.endsWith('/kontakt/gesendet/') }),
+    sitemap({ customPages: ['https://linz.coderdojo.net/termine/'] }),
     contentFiles(),
     devSignIn(),
   ],

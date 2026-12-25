@@ -136,6 +136,7 @@ export const contactSchema = z.object({
   nachricht: required(5000, 'Nachricht'),
   thema: z.string().max(40).optional(),
   website: z.string().optional(),
+  'cf-turnstile-response': z.string().max(2048).optional(),
 });
 
 export type CreateEvents = z.output<typeof createEventsSchema>;
