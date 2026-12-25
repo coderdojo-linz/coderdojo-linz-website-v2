@@ -3,7 +3,7 @@
 Public pages, tutorials, dates, and an area for mentors. Built with [Astro](https://astro.build/), runs on Cloudflare Workers with a D1 database.
 
 - **Writing texts and tutorials:** [docs/inhalte-schreiben.md](docs/inhalte-schreiben.md) (German)
-- **Sign-in setup, database, operations:** [docs/betrieb.md](docs/betrieb.md) (German)
+- **Sign-in setup, database, operations:** [docs/operations.md](docs/operations.md)
 - **Why it is built this way:** [specs/2026-12-25-tech-redesign.md](specs/2026-12-25-tech-redesign.md)
 
 ## Start
@@ -16,7 +16,7 @@ npm run setup    # settings, local database, example data
 npm run dev      # http://localhost:4321
 ```
 
-The mentor area is at http://localhost:4321/mentoren-bereich. It needs a real sign-in, also while developing: [docs/betrieb.md](docs/betrieb.md) explains the setup and how the first person becomes an organizer. The people in the example data are invented, nobody can sign in as them.
+The mentor area is at http://localhost:4321/mentoren-bereich. It needs a real sign-in, also while developing: [docs/operations.md](docs/operations.md) explains the setup and how the first person becomes an organizer. The people in the example data are invented, nobody can sign in as them.
 
 To look at the website on a phone in the same network: `npm run dev -- --host`. This shows the public pages only, because the sign-in works only at `localhost`.
 

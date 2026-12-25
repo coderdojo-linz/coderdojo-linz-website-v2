@@ -59,7 +59,7 @@ Read the file for the area before you change it.
 - [docs/deployment.md](docs/deployment.md): from the pull request to production, what may use the real database
 - [docs/testing.md](docs/testing.md): what to test where, local tools
 
-For people, in German: [writing content](docs/inhalte-schreiben.md) and [operations](docs/betrieb.md). Update them when you change what they describe. The [spec](specs/2026-12-25-tech-redesign.md) explains the original decisions. It is not kept up to date; code and docs win.
+For people: [operations](docs/operations.md), and in German for the authors [writing content](docs/inhalte-schreiben.md). Update them when you change what they describe. The [spec](specs/2026-12-25-tech-redesign.md) explains the original decisions. It is not kept up to date; code and docs win.
 
 ## Where knowledge belongs
 

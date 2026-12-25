@@ -18,7 +18,7 @@
 ## Language
 
 - Everything visible is Austrian German ("Jänner"), short, and says "du". Prefer "Mentorinnen und Mentoren" over special characters.
-- Code, comments and documentation for agents are English. File names of guides for people and names of blocks for authors are German.
+- Code, comments and documentation are English. Only the guide for authors (`inhalte-schreiben.md`, `vorlage`) and the names of blocks for authors are German, because volunteers write the tutorials in German.
 
 ## Privacy of visitors
 
