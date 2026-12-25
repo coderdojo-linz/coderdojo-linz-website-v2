@@ -11,14 +11,14 @@ aliases:
   - /trainingsanleitungen/scratch/scratch-sierpinski-dreieck.html
 ---
 
-Ein Fraktal ist ein Objekt, dass oft aus mehreren verkleinerten Kopien seiner selbst besteht. Hier siehst du ein großes Dreieck, das aus mehreren kleineren Dreiecken zusammengesetzt ist, die wiederum aus noch kleineren Dreiecken bestehen. Man nennt dieses Fraktal Sierpinski Dreieck.
+Ein Fraktal ist ein Objekt, das oft aus mehreren verkleinerten Kopien seiner selbst besteht. Hier siehst du ein großes Dreieck, das aus mehreren kleineren Dreiecken zusammengesetzt ist, die wiederum aus noch kleineren Dreiecken bestehen. Man nennt dieses Fraktal Sierpinski Dreieck.
 
 ## Figuren anlegen
 
 1. :::bild
-   ![Figur löschen](img/figur.png)
+   ![Leere Figur](img/figur.png)
 
-   Um im Scratch zu malen, brauchen wir zwar eine Figur, es muss am Bildschirm aber nichts angezeigt werden. Du kannst also eine Figur mit einem leeren Kostüm anlegen.
+   Um in Scratch zu malen, brauchen wir zwar eine Figur, es muss am Bildschirm aber nichts angezeigt werden. Du kannst also eine Figur mit einem leeren Kostüm anlegen.
    Die Skripte werden für diese leere Figur erstellt.
    :::
 
@@ -27,21 +27,25 @@ Ein Fraktal ist ein Objekt, dass oft aus mehreren verkleinerten Kopien seiner se
 1. :::bild
    ![Daten](img/daten.png)
 
-   Für das Sierpinski Dreieck zeichnen wir Dreiecke mit verschiedenen Seitenlängen. Wir legen daher eine Variable "Seitenlaenge" an. Wir werden später mit Klonen arbeiten, um Dreiecke mit verschiedenen Seitenlängen zu arbeiten, darum darf die Variable nur für eine Figur gelten.
+   Für das Sierpinski Dreieck zeichnen wir Dreiecke mit verschiedenen Seitenlängen. Wir legen daher eine Variable "Seitenlaenge" an. Wir werden später mit Klonen arbeiten, um Dreiecke mit verschiedenen Seitenlängen zu malen, darum darf die Variable nur für eine Figur gelten.
    :::
 
 **ACHTUNG: Achte darauf, dass die Variable "Nur für diese Figur" gilt.**
 
 ## Skripte zum Malen der Dreiecke
 
-1. :::bild
-   ![Malfäche initialisieren](img/start-position.png)
+:::hinweis
+Die Malstift-Blöcke musst du erst dazuholen: Klicke ganz unten links auf *Erweiterung hinzufügen* und wähle *Malstift*.
+:::
 
-   Lege als erstes für die leere Figur ein Skript an, dass beim Klick auf die grüne Flagge die Malfläche initialisiert. Dazu gehören folgende Schritte:
+1. :::bild
+   ![Malfläche initialisieren](img/start-position.png)
+
+   Lege als erstes für die leere Figur ein Skript an, das beim Klick auf die grüne Flagge die Malfläche initialisiert. Dazu gehören folgende Schritte:
     * Starte das Skript mit der grünen Flagge
-    * Wische alle Malspuren weg
+    * Lösche mit *lösche alles* alle Malspuren
     * Wähle eine Stiftfarbe
-    * Setzte die Variable "Seitenlaenge" auf 200 - wir malen als erstes das größte Dreieck in der Mitte, das eine Seitenlänge von 200 Schritten haben soll
+    * Setze die Variable "Seitenlaenge" auf 200 - wir malen als erstes das größte Dreieck in der Mitte, das eine Seitenlänge von 200 Schritten haben soll
     * Gehe zur Position x: 0, y: -170 - das grüne Sternchen im Bild kennzeichnet diese Startposition
     * Erzeuge einen Klon deiner Figur
    :::
@@ -49,7 +53,7 @@ Ein Fraktal ist ein Objekt, dass oft aus mehreren verkleinerten Kopien seiner se
 2. :::bild
    ![Male das erste Dreieck](img/erstes-dreieck.png)
 
-   Male das größte Dreick in der Mitte. Dazu sind folgende Schritte notwendig:
+   Male das größte Dreieck in der Mitte. Dazu sind folgende Schritte notwendig:
     * Starte das zweite Skript wenn ein Klon entsteht
     * Setze als erstes die Richtung auf 30°
     * Schalte den Stift ein
@@ -74,7 +78,7 @@ Ein Fraktal ist ein Objekt, dass oft aus mehreren verkleinerten Kopien seiner se
 4. :::bild
    ![Sierpinski Dreieck in Farbe](img/dreieck-mit-farben.png)
 
-   Gratuliere - dein Sierpinski Dreieck ist nun fertig! Du kannst die Farben für jeden Klon veränden - dann sieht dein Dreieck noch interessanter aus.
+   Gratuliere - dein Sierpinski Dreieck ist nun fertig! Du kannst die Farben für jeden Klon verändern - dann sieht dein Dreieck noch interessanter aus.
    :::
   
 ## Ausprobieren
