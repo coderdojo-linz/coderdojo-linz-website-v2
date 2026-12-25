@@ -25,12 +25,12 @@ aliases:
 
 ## Bühne und Figuren anlegen
 
-1. Damit du nicht alles zeichnen muss, haben wir die Grafiken für das Spiel vorbereitet. Du kannst sie [herunterladen](img/weihnachten-2016-grafiken.zip). Falls du nicht weißt wie das geht, hol dir Hilfe bei einer CoderDojo Mentorin oder einem Mentor.
+1. Damit du nicht alles zeichnen musst, haben wir die Grafiken für das Spiel vorbereitet. Du kannst sie [herunterladen](img/weihnachten-2016-grafiken.zip). Falls du nicht weißt wie das geht, hol dir Hilfe bei einer CoderDojo Mentorin oder einem Mentor.
 
 1. :::bild
    ![Bühnenbild auswählen](img/buehnenbild-laden.png)
 
-   Als erstes legst du fest, wie dein Spielfeld aussehen soll. Wir brauchen zuerst den Weihnachtsbaum, auf den wir die Kugeln hängen. Wähle links unten unter *Bühnenbild aus einer Datei laden* die Grafik *christmas-tree.png*.
+   Als erstes legst du fest, wie dein Spielfeld aussehen soll. Wir brauchen zuerst den Weihnachtsbaum, auf den wir die Kugeln hängen. Fahre rechts unten mit der Maus über *Hintergrund wählen*, klicke auf *Hintergrund hochladen* und wähle die Grafik *christmas-tree.png*.
    :::
 
 1. :::bild
@@ -43,29 +43,29 @@ aliases:
 1. :::bild
    ![Figuren hinzufügen](img/figuren-hinzufuegen.png)
 
-   Jetzt brauchen wir die Kugel, die wir auf den Baum hängen. Klicke dazu auf *Figur aus einer Datei laden* und füge die Grafik *glass-ball.png*.
+   Jetzt brauchen wir die Kugel, die wir auf den Baum hängen. Fahre dazu mit der Maus über *Figur wählen*, klicke auf *Figur hochladen* und füge die Grafik *glass-ball.png* hinzu.
    :::
 
 1. :::bild
    ![Kostüme hinzufügen](img/kostueme-hinzufuegen.png)
 
-   Für die zerspringende Kugel brauchen wir weitere Kostüme. Klicke auf *Kostüm aus Datei laden* und füge die Dateien *glass-ball-break-1.png* bis *glass-ball-break-4.png* als zusätzliche Kostüme ein.
+   Für die zerspringende Kugel brauchen wir weitere Kostüme. Klicke im Tab *Kostüme* links unten auf *Kostüm hochladen* und füge die Dateien *glass-ball-break-1.png* bis *glass-ball-break-4.png* als zusätzliche Kostüme ein.
    :::
 
 1. :::bild
    ![Klang hinzufügen](img/klang-hinzufuegen.png)
 
-   Wenn eine Kugel kaputt geht, möchten wir ein Klirren abspielen. Klicke im Tab *Klänge* auf *Klang aus einer Datei laden*. Füge den Klang *klirr.wav* hinzu.
+   Wenn eine Kugel kaputt geht, möchten wir ein Klirren abspielen. Klicke im Tab *Klänge* links unten auf *Klang hochladen*. Füge den Klang *klirr.wav* hinzu.
    :::
 
 1. :::bild
    ![Klang kürzen](img/klang-kuerzen.png)
 
-   Wie du siehst, ist bei dem Klang am Beginn eine Zeit Stille. Das siehst du an der flachen Linie. Markiere den stillen Bereich mit der Maus und lösche ihn, indem du auf *Bearbeiten/Löschen* klickst.
+   Wie du siehst, ist bei dem Klang am Beginn eine Zeit Stille. Das siehst du an der flachen Linie. Markiere den stillen Bereich mit der Maus und lösche ihn, indem du auf *Löschen* klickst.
    :::
 
 1. :::bild
-   ![Figuren hinzufügen](img/game-over-figur.png)
+   ![Figur Game Over](img/game-over-figur.png)
 
    Als letztes brauchen wir noch eine Figur für die *Game Over* Anzeige am Ende des Spiels. Füge dafür die Figur *game-over.png* hinzu.
    :::
@@ -76,7 +76,7 @@ aliases:
    ![Game Over Anzeige](img/game-over-blocks.png)
 
    Die Programmierung der *Game Over* Anzeige ist am einfachsten. Diese Figur soll solange unsichtbar bleiben, bis das Spiel zu Ende ist.<br/><br/>
-     • Wähle zuerst die *Game Over* Figur aus, damit sie blau umrandet ist.<br/>
+     • Wähle zuerst die *Game Over* Figur aus, damit sie violett umrandet ist.<br/>
      • Im Tab *Skripte* kannst du nun programmieren. Verwende die Blöcke wie in der Abbildung gezeigt.
    :::
 
@@ -86,20 +86,20 @@ aliases:
    ![Kugel initialisieren](img/kugel-start.png)
 
    Jetzt starten wir mit der Programmierung der Kugel.<br/><br/>
-     • Wähle dazu die Figur der Kugel aus, damit sie blau umrandet ist.<br/>
+     • Wähle dazu die Figur der Kugel aus, damit sie violett umrandet ist.<br/>
      • Im Tab *Skripte* kannst du nun programmieren. Verwende die Blöcke wie in der Abbildung gezeigt.
    :::
 
 1. :::bild
    ![Kugel zerspringen](img/zerspringen.png)
 
-   Die Kugel soll zerspringen wenn sie auf eine andere Kugel trifft *und* wenn sie auf den Boden fällt. Damit wir den Programmteil, der das Zerspringen steuert, nicht zwei Mal programmieren müssen, erstellen wir einen eigenen Block. Das machst du im Tab *Skripte* unter *Weitere Blöcke*. Verwende die Blöcke wie in der Abbildung gezeigt.
+   Die Kugel soll zerspringen wenn sie auf eine andere Kugel trifft *und* wenn sie auf den Boden fällt. Damit wir den Programmteil, der das Zerspringen steuert, nicht zwei Mal programmieren müssen, erstellen wir einen eigenen Block. Das machst du im Tab *Skripte* unter *Meine Blöcke*. Verwende die Blöcke wie in der Abbildung gezeigt.
    :::
 
 1. :::bild
    ![Variablen](img/variablen.png)
 
-   Für den nächsten Programmteil brauchen wir *Variablen*. Diese legt man unter *Daten* an. Achte darauf, dass für alle Variablen beim Anlegen *Für alle Figuren* angeklickt ist. Lege die Variablen wie in der Abbildung gezeigt an.<br/><br/>
+   Für den nächsten Programmteil brauchen wir *Variablen*. Diese legt man unter *Variablen* an. Achte darauf, dass für alle Variablen beim Anlegen *Für alle Figuren* angeklickt ist. Lege die Variablen wie in der Abbildung gezeigt an.<br/><br/>
      • *Crashes* zählt, wie viele Kugeln schon kaputt gegangen sind.<br/>
      • *Game Over* soll auf Null stehen, solange das Spiel läuft. Wenn das Spiel verloren ist, setzen wir diese Variable auf Eins.<br/>
      • *Geschwindigkeit* steuert, wie schnell die Kugeln fallen.<br/>
@@ -120,7 +120,7 @@ aliases:
    ![Bühne initialisieren](img/buehne-start.png)
 
    Im Skript des Bühnenbilds verwalten wir die Punkte.<br/><br/>
-     • Wähle das Bühnenbild mit dem Weihnachtsbaum aus, damit er blau umrandet ist.<br/>
+     • Wähle das Bühnenbild mit dem Weihnachtsbaum aus, damit er violett umrandet ist.<br/>
      • Im Tab *Skripte* kannst du nun programmieren. Verwende die Blöcke wie in der Abbildung gezeigt.
    :::
 
