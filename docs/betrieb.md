@@ -1,6 +1,6 @@
 # Betrieb
 
-Es gibt genau eine Umgebung auf Cloudflare, die Produktion: https://coderdojo-linz.coderdojo-net.workers.dev. Entwickelt und getestet wird lokal. Bis zur [Umstellung der Adresse](#umstellung-auf-linzcoderdojonet) bleibt die alte Website unter https://linz.coderdojo.net, und die neue bittet Suchmaschinen, sie nicht aufzunehmen.
+Es gibt genau eine Umgebung auf Cloudflare, die Produktion: https://coderdojo-linz.coderdojo-net.workers.dev. Entwickelt und getestet wird lokal. Das Konto hat seit 25. Dezember 2026 den bezahlten Workers-Plan (5 Dollar im Monat), weil eine Anmeldung mehr Rechenzeit braucht, als der kostenlose Plan erlaubt. Bis zur [Umstellung der Adresse](#umstellung-auf-linzcoderdojonet) bleibt die alte Website unter https://linz.coderdojo.net, und die neue bittet Suchmaschinen, sie nicht aufzunehmen.
 
 ## Von der Änderung zur Produktion
 
@@ -19,7 +19,7 @@ Keine Prüfung berührt die echte Datenbank:
 
 **Etwas ist kaputt?** Den Pull Request auf GitHub mit „Revert“ zurücknehmen und mergen. Eilt es, geht es sofort im Cloudflare-Dashboard: Worker `coderdojo-linz`, „Deployments“, ältere Version, „Rollback“. Beides nimmt keine Änderung an der Datenbank zurück.
 
-**Daten sind weg?** D1 kann [jede Minute der letzten 7 Tage](https://developers.cloudflare.com/d1/reference/time-travel/) wiederherstellen (30 Tage im bezahlten Plan). Das ersetzt die ganze Datenbank, auch alles, was seither eingetragen wurde: `npx cf d1 time-travel --help`.
+**Daten sind weg?** D1 kann [jede Minute der letzten 30 Tage](https://developers.cloudflare.com/d1/reference/time-travel/) wiederherstellen. Das ersetzt die ganze Datenbank, auch alles, was seither eingetragen wurde: `npx cf d1 time-travel --help`.
 
 ### Zugang von GitHub zu Cloudflare
 
