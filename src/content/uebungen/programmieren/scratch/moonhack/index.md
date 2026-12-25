@@ -43,7 +43,7 @@ In dieser Übung programmierst du einen Simulator für die Landung auf dem Mond 
 1. :::bild
    ![Bühnenbild auswählen](img/buehnenbild.png)
 
-   Zuerst suchen wir uns ein cooles Bühnenbild aus. Wir haben für dich eines vorbereitet. Du kannst es [hier herunterladen](img/backdrop1.png) und anschließend in Scratch die heruntergeladene Datei als Hintergrund einfügen.
+   Zuerst suchen wir uns ein cooles Bühnenbild aus. Wir haben für dich eines vorbereitet. Du kannst es [hier herunterladen](img/backdrop1.png) und anschließend in Scratch rechts unten bei *Hintergrund wählen* mit *Hintergrund hochladen* einfügen.
    :::
 
 2. :::bild
@@ -55,7 +55,7 @@ In dieser Übung programmierst du einen Simulator für die Landung auf dem Mond 
 3. :::bild
    ![Figur hinzufügen](img/figur.png)
 
-   Jetzt fügen wir die Figur für die Mondlandefähre ein. Du kannst sie [hier herunterladen](img/Lunar_Module.sprite2) und anschließend in Scratch die heruntergeladene Datei als Figur einfügen.
+   Jetzt fügen wir die Figur für die Mondlandefähre ein. Du kannst sie [hier herunterladen](img/Lunar_Module.sprite2) und anschließend in Scratch bei *Figur wählen* mit *Figur hochladen* einfügen.
    :::
 
 4. :::bild{breite=4}
@@ -109,7 +109,7 @@ Super, du hast Level 1 geschafft. Probiere das Spiel aus.
 
 Die Mondlandefähre erreicht schon den Mond. Jetzt müssen wir prüfen, ob es wegen zu hoher Landegeschwindigkeit einen Crash gibt oder es sich um eine sichere Landung handelt.
 
-Wir verwenden eine *Bedingung* um zu prüfen, ob die Geschwindigkeit höher als 2m/s beim Aufsetzen am Mond war. Falls ja, ist unsere Mondelandefähre kaputt. Ansonsten melden wir eine erfolgreiche Landung.
+Wir verwenden eine *Bedingung* um zu prüfen, ob die Geschwindigkeit höher als 2m/s beim Aufsetzen am Mond war. Falls ja, ist unsere Mondlandefähre kaputt. Ansonsten melden wir eine erfolgreiche Landung.
 :::
 
 Gratulation, Level 2 ist erledigt. Probiere, ob du erfolgreich am Mond landen kannst.
@@ -130,7 +130,7 @@ Gratulation, dein Moonhack-Spiel ist fertig. Kannst du trotz Treibstofflimit am 
 
 ## Erweiterungen
 
-Sicher hast du noch eine Menge Ideen, um das Breakout-Spiel zu verbessern. Ein paar Vorschläge:
+Sicher hast du noch eine Menge Ideen, um das Mondlande-Spiel zu verbessern. Ein paar Vorschläge:
 
 * Ermögliche es, dass man die Mondlandefähre nach links und rechts bewegen kann.
 * Erlaube die Landung nur in einem gewissen Bereich am Mond.
