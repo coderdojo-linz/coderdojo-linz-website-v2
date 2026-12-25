@@ -46,7 +46,6 @@ Die Werte der Produktion liegen als Geheimnisse beim Worker. Eine Veröffentlich
 ## Vor der Umstellung
 
 - Website und Mentorenbereich teilen sich noch eine Adresse. Alte Skripte in den Übungsanleitungen könnten deshalb im Namen angemeldeter Personen handeln. **Bitte noch keine echten Mentorendaten eintragen**, außer den Konten der Personen, die testen.
-- Das Kontaktformular ist ausgeschaltet, weil der Versand Einträge im DNS braucht. Wer daran arbeitet, setzt `BEFORE_LAUNCH` lokal auf `false`, in `src/lib/site.ts` und `cloudflare.config.ts`.
 
 ## Umstellung auf linz.coderdojo.net
 
@@ -54,8 +53,7 @@ Der Ablauf steht in Abschnitt 11 der [Spezifikation](../specs/2026-12-25-tech-re
 
 1. Bei Entra, Google und GitHub die Rücksprungadresse des Mentorenbereichs **zusätzlich** eintragen. Alle drei erlauben mehrere, neue Registrierungen braucht es nicht. Personen und Rollen bleiben erhalten.
 2. `SITE_URL` und `BETTER_AUTH_URL` beim Worker ändern. Danach müssen sich alle neu anmelden.
-3. Das [Kontaktformular](#kontaktformular) einrichten.
-4. `BEFORE_LAUNCH` an beiden Stellen und `PRODUCTION_URL` in `scripts/lib/production.ts` ändern.
+3. `BEFORE_LAUNCH` an beiden Stellen und `PRODUCTION_URL` in `scripts/lib/production.ts` ändern.
 
 ## Echte Anmeldung einrichten
 
@@ -127,15 +125,14 @@ Das Skript ändert keine Datenbank. Lies `import.sql` durch, bevor du es ausfüh
 
 ## Kontaktformular
 
-Lokal wird keine Nachricht verschickt. Die Simulation legt sie als Datei ab und schreibt den Pfad in die Ausgabe von `npm run dev`. Für den Betrieb muss die Empfängeradresse einmal bei Cloudflare bestätigt und die Absender-Domain `web.linz.coderdojo.net` eingerichtet werden. Bitte nie `coderdojo.net` oder `linz.coderdojo.net` dafür registrieren, siehe Spezifikation, Abschnitt 10.
+Lokal wird keine Nachricht verschickt. Die Simulation legt sie als Datei ab und schreibt den Pfad in die Ausgabe von `npm run dev`. In der Produktion verschickt Cloudflare die Mail, von `formular@web.linz.coderdojo.net` an info@linz.coderdojo.net. Wer antwortet, schreibt direkt an die Person aus dem Formular. Dafür ist bei Cloudflare unter „Email Service“ eingerichtet:
+
+- `web.linz.coderdojo.net` als Domain zum Senden. Alle DNS-Einträge dafür liegen unterhalb dieses Namens. Bitte nie `coderdojo.net` oder `linz.coderdojo.net` dafür registrieren: Der DMARC-Eintrag, der dabei entsteht, könnte die Mails anderer Dojos treffen.
+- info@linz.coderdojo.net als bestätigte Zieladresse. Nur dorthin darf die Website schreiben.
 
 Cloudflare Turnstile schützt das Formular vor Spam. Lokal sind öffentliche Testschlüssel eingetragen, die immer zustimmen. Zum Ausprobieren gibt es [weitere Testschlüssel](https://developers.cloudflare.com/turnstile/troubleshooting/testing/), zum Beispiel `3x00000000000000000000FF` als `TURNSTILE_SITE_KEY` für das Kästchen zum Anklicken. Fehlen die beiden Einträge in `.dev.vars`, ergänzt sie `npm run setup`.
 
-Für den Betrieb braucht es ein eigenes Widget im Cloudflare-Konto, mit dem Modus „Managed“ und nur dem Hostnamen `linz.coderdojo.net`. Dieser Befehl legt es an und gibt beide Schlüssel aus:
-
-```
-npx cf turnstile widgets create --name "Kontaktformular" --domains linz.coderdojo.net --widget-mode managed
-```
+Für die Produktion gibt es im Cloudflare-Konto unter „Turnstile“ das Widget **Kontaktformular** im Modus „Managed“. Es gilt für `linz.coderdojo.net` und `coderdojo-linz.coderdojo-net.workers.dev`. Seine beiden Schlüssel liegen als Geheimnisse beim Worker.
 
 ## Aufräumen
 

@@ -1,6 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
-import { BEFORE_LAUNCH } from '../src/lib/site.ts';
 import { expect, test } from './fixtures';
 
 /** One page per type. */
@@ -138,29 +137,26 @@ test.describe('without JavaScript', () => {
   });
 });
 
-test.describe('contact form', () => {
-  test.skip(BEFORE_LAUNCH, 'The contact form comes with the launch');
-  test('the contact form asks Cloudflare only when somebody uses it, and can send twice', async ({ page, foreignHosts }) => {
-    await page.goto('/#contact', { waitUntil: 'networkidle' });
-    expect(foreignHosts).toEqual([]);
-    for (const text of ['Hallo!', 'Noch etwas']) {
-      await page.getByLabel('E-Mail-Adresse').fill('eltern@example.org');
-      await page.getByLabel('Nachricht', { exact: true }).fill(text);
-      await page.getByRole('button', { name: 'Nachricht senden' }).click();
-      await expect(page.locator('[data-ergebnis]')).toContainText('Danke für deine Nachricht');
-      await expect(page.getByLabel('Nachricht', { exact: true })).toHaveValue('');
-    }
-    expect(new Set(foreignHosts.map((url) => new URL(url).host))).toEqual(new Set(['challenges.cloudflare.com']));
-  });
-  test('the contact form offers the mail address when the spam protection is blocked', async ({ page }) => {
-    await page.route('https://challenges.cloudflare.com/**', (route) => route.abort());
-    await page.goto('/#contact');
+test('the contact form asks Cloudflare only when somebody uses it, and can send twice', async ({ page, foreignHosts }) => {
+  await page.goto('/#contact', { waitUntil: 'networkidle' });
+  expect(foreignHosts).toEqual([]);
+  for (const text of ['Hallo!', 'Noch etwas']) {
     await page.getByLabel('E-Mail-Adresse').fill('eltern@example.org');
-    await page.getByLabel('Nachricht', { exact: true }).fill('Hallo!');
+    await page.getByLabel('Nachricht', { exact: true }).fill(text);
     await page.getByRole('button', { name: 'Nachricht senden' }).click();
-    await expect(page.locator('[data-ergebnis]')).toContainText('Schreib uns bitte eine E-Mail');
-    await expect(page.getByLabel('Nachricht', { exact: true })).toHaveValue('Hallo!');
-  });
+    await expect(page.locator('[data-ergebnis]')).toContainText('Danke für deine Nachricht');
+    await expect(page.getByLabel('Nachricht', { exact: true })).toHaveValue('');
+  }
+  expect(new Set(foreignHosts.map((url) => new URL(url).host))).toEqual(new Set(['challenges.cloudflare.com']));
+});
+test('the contact form offers the mail address when the spam protection is blocked', async ({ page }) => {
+  await page.route('https://challenges.cloudflare.com/**', (route) => route.abort());
+  await page.goto('/#contact');
+  await page.getByLabel('E-Mail-Adresse').fill('eltern@example.org');
+  await page.getByLabel('Nachricht', { exact: true }).fill('Hallo!');
+  await page.getByRole('button', { name: 'Nachricht senden' }).click();
+  await expect(page.locator('[data-ergebnis]')).toContainText('Schreib uns bitte eine E-Mail');
+  await expect(page.getByLabel('Nachricht', { exact: true })).toHaveValue('Hallo!');
 });
 
 test('old addresses, downloads and headers', async ({ request }) => {

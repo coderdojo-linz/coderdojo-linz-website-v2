@@ -1,6 +1,5 @@
 /**
- * linz.coderdojo.net still shows the old website. Until the address moves, every page says so, search engines stay out,
- * and there is no contact form, because sending mail needs DNS records. To work on the form, set this to false locally.
+ * linz.coderdojo.net still shows the old website. Until the address moves, every page says so and search engines stay out.
  */
 export const BEFORE_LAUNCH: boolean = true;
 export const SITE_NAME = 'CoderDojo Linz';
