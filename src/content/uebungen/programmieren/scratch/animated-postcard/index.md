@@ -62,23 +62,23 @@ Um deiner Ansichtskarte eine persönliche Note zu verleihen, verpasse ihr einfac
 1. :::bild{breite=4}
    ![Buehnenbild hochladen](img/buehnenbild_hochladen.jpg)
 
-   Klicke auf **Bühnenbild hochladen**.
+   Fahre rechts unten mit der Maus über **Hintergrund wählen** und klicke auf **Hintergrund hochladen**.
    :::
 
 2. :::bild{breite=8}
    ![Buehnenbild auswählen](img/buehnenbild_auswaehlen.jpg)
 
-   Wähle im erschienen Auswahlfenster ein Foto für deinen Hintergrund aus.
+   Wähle im erschienenen Auswahlfenster ein Foto für deinen Hintergrund aus.
    :::
 
 ## Schritt 4: Eigene Figuren einbauen und animieren
 
-In diesem bringst du etwas Leben in deine Ansichtskarte.
+In diesem Schritt bringst du etwas Leben in deine Ansichtskarte.
 
 1. :::bild{breite=4}
    ![Scratchy entfernen](img/scratchy_entfernen.jpg)
 
-   Entferne Scratchy (die Katzenfigur) indem du ihn mit der linken Maustaste anklickst und dann auf das weiße **x** im blauen Kreis klickst.
+   Entferne Scratchy (die Katzenfigur) indem du ihn mit der linken Maustaste anklickst und dann auf das Symbol mit dem **Mülleimer** klickst.
    :::
 2. :::bild{breite=4}
    ![Figur hochladen](img/figur_hochladen.jpg)
@@ -121,17 +121,17 @@ Nach dem Radieren sollte der durchsichtige Bereich das Schachbrettmuster enthalt
    Wenn du jetzt auf die **grüne Flagge** klickst, sollte sich das Boot im Wasser zufällig bewegen.
    :::
 
-## Schritt 4: Ein paar Möwen zur Szene hinzufügen
+## Schritt 5: Ein paar Möwen zur Szene hinzufügen
 
 Damit noch mehr Leben in die Karte kommt, kannst du eine Möwe hinzufügen. Da sich das Vorgehen nur im verwendeten Bild und in den Scripts vom Segelboot unterscheidet, folgt hier nur das Script - der Rest ist genauso wie beim Boot durchzuführen. Die Möwe hat eine Besonderheit, sie erzeugt von sich selbst immer wieder Kopien(Klone) die nach einer zufälligen Zeit von selbst verschwinden. Sieh dir das Script an wie das funktioniert ...
 
 :::bild
-![Größe der Figur einstellen](img/moewe_main.jpg)
+![Hauptskript der Möwe](img/moewe_main.jpg)
 
 Scripts für die Möwen:
 :::
 
-![Größe der Figur einstellen](img/moewe_wenn_klon_entstehe.jpg)
+![Skript für die Klone der Möwe](img/moewe_wenn_klon_entstehe.jpg)
 
 :::bild
 ![Karte mit Boote und Möwe](img/karte_mit_segelboot_und_moewe.jpg)
@@ -141,7 +141,7 @@ Deine Szene sollte jetzt in etwa so aussehen ...
 
 Jetzt wäre wieder ein guter Zeitpunkt deine Karte zu testen. Klick auf die **grüne Fahne** um die Animation zu starten. Es sollte sich das Boot bewegen und Möwen hin und wieder auftauchen und durchs Bild fliegen.
 
-## Schritt 5: Einen Urlaubsgruß hinzufügen
+## Schritt 6: Einen Urlaubsgruß hinzufügen
 
 Jetzt fehlt bei deiner Ansichtskarte nur noch ein kurzer Gruß.
 
@@ -153,12 +153,12 @@ Jetzt fehlt bei deiner Ansichtskarte nur noch ein kurzer Gruß.
 2. :::bild{breite=9}
    ![Gruß erstellen](img/gruss_erstellen.jpg)
 
-   Schreibe deine Gruß und ziehe ihn an die Position, an der du in haben möchtest.
+   Schreibe deinen Gruß und ziehe ihn an die Position, an der du ihn haben möchtest.
    :::
 
-## Schritt 6: Deine Ansichtskarte für Andere freischalten/veröffentlichen
+## Schritt 7: Deine Ansichtskarte für Andere freischalten/veröffentlichen
 
-Damit die Empfänger deiner Ansichtskarte diese ansehen können ohne dass du ihnen dafür einen Scratch Benutzernamen und Passwort verraten muss, gibt es die Möglichkeit Projekte in Scratch zu veröffentlichen. Solche Projekte kann sich dann jeder ansehen und ausprobieren aber nicht ändern.
+Damit die Empfänger deiner Ansichtskarte diese ansehen können ohne dass du ihnen dafür einen Scratch Benutzernamen und Passwort verraten musst, gibt es die Möglichkeit Projekte in Scratch zu veröffentlichen. Solche Projekte kann sich dann jeder ansehen und ausprobieren aber nicht ändern.
 
 :::hinweis
 Achtung: Wenn du ein Projekt veröffentlichst, dann bedenke, dass jeder dein Projekt sehen kann. Du solltest daher in deinem Projekt nur Bilder verwenden die du selbst gemacht hast. Wenn Personen auf den Bildern sind, dann sollten diese auch damit einverstanden sein, dass du das Foto verwendest!
@@ -179,7 +179,7 @@ Deine Ansichtskarte veröffentlichst du wie folgt:
    Damit sich die Empfänger Deiner Karte auskennen, was zu tun ist, kannst du ihnen im Textfeld **Anleitung** eine kurze Anleitung hinterlassen.
    :::
 
-## Schritt 7: Deine Ansichtskarte verschicken
+## Schritt 8: Deine Ansichtskarte verschicken
 
 :::bild
 ![Projekt Link kopieren](img/projekt_link.jpg)
