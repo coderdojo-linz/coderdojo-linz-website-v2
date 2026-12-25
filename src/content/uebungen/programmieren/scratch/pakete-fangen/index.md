@@ -17,7 +17,7 @@ Lade dir zuerst die [Zip Datei](figuren.zip) herunter.
 
 Du brauchst als erstes 4 Figuren:
 
-- die Geschenkspakete (aus der Scratch Bibliothek)
+- die Geschenkpakete (aus der Scratch Bibliothek)
 - das Förderband (du findest es in der ZIP-Datei)
 - den Weihnachtssack (du findest ihn in der ZIP-Datei)
 - die Mitteilung, dass du zu viele Pakete fallen gelassen hast (bitte selbst erstellen)
@@ -40,7 +40,7 @@ Danach können wir auch schon mit den Skripten beginnen.
 Wir benötigen ein paar Variablen, um
 
 - zu zählen, wie viele Pakete wir schon gefangen haben
-- uns zu merken, wie viele Pakete bereits zerbrochen sind
+- uns zu merken, wie viele Versuche noch übrig sind (jedes zerbrochene Paket kostet einen)
 - eine Möglichkeit zu haben, die Geschwindigkeit und damit die Schwierigkeit einzustellen.
 :::
 
@@ -53,7 +53,7 @@ Als erstes stellen wir die Basiseinstellungen ein. Dann wird alle 0,5 - 3 Sekund
 :::bild{breite=8}
 ![](img/script_1_2.png)
 
-Wir benötigen auch noch ein paar Funktionsblöcke ("Weitere Blöcke"). Damit werden wir das Haupt-Skript ein wenig aufteilen.
+Wir benötigen auch noch ein paar Funktionsblöcke ("Meine Blöcke"). Damit werden wir das Haupt-Skript ein wenig aufteilen.
 :::
 
 
@@ -81,7 +81,7 @@ Auch der Geschenk-Sack möchte am Anfang an die richtige Position gestellt werde
 :::bild{breite=4}
 ![](img/script_3_2.png)
 
-Hier definieren wir einen Funktionsblock ("Weitere Blöcke"), damit wir die Positionsformel nicht jedes mal eingeben müssen.
+Hier definieren wir einen Funktionsblock ("Meine Blöcke"), damit wir die Positionsformel nicht jedes Mal eingeben müssen.
 :::
 
 :::bild{breite=8}
@@ -109,7 +109,7 @@ Diese Figur solltest du selbst entwerfen. Lass dir etwas Lustiges oder Tröstend
 :::bild{breite=4}
 ![](img/script_4_1.png)
 
-Auch dafür sind die Skripte sehr einfach und legen nur die Position fest. Ausserdem soll die Abschiedsnachricht angezeigt werden, wenn das Spiel beendet wurde.
+Auch dafür sind die Skripte sehr einfach und legen nur die Position fest. Außerdem soll die Abschiedsnachricht angezeigt werden, wenn das Spiel beendet wurde.
 :::
 
-**Viel Spass beim Pakete sammeln!**
+**Viel Spaß beim Pakete sammeln!**
