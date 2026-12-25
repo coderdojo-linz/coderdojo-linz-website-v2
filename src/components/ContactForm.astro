@@ -1,5 +1,5 @@
 ---
-import { CONTACT_EMAIL } from '../lib/site';
+import { CONTACT_EMAIL, IS_PROTOTYPE } from '../lib/site';
 
 interface Props {
   text: string;
@@ -15,7 +15,7 @@ const { text, topic, muted = false } = Astro.props;
     <h2>Kontakt</h2>
     <p class="text-center">{text}</p>
     {/* Hidden without JavaScript, because the spam protection needs it. The mail address below always works. */}
-    <form method="post" action="/api/contact" data-kontakt class="space-y-4" hidden>
+    {!IS_PROTOTYPE && <form method="post" action="/api/contact" data-kontakt class="space-y-4" hidden>
       <input type="hidden" name="thema" value={topic} />
       <div class="absolute -left-[5000px]" aria-hidden="true">
         <label>Dieses Feld bitte leer lassen <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
@@ -32,8 +32,8 @@ const { text, topic, muted = false } = Astro.props;
       <div data-spamschutz class="flex justify-center empty:hidden"></div>
       <p class="text-center"><button class="knopf">Nachricht senden</button></p>
       <p data-ergebnis role="status" class="text-center font-medium"></p>
-    </form>
-    <p class="text-center">Du kannst uns auch direkt schreiben: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    </form>}
+    <p class="text-center">{IS_PROTOTYPE ? 'Das Kontaktformular ist im Prototyp ausgeschaltet. Du kannst uns direkt schreiben:' : 'Du kannst uns auch direkt schreiben:'} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
   </div>
 </section>
 

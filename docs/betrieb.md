@@ -1,6 +1,6 @@
 # Betrieb
 
-Diese erste Fassung läuft nur lokal. Dieses Dokument beschreibt, was dafür eingestellt werden kann. Veröffentlichung, Umstellung der Adresse und Sicherungen stehen in den Abschnitten 10 und 11 der [Spezifikation](../specs/2026-12-25-tech-redesign.md) und kommen hierher, sobald sie ausprobiert sind.
+Die neue Website läuft lokal und als [Prototyp](#prototyp-auf-cloudflare) auf Cloudflare. Veröffentlichung, Umstellung der Adresse und Sicherungen stehen in den Abschnitten 10 und 11 der [Spezifikation](../specs/2026-12-25-tech-redesign.md) und kommen hierher, sobald sie ausprobiert sind.
 
 ## Einstellungen
 
@@ -14,6 +14,28 @@ Lokal stehen alle Einstellungen in `.dev.vars`. Die Datei entsteht mit `npm run 
 | `CLUB_TENANT_ID`, `MENTOR_GROUP_ID`          | Microsoft-Tenant und Gruppe der Mentoren                                                  |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Schlüssel für den Spamschutz im Kontaktformular                                           |
 | `…_CLIENT_ID`, `…_CLIENT_SECRET`             | Zugangsdaten je Anbieter. Ist die `ID` leer, erscheint der Anbieter nicht                 |
+
+## Prototyp auf Cloudflare
+
+Der Prototyp steht unter https://coderdojo-linz-test.coderdojo-net.workers.dev. Wer den Link hat, kann ihn öffnen. Suchmaschinen sollen ihn nicht aufnehmen. Die echte Website und das DNS von `coderdojo.net` sind davon nicht berührt.
+
+- Er hat einen eigenen Worker und eine eigene Datenbank in der EU, beide mit dem Namen `coderdojo-linz-test`. Beides kann man später löschen.
+- Website und Mentorenbereich teilen sich hier eine Adresse. Alte Skripte in den Übungsanleitungen könnten deshalb im Namen angemeldeter Personen handeln. **Bitte keine echten Mentorendaten eintragen**, außer den Konten der Testpersonen.
+- Anmelden kann man sich nur mit dem Vereinskonto. Dafür gibt es die App-Registrierung **CoderDojo Linz Website (Prototyp)**. Ihr Geheimnis läuft am 25. Dezember 2027 ab.
+- Das Kontaktformular ist ausgeschaltet, weil der Versand Einträge im DNS braucht.
+
+Eine neue Fassung veröffentlicht man von Hand:
+
+```
+npm run deploy:prototype
+```
+
+Davor braucht es einmal je Rechner:
+
+1. `npx cf auth create prototype --no-browser --scopes user:read account:read workers_scripts:write workers:write d1:write workers_tail:read workers_observability:read workers_observability_telemetry:write` und die Bestätigung mit dem angezeigten Code
+2. die Datei `.dev.vars.prototype` mit denselben Einträgen wie `.dev.vars` und den Werten des Prototyps. Sie kommt nie ins Repository.
+
+Gibt es neue Migrationen, kommen sie zuerst: `npx cf d1 migrations apply <Datenbank-ID> --profile prototype`. Die ID steht in `cloudflare.config.ts`.
 
 ## Echte Anmeldung einrichten
 

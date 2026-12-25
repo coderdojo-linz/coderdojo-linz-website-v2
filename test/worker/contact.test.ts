@@ -12,7 +12,7 @@ const send = (fields: Partial<typeof MESSAGE> = {}, headers: Record<string, stri
 /** The answer of Cloudflare Turnstile. */
 const turnstile = (answer: { success: boolean; 'error-codes'?: string[] }) =>
   vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json(answer));
-const mail = () => vi.spyOn(env.CONTACT_MAIL, 'send').mockResolvedValue({ messageId: '1' } as never);
+const mail = () => vi.spyOn(env.CONTACT_MAIL as SendEmail, 'send').mockResolvedValue({ messageId: '1' } as never);
 
 beforeEach(() => void turnstile({ success: true }));
 
@@ -68,7 +68,7 @@ it('refuses forms on other websites', async () => {
   expect((await send({}, { origin: 'https://evil.example.com' })).status).toBe(403);
 });
 it('says so when the message could not be sent', async () => {
-  vi.spyOn(env.CONTACT_MAIL, 'send').mockRejectedValue(new Error('down'));
+  vi.spyOn(env.CONTACT_MAIL as SendEmail, 'send').mockRejectedValue(new Error('down'));
   vi.spyOn(console, 'error').mockImplementation(() => undefined);
   expect((await send()).status).toBe(500);
 });

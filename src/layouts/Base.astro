@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Navigation from '../components/Navigation.astro';
+import Prototype from '../components/Prototype.astro';
 import { SITE_NAME } from '../lib/site';
 
 interface Props {
@@ -36,6 +37,7 @@ const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
     <a href="#inhalt" class="sr-only focus:not-sr-only focus:fixed focus:top-1 focus:left-1 focus:z-50 focus:bg-white focus:p-3">Zum Inhalt springen</a>
     <Navigation />
     <main id="inhalt" class="grow pt-[50px]">
+      <Prototype />
       <slot />
     </main>
     <Footer />

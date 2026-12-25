@@ -44,6 +44,7 @@ export interface ContactMessage {
 
 /** One confirmed club address receives the messages. The visitor is the reply address, never the sender. */
 export async function sendContact(message: ContactMessage) {
+  if (!env.CONTACT_MAIL) throw new ApiError('not_found', 'Das Kontaktformular ist hier ausgeschaltet. Bitte schreib uns eine E-Mail.');
   await env.CONTACT_MAIL.send({
     from: { email: 'formular@web.linz.coderdojo.net', name: 'CoderDojo Linz Website' },
     to: CONTACT_EMAIL,
