@@ -26,7 +26,7 @@ Das Spiel besteht aus nur zwei Figuren: einer Zelle für das Spielfeld und versc
    ![Karte hinzufügen](img/hochladen.png)
 
    Die Figur *Zelle* besteht aus mehreren Kostümen; einer nicht aufgedeckten Zelle, einer Bombe, einer leeren Zelle, einer Fahne und den Ziffern 1 bis 8. Damit du nicht alle Figuren selbst zeichnen musst, kannst du die Figur unter
-   [https://scratch-minesweeper/Zelle.sprite2/](https://scratch-minesweeper/Zelle.sprite2/) downloaden.
+   [Zelle.sprite2](Zelle.sprite2) downloaden.
    :::
 
 3. :::bild
@@ -98,7 +98,7 @@ Wenn du alle Variablen und Listen richtig angelegt hast, solltest du bei den Fig
 1. :::bild
    ![Bomben platzieren](img/code-zelle-4.png)
 
-   Jetzt werden auf dem Spielfeld die Bomben platziert. Mittels Zufallszahl wird die Position der Bomben ermittelt und in der Liste *zellen* mit einem *b* gekennzeichnet.
+   Jetzt werden auf dem Spielfeld die Bomben platziert. Mittels Zufallszahl von 1 bis 100 wird die Position der Bomben ermittelt und in der Liste *zellen* mit einem *b* gekennzeichnet.
    :::
 
 1. :::bild
