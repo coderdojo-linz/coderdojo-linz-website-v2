@@ -27,13 +27,15 @@ Das Spiel basiert auf dem Spiel [Gravity!! von gilnz21](https://scratch.mit.edu/
 1. :::bild
    ![Bühnenbild anlegen](img/hintergrund.png)
 
-   Suche dir ein Bühnenbild für dein Spiel aus.
+   Klicke rechts unten auf *Hintergrund wählen* und suche dir ein Bühnenbild für dein Spiel aus.
    :::
 
 1. :::bild
    ![Pico hinzufügen](img/pico.png)
 
    Füge eine Figur hinzu, die die Sterne fangen soll. In diesem Beispiel haben wir Pico ausgewählt. Passe die Größe der Figur an, so dass sie gut in dein Bühnenbild passt.
+
+   Klicke dann unter der Bühne auf das Feld *Richtung* und wähle den Drehtyp *links-rechts* (das mittlere Symbol). Sonst läuft Pico nach links kopfüber.
    :::
 
 1. :::bild
@@ -61,7 +63,7 @@ Das Spiel basiert auf dem Spiel [Gravity!! von gilnz21](https://scratch.mit.edu/
 1. :::bild{breite=8}
    ![Spiel starten](img/code-pico-1.png)
 
-   Wenn das Spiel gestartet wird, setze die Anzahl der Punkt auf 0 und die Zeit auf 20.
+   Wenn das Spiel gestartet wird, setze die Anzahl der Punkte auf 0 und die Zeit auf 20.
    Jede Sekunde muss der Wert für die Zeit um 1 reduziert werden. Wenn die Zeit abgelaufen ist, sende eine Nachricht *SpielVorbei* an alle, stoppe die anderen Skripte und sage dem Spieler, wie viele Punkte er erreicht hat.
    :::
 
@@ -88,7 +90,7 @@ Das Spiel basiert auf dem Spiel [Gravity!! von gilnz21](https://scratch.mit.edu/
 1. :::bild{breite=4}
    ![Code Stern](img/code-stern-2.png)
 
-   Wenn ein neuer Klon entsteht, warte bis dieser von Pico berührt wird. Dann erhöhe die Punkte um eins, erzeuge einen neuen Klon und lösche den Alten.
+   Wenn ein neuer Klon entsteht, warte bis dieser von Pico berührt wird. Dann erhöhe die Punkte um eins, erzeuge einen neuen Klon und lösche den alten.
    :::
 
 1. :::bild{breite=4}
