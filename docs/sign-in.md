@@ -7,7 +7,7 @@
 - Being in the Microsoft tenant is not enough, because other dojos share it. Only the mentor group counts.
 - One person, one login. Linking accounts is off on purpose: a second link could take over an account.
 - An organizer who can sign in must always remain. New ways to remove power need `isDispensable` in the statement itself.
-- We store no provider tokens, IP addresses or browsers. Better Auth would store them by default, and some only at the second sign-in. Look at the tables after an update or a new option, not only at the documentation.
+- We store no provider tokens, profile pictures, IP addresses or browsers. Better Auth would store them by default, and some only at the second sign-in. Look at the tables after an update or a new option, not only at the documentation.
 
 ## Better Auth gotchas
 
@@ -28,4 +28,4 @@
 
 Our own endpoints go through `endpoint()` in `src/lib/api.ts`, and a test fails for each one that is missing in the permission table. Better Auth protects only its own endpoints, so the `Origin` check there is ours.
 
-Only the club account has been tried for real, with a group member. `test/worker/sign-in.test.ts` answers in their format. If a real provider behaves differently, correct the simulation first and then the code.
+Only the club account (with a group member) and Google (with an invitation) have been tried for real. `test/worker/sign-in.test.ts` answers in their format. If a real provider behaves differently, correct the simulation first and then the code.

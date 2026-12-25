@@ -44,9 +44,16 @@ az login --tenant codingclublinz.onmicrosoft.com --allow-no-subscriptions
 
 Ein neues Geheimnis erzeugt `az ad app credential reset --id <ENTRA_CLIENT_ID> --append --years 1`. Es gehört nur in `.dev.vars`.
 
+Für Google gibt es das Projekt **CoderDojo Linz Mentors Local** (`coderdojo-linz-mentors-local`). Der Client darin erlaubt nur `http://localhost:4321`. Die Einstellungen stehen in der Google Cloud Console unter „Google Auth Platform“:
+
+- Zielgruppe **Extern**. „Intern“ ließe nur Konten der eigenen Google-Organisation zu.
+- Status **Testing** genügt lokal. Eine Liste von Testpersonen braucht es nicht, weil die Website nur Name, E-Mail-Adresse und Profil abfragt ([Hilfe von Google](https://support.google.com/cloud/answer/15549945)).
+- Google zeigt das Geheimnis nur beim Anlegen. Ist es verloren, erzeugt man beim Client ein neues. Es gehört nur in `.dev.vars`.
+- Google löscht Clients, die sechs Monate lang niemand benutzt ([Hilfe von Google](https://support.google.com/cloud/answer/15549257)).
+
 Die Registrierung für private Microsoft-Konten darf später nie ersetzt werden, nur ihr Geheimnis. Sonst kennt die Website alle diese Personen nicht mehr.
 
-Mit dem Vereinskonto ist die Anmeldung lokal ausprobiert. Offen sind die anderen Anbieter und ein Vereinskonto außerhalb der Gruppe, das abgelehnt werden muss. Die Tests spielen die Antworten der Anbieter nach.
+Mit dem Vereinskonto und mit Google (samt Einladung) ist die Anmeldung lokal ausprobiert. Offen sind private Microsoft-Konten, GitHub und ein Vereinskonto außerhalb der Gruppe, das abgelehnt werden muss. Die Tests spielen die Antworten der Anbieter nach.
 
 ## Die erste Person mit der Rolle Organisation
 

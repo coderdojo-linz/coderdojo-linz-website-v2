@@ -12,6 +12,8 @@ interface Account {
   groups?: string[];
 }
 
+const PICTURE = 'https://pictures.example/nora';
+
 /** Answers for the provider in the format it really uses. */
 function mockProvider(provider: Provider, account: Account) {
   const now = Math.floor(Date.now() / 1000);
@@ -29,7 +31,15 @@ function mockProvider(provider: Provider, account: Account) {
       if (provider === 'github') return Response.json(tokens);
       const claims =
         provider === 'google'
-          ? { iss: 'https://accounts.google.com', sub: account.id, name, email: account.email, email_verified: true, given_name: name }
+          ? {
+              iss: 'https://accounts.google.com',
+              sub: account.id,
+              name,
+              email: account.email,
+              email_verified: true,
+              given_name: name,
+              picture: PICTURE,
+            }
           : {
               iss: `https://login.microsoftonline.com/${account.tid}/v2.0`,
               sub: account.id,
@@ -44,7 +54,7 @@ function mockProvider(provider: Provider, account: Account) {
     // Microsoft sends "sub" and no "id".
     if (url.startsWith('https://graph.microsoft.com/oidc/userinfo')) return Response.json({ sub: account.id, name, email: account.email });
     if (url === 'https://api.github.com/user')
-      return Response.json({ id: account.id, login: 'x', name, email: account.email ?? null, avatar_url: '' });
+      return Response.json({ id: account.id, login: 'x', name, email: account.email ?? null, avatar_url: PICTURE });
     if (url === 'https://api.github.com/user/emails')
       return Response.json(account.email ? [{ email: account.email, primary: true, verified: true }] : []);
     throw new Error(`unexpected request to ${url}`);
@@ -153,6 +163,7 @@ describe('private accounts', () => {
     expect(second.error).toBeNull();
     expect(await pageStatus(second.session)).toBe(200);
     expect(await count('user', "id <> 'user-organizer'")).toBe(1);
+    expect(await count('user', 'image IS NOT NULL'), 'no profile picture').toBe(0);
   });
   it('microsoft-personal works without an email address', async () => {
     await addPerson('nora');

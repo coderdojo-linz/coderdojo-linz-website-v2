@@ -54,6 +54,7 @@ export const authOptions = {
   databaseHooks: {
     user: {
       create: {
+        before: async (created) => ({ data: { ...created, image: null } }), // Google and GitHub send a profile picture
         after: async (created, ctx) => {
           try {
             const token = await invitationToken();
