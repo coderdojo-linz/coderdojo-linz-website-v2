@@ -18,37 +18,37 @@ In diesem Spiel fliegst du als Fledermaus zwischen Röhren hindurch, jedoch ohne
 
 ## Bühne & Figuren
 
-Zunächst bereiten wir die Bühne und die Figuren -- eine Fledermaus, sowie Röhren durch welche unsere Fledermaus hindurchfliegen soll -- für unser Spiel benötigen vor.
+Zunächst bereiten wir die Bühne und die Figuren -- eine Fledermaus, sowie Röhren durch welche unsere Fledermaus hindurchfliegen soll -- für unser Spiel vor.
 
 :::bild
 ![](img/buehne.png)
 
-Als erstes legst du fest, wie dein Hintergrund aussehen sollte. Wähle für dieses Quiz das Bühnenbild *Mountain* aus.
+Als erstes legst du fest, wie dein Hintergrund aussehen sollte. Klicke rechts unten auf *Hintergrund wählen* und nimm für dieses Spiel das Bild *Mountain*.
 :::
 
 :::bild
 ![](img/figure-fledermaus.png)
 
-Als erstes löscht du bereits vorhandene *Scratchy* Figur und suchst als Fledermaus die Figure *Bat* aus der Bibliothek aus. Pass' die Größe der Fledermaus noch auf 50% an.
+Als erstes löschst du die bereits vorhandene Figur *Scratchy* und suchst als Fledermaus die Figur *Bat* aus der Bibliothek aus. Pass' die Größe der Fledermaus noch auf 50% an.
 :::
 
 
 :::bild
 ![](img/figure-roehre1.png)
 
-Die weiteren Figuren werden wir selber zeichen. Beginnen wir nächstes mit den Röhren. Erstelle eine neue leere Figure die wir selber *malen* werden. Zeichne zuerst ein Rechteck mit maximaler Höhe.
+Die weiteren Figuren werden wir selber zeichnen. Beginnen wir mit den Röhren. Erstelle eine neue leere Figur, die wir selber *malen* werden. Zeichne zuerst ein Rechteck mit maximaler Höhe.
 :::
 
 :::bild
 ![](img/figure-roehre2.png)
 
-Danach verwende den Radierer um das Rechteck in der Mitte in ein oberes und unteres Stück aufzuteilen. Benne dann das Kostum und die Figur noch in *Röhre* um.
+Danach verwende den Radierer um das Rechteck in der Mitte in ein oberes und unteres Stück aufzuteilen. Benenne dann das Kostüm und die Figur noch in *Roehre* um.
 :::
 
 :::bild
 ![](img/figure-roehre3.png)
 
-Platziere die Röhre au der Bühne dann noch rechts neben der Fledermaus.
+Platziere die Röhre auf der Bühne dann noch rechts neben der Fledermaus.
 :::
 
 :::bild
@@ -63,16 +63,18 @@ Da wir nun alles vorbereitet haben, können wir den Figuren nun auch Leben einha
 
 Sobald wir einen Klick mit der linken Maustaste machen, soll die Fledermaus mit ihrem Flug beginnen und sie steigt hinauf. Wenn du nicht mehr klickst, fängt die Fledermaus jedoch an zu sinken.
 
-Achte beim Programmieren der Skripte immer drauf, dass du die richtige Figur ausgewählt hast.
+Achte beim Programmieren der Skripte immer darauf, dass du die richtige Figur ausgewählt hast.
 
 ### Fledermaus
 
 Wähle zuerst die Fledermaus aus.
 
 :::bild
-![](img/skript-fledermaus.png)
+![Skript der Fledermaus](img/skript-fledermaus.png)
 
-...
+Beim Start fliegt die Fledermaus an ihren Platz links von der Mitte. Dann wartet sie ganz kurz, damit die Röhre zuerst wieder an den rechten Rand springen kann.
+
+Solange sie keine Röhre berührt, wiederholt sich immer das Gleiche: Ist die Maustaste gedrückt, steigt die Fledermaus nach oben. Sonst sinkt sie langsam nach unten. Berührt sie eine Röhre, ist das Spiel vorbei und alles stoppt.
 :::
 
 ### Röhre
@@ -88,16 +90,17 @@ Mit diesem Skript _initialisierst_ du die Röhre. Das heißt du legst fest wo si
 :::bild
 ![](img/skript-roehre2.png)
 
-Mit diesem Skript wird die *Röhre* von rechten zum linken Rand der Bühne bewegt. Wenn die Röhre den linken Rand berührt springt sie wieder zurück zum rechten Rand.
+Mit diesem Skript wird die *Röhre* vom rechten zum linken Rand der Bühne bewegt. Wenn die Röhre den linken Rand berührt springt sie wieder zurück zum rechten Rand.
 :::
 
 ## Weitere Ideen
 
-Kannst du das Spiel noch mit weiteren Ideen noch ausbauen? Versuche zum Beispiel:
+Kannst du das Spiel noch weiter ausbauen? Versuche zum Beispiel:
 
 - einen Punktezähler einzubauen, damit du siehst wie oft du der Röhre entwischen konntest?
 
 - Schwierigkeitslevels einzubauen, damit die Röhre immer schneller wird, je öfter du ihr entwischt bist?
+- das Spiel auch dann zu beenden, wenn die Fledermaus den Boden berührt?
 
 ## Herunterladen
 
