@@ -42,13 +42,6 @@ const others = PROVIDERS.filter((p) => !p.club);
         </>
       )
     }
-    {
-      import.meta.env.DEV && (
-        <p>
-          <a class="knopf knopf-hell w-full" href="/dev/anmelden-als">Anmelden als … (nur auf Entwicklungsrechnern)</a>
-        </p>
-      )
-    }
     <p class="mt-8">Dieser Bereich ist für Mentorinnen und Mentoren. Kinder und Eltern brauchen keine Anmeldung.</p>
     <p>Du möchtest mithelfen? Schreib uns an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
   </div>

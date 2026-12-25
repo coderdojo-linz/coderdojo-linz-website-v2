@@ -8,7 +8,7 @@ Public pages, tutorials, dates, and an area for mentors. Built with [Astro](http
 
 ## Start
 
-You need [Node 26](https://nodejs.org/) and Git. No accounts are necessary.
+You need [Node 26](https://nodejs.org/) and Git. The public pages and all tests work without any account.
 
 ```
 npm ci
@@ -16,23 +16,23 @@ npm run setup    # settings, local database, example data
 npm run dev      # http://localhost:4321
 ```
 
-The mentor area is at http://localhost:4321/mentoren-bereich. While developing, the sign-in page offers "Anmelden als …" with invented people: Olga and Emil organize, Mia and Max are mentors. This page is not part of the build.
+The mentor area is at http://localhost:4321/mentoren-bereich. It needs a real sign-in, also while developing: [docs/betrieb.md](docs/betrieb.md) explains the setup and how the first person becomes an organizer. The people in the example data are invented, nobody can sign in as them.
 
-To look at the website on a phone in the same network: `npm run dev -- --host`
+To look at the website on a phone in the same network: `npm run dev -- --host`. This shows the public pages only, because the sign-in works only at `localhost`.
 
 To start over with fresh example data: stop the server, delete the folder `.cloudflare/state`, run `npm run setup`.
 
 ## Checks
 
-| Command                           | What it does                                                                     |
-| --------------------------------- | -------------------------------------------------------------------------------- |
-| `npm run check:content`           | Missing pictures and links, picture sizes, GPS positions, with German messages   |
-| `npm run typecheck`               | Types                                                                            |
-| `npm run lint` / `npm run format` | Biome: check / fix                                                               |
-| `npm test`                        | Server rules in the Workers runtime: sign-in, permissions, dates, invitations    |
-| `npm run build`                   | Builds the website                                                               |
-| `npm run check:build`             | All 2,635 addresses of the old website, redirects, no local sign-in in the build |
-| `npm run e2e`                     | Browser tests of the finished build: desktop, 360 px phone, iPhone               |
+| Command                           | What it does                                                                   |
+| --------------------------------- | ------------------------------------------------------------------------------ |
+| `npm run check:content`           | Missing pictures and links, picture sizes, GPS positions, with German messages |
+| `npm run typecheck`               | Types                                                                          |
+| `npm run lint` / `npm run format` | Biome: check / fix                                                             |
+| `npm test`                        | Server rules in the Workers runtime: sign-in, permissions, dates, invitations  |
+| `npm run build`                   | Builds the website                                                             |
+| `npm run check:build`             | All 2,635 addresses of the old website, redirects, positions in pictures       |
+| `npm run e2e`                     | Browser tests of the finished build: desktop, 360 px phone, iPhone             |
 
 The browser tests need the browsers once: `npx playwright install chromium webkit`. Two test runs at the same time need different ports: `E2E_PORT=4398 npm run e2e -- --project phone`.
 

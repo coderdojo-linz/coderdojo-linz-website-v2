@@ -167,6 +167,5 @@ test('old addresses, downloads and headers', async ({ request }) => {
   expect([redirect.status(), redirect.headers()['location']]).toEqual([301, '/termine/']);
   const picture = await request.get('/uebungsanleitungen/programmieren/scratch/fang-mich/endgame.png');
   expect(picture.headers()['access-control-allow-origin']).toBe('*');
-  expect((await request.get('/dev/anmelden-als')).status()).toBe(404);
   expect((await request.get('/api/me')).status()).toBe(404);
 });

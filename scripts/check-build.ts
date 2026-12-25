@@ -50,10 +50,6 @@ for (const address of legacy) {
 }
 for (const rule of rules) if (!works(rule.to, 1)) problems.push(`Weiterleitung ins Leere oder doppelt: ${rule.from} -> ${rule.to}`);
 
-for (const file of globSync(`${OUTPUT}/**/*.{js,mjs,json}`)) {
-  if (/anmelden-als|demo-olga/i.test(readFileSync(file, 'utf8'))) problems.push(`Die lokale Anmeldung ist im Build enthalten: ${file}`);
-}
-
 const pictures = globSync(`${ASSETS}/**/*.{jpg,jpeg,png,webp,JPG,PNG}`);
 for (const file of pictures) {
   const data = readFileSync(file);

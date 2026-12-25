@@ -6,7 +6,6 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'astro/config';
 import contentFiles from './integrations/content-files.ts';
-import devSignIn from './integrations/dev-sign-in.ts';
 import { blockPlugin, htmlPlugin } from './src/markdown/plugins.ts';
 
 export default defineConfig({
@@ -28,7 +27,6 @@ export default defineConfig({
     // /termine comes from the Worker, so the build does not know it.
     sitemap({ customPages: ['https://linz.coderdojo.net/termine/'] }),
     contentFiles(),
-    devSignIn(),
   ],
   image: { layout: 'constrained', breakpoints: [480, 800, 1280, 1920] },
   markdown: {

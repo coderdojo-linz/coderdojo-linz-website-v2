@@ -27,7 +27,7 @@ const secret = parseEnv(readFileSync('.dev.vars', 'utf8'))['BETTER_AUTH_SECRET']
 interface Fixtures {
   /** The local test database, filled with the example data before every test. */
   db: DatabaseSync;
-  /** Signs in as one of the people in scripts/lib/seed.ts, by writing a session. The build has no test sign-in. */
+  /** Signs in as one of the people in scripts/lib/seed.ts, by writing a session. The site has no test sign-in. */
   signIn: (id: string) => Promise<void>;
   /** Collects requests to other websites. */
   foreignHosts: string[];
