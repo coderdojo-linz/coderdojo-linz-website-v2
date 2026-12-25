@@ -91,7 +91,7 @@ Sollten diese Dinge für dich neu sein, dann baue erst ein paar Level 1-Spiele u
 
    Jetzt wieder zu etwas komplizierterem, dem Script für die Ballons. Ähnlich wie die Hühner fliegen sie herum. Allerdings bewegen sie sich nicht von unten nach oben, sondern von links nach rechts. Sie sollen die Richtung zufällig wählen, also manchmal von links nach rechts und manchmal von rechts nach links fliegen.
 
-   Vergiss nicht, für die Ballons zwei Variablen zu erstellen. Die erste heißt **direction** und gilt _für alle Figuren_. Die zweite Variable **hit** muss wie bei den Hühnern muss auch diese Variable _nur für diese Figur_ gelten.
+   Vergiss nicht, für die Ballons zwei Variablen zu erstellen. Die erste heißt **direction** und gilt _für alle Figuren_. Die zweite Variable **hit** muss wie bei den Hühnern _nur für diese Figur_ gelten.
    :::
 
 2. :::bild{breite=7}
@@ -119,4 +119,4 @@ Hast du noch nicht genug? Hier ein paar Erweiterungsideen:
 * Füge weitere, sich bewegende Figuren dazu (z.B. Flugzeuge), die man entweder auch treffen muss oder die man auf keinen Fall abschießen darf.
 * Sorge dafür, dass mehrere Hühner gleichzeitig auftauchen können (Achtung: Ist nicht einfach!)
 
-Möchtest du vielleicht jetzt **das Moorhuhn Jagd-Spiel mal textuell programmieren**? Wir haben eine entsprechende [Anleitung](../..//web/moorhuhn-jagd/) für dich erstellt.
+Möchtest du vielleicht jetzt **das Moorhuhn Jagd-Spiel mal textuell programmieren**? Wir haben eine entsprechende [Anleitung](/uebungsanleitungen/programmieren/web/moorhuhn-jagd/) für dich erstellt.
