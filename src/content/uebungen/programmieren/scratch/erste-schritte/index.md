@@ -25,23 +25,27 @@ aliases:
 1. :::bild{breite=8}
    ![Erste Schritte in Scratch](img/neues-scratch-projekt.png)
 
-   Du findest alle Figuren des Projekts im linken unteren Bereich. Im Moment gibt es hier nur Scratchy, die Katze. Wenn du sie auswählst, kannst du bestimmen, was sie machen soll. Dazu gibt es in der Mitte verschiedene Blöcke, mit denen du sie steuern kannst.
+   Du findest alle Figuren des Projekts rechts unter der Bühne. Im Moment gibt es hier nur Scratchy, die Katze. Wenn du sie auswählst, kannst du bestimmen, was sie machen soll. Dazu gibt es links verschiedene Blöcke, mit denen du sie steuern kannst.
    :::
 
 2. :::bild{breite=12}
    ![Erste Schritte von Scratchy](img/erste-schritte-scratchy.png)
 
-   Lass Scratchy ein paar Schritte laufen. Wähle dazu den Block *gehe 10er Schritt* und ziehe ihn nach rechts in den leeren grauen Bereich. Wenn du auf den blauen Block klickst, führt Scratchy den Befehl aus. Sie läuft 10 Schritte. Klickst du nochmal, läuft sie wieder 10 Schritte. Den Wert im weißen Feld kannst du verändern, um Scratchy mehr Schritte gehen zu lassen.
+   Lass Scratchy ein paar Schritte laufen. Wähle dazu den Block *gehe 10er Schritt* und ziehe ihn nach rechts in den leeren Bereich. Wenn du auf den blauen Block klickst, führt Scratchy den Befehl aus. Sie läuft 10 Schritte. Klickst du nochmal, läuft sie wieder 10 Schritte. Den Wert im weißen Feld kannst du verändern, um Scratchy mehr Schritte gehen zu lassen.
    :::
 
 3. :::bild{breite=4}
-   ![Mehre Blöcke kombinieren](img/scratchy-geht-im-kreis.png)
+   ![Mehrere Blöcke kombinieren](img/scratchy-geht-im-kreis.png)
 
    Du kannst auch mehrere Blöcke kombinieren, um Scratchy mehrere Aufgaben ausführen zu lassen. Lass Scratchy zuerst 100 Schritte laufen, dann warte eine Sekunde und dann drehe sie um 90 Grad. Wenn du das viermal wiederholst, läuft Scratchy im Kreis. Den Befehl, *warte 1 Sekunden*, findest du bei den gelben Blöcken *Steuerung*.
-   Klicke den ganzen entstanden Block an, um zuzusehen, wie Scratchy deine Befehle ausführt.
+   Klicke den ganzen entstandenen Block an, um zuzusehen, wie Scratchy deine Befehle ausführt.
    :::
 
 ## Scratchy malt
+
+:::hinweis
+Die Malstift-Blöcke musst du erst dazuholen: Klicke ganz unten links auf *Erweiterung hinzufügen* und wähle *Malstift*.
+:::
 
 1. :::bild{breite=4}
    ![Scratchy malt](img/scratchy-malt.png)
@@ -56,9 +60,9 @@ aliases:
    :::
 
 3. :::bild{breite=4}
-   ![Wische Malspuren weg](img/wische-malspuren-weg.png)
+   ![Lösche alles](img/wische-malspuren-weg.png)
 
-   Mit dem Block *wische Malspuren weg*, kannst du alles wieder löschen.
+   Mit dem Block *lösche alles* kannst du alles wieder löschen.
    :::
 
 4. :::bild{breite=6}
