@@ -9,7 +9,7 @@ export const prerender = false;
 if (await currentPerson(Astro.request.headers)) return Astro.redirect('/mentoren-bereich');
 
 const MESSAGES: Record<string, string> = {
-  not_in_mentor_group: 'Dein Vereinskonto gehört nicht zur Mentorengruppe. Verwende dein privates Konto, oder bitte jemanden von der Organisation, dich in die Gruppe aufzunehmen.',
+  not_in_mentor_group: 'Dein Vereinskonto gehört nicht zur Mentorengruppe. Wenn du eingeladen wurdest, melde dich mit Google oder GitHub an. Sonst bitte jemanden von der Organisation, dich in die Gruppe aufzunehmen.',
   invitation_required: 'Dieses Konto kennen wir noch nicht. Bitte jemanden von der Organisation um einen Einladungslink.',
   invitation_invalid: 'Dieser Einladungslink ist abgelaufen oder wurde schon verwendet. Bitte jemanden von der Organisation um einen neuen.',
   sign_in_incomplete: 'Dieser Einladungslink ist abgelaufen oder wurde schon verwendet. Bitte jemanden von der Organisation um einen neuen.',

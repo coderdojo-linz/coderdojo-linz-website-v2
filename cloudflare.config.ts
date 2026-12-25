@@ -26,8 +26,6 @@ export default defineConfig({
       MENTOR_GROUP_ID: bindings.secret(),
       ENTRA_CLIENT_ID: bindings.secret(),
       ENTRA_CLIENT_SECRET: bindings.secret(),
-      MICROSOFT_CLIENT_ID: bindings.secret(),
-      MICROSOFT_CLIENT_SECRET: bindings.secret(),
       GOOGLE_CLIENT_ID: bindings.secret(),
       GOOGLE_CLIENT_SECRET: bindings.secret(),
       GITHUB_CLIENT_ID: bindings.secret(),

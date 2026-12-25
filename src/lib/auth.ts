@@ -1,14 +1,12 @@
 import { drizzleAdapter } from '@better-auth/drizzle-adapter';
 import { APIError, getOAuthState } from 'better-auth/api';
 import { type BetterAuthOptions, betterAuth } from 'better-auth/minimal';
-import { genericOAuth } from 'better-auth/plugins/generic-oauth';
 import { eq } from 'drizzle-orm';
 import { env, IS_LOCAL, waitUntil } from './config';
 import { db, newId, nowIso, schema } from './db';
 import { acceptInvitation, hasOpenInvitation } from './people';
 import type { Person } from './schema';
 
-const MICROSOFT_PERSONAL = 'https://login.microsoftonline.com/consumers/oauth2/v2.0';
 const { people, user } = schema;
 
 /** The secret part of the invitation link. It travels through the sign-in in an encrypted cookie. */
@@ -128,30 +126,6 @@ export const authOptions = {
       },
     }),
   },
-  plugins: [
-    genericOAuth({
-      config: env.MICROSOFT_CLIENT_ID
-        ? [
-            {
-              // Personal Microsoft accounts need a registration of their own. The addresses are written out, because a
-              // discovery address is skipped when Better Auth loads together with the Worker.
-              providerId: 'microsoft-personal',
-              clientId: env.MICROSOFT_CLIENT_ID,
-              clientSecret: env.MICROSOFT_CLIENT_SECRET,
-              authorizationUrl: `${MICROSOFT_PERSONAL}/authorize`,
-              tokenUrl: `${MICROSOFT_PERSONAL}/token`,
-              userInfoUrl: 'https://graph.microsoft.com/oidc/userinfo',
-              scopes: ['openid', 'profile', 'email'],
-              pkce: true,
-              prompt: 'select_account',
-              // Microsoft sends "sub", Better Auth looks for "id". Without this line every sign-in fails.
-              accountSubject: ({ profile }) => String(profile['sub']),
-              mapProfileToUser: (profile) => ({ email: profile['email'] ?? `${profile['sub']}@ms-personal.placeholder.invalid` }),
-            },
-          ]
-        : [],
-    }),
-  ],
   onAPIError: { errorURL: '/anmelden' },
 } satisfies BetterAuthOptions;
 
@@ -159,7 +133,6 @@ export const auth = betterAuth(authOptions);
 
 export const PROVIDERS = [
   { id: 'microsoft', label: 'Vereinskonto (Microsoft)', club: true, enabled: !!env.ENTRA_CLIENT_ID },
-  { id: 'microsoft-personal', label: 'Privates Microsoft-Konto', club: false, enabled: !!env.MICROSOFT_CLIENT_ID },
   { id: 'google', label: 'Google', club: false, enabled: !!env.GOOGLE_CLIENT_ID },
   { id: 'github', label: 'GitHub', club: false, enabled: !!env.GITHUB_CLIENT_ID },
 ].filter((provider) => provider.enabled);

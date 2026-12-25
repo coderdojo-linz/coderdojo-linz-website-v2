@@ -18,7 +18,6 @@ export interface TeamMember {
 const ROLE = { mentor: 'Mentor', organizer: 'Organisation' };
 const PROVIDER: Record<string, string> = {
   microsoft: 'Vereinskonto',
-  'microsoft-personal': 'Microsoft privat',
   google: 'Google',
   github: 'GitHub',
 };

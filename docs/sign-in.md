@@ -4,6 +4,7 @@
 
 - **Who you are and what you may do are separate.** Better Auth answers the first question, the table `people` the second, on every request. Do not put roles into the session or use Better Auth's role plugins: they add endpoints we do not want (acting as somebody else, setting passwords).
 - **Email addresses never decide about access.** Providers deliver unverified ones. The keys are the provider's account id, the club group, and the invitation token.
+- Private accounts are Google and GitHub only. Private Microsoft accounts were removed on purpose (Rainer, 2026-12-25): nobody needs them, and they would need a second app registration.
 - Being in the Microsoft tenant is not enough, because other dojos share it. Only the mentor group counts.
 - One person, one login. Linking accounts is off on purpose: a second link could take over an account.
 - An organizer who can sign in must always remain. New ways to remove power need `isDispensable` in the statement itself.
@@ -12,9 +13,7 @@
 ## Better Auth gotchas
 
 - Only 1.7 behavior is tested here. Hooks and options of older versions in examples often no longer exist.
-- Providers from `genericOAuth` also start at `/sign-in/social`, not at an address of their own.
-- Better Auth loads together with the Worker, when no network request is allowed. Options that fetch something at start (discovery addresses) fail silently, so the provider's addresses are written out.
-- Personal Microsoft accounts identify people by `sub`, and this value depends on the app registration. **Replacing the registration locks out everybody who uses it.** Its secret can be changed.
+- Better Auth loads together with the Worker, when no network request is allowed. Options that fetch something at start (discovery addresses) fail silently. Write such addresses out.
 - Errors come back as `/anmelden?error=<code>`. A new code needs a German explanation on that page, otherwise people see a general message.
 - Members of more than 200 Entra groups arrive without the group list and are refused.
 - Removing somebody from the Entra group works only at the next sign-in, up to 30 days later. For immediate effect, an organizer deactivates the person. A deleted person who is still in the group comes back as a new mentor.

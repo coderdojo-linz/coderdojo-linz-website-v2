@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { env } from '../../src/lib/config';
 import { addPerson, count, INTERN, request } from './helpers';
 
-type Provider = 'microsoft' | 'microsoft-personal' | 'google' | 'github';
+type Provider = 'microsoft' | 'google' | 'github';
 interface Account {
   id: string;
   name?: string;
@@ -51,8 +51,6 @@ function mockProvider(provider: Provider, account: Account) {
             };
       return Response.json({ ...tokens, id_token: new UnsecuredJWT({ ...claims, aud: 'x', iat: now, exp: now + 3600 }).encode() });
     }
-    // Microsoft sends "sub" and no "id".
-    if (url.startsWith('https://graph.microsoft.com/oidc/userinfo')) return Response.json({ sub: account.id, name, email: account.email });
     if (url === 'https://api.github.com/user')
       return Response.json({ id: Number(account.id), login: 'x', name, email: account.email ?? null, avatar_url: PICTURE });
     if (url === 'https://api.github.com/user/emails')
@@ -151,7 +149,7 @@ describe('club account', () => {
 });
 
 describe('private accounts', () => {
-  it.each(['microsoft-personal', 'google', 'github'] as const)('%s: invitation, then sign-in without a link', async (provider) => {
+  it.each(['google', 'github'] as const)('%s: invitation, then sign-in without a link', async (provider) => {
     await addPerson('nora');
     const account = { id: '4711', email: 'nora@example.org' };
     expect((await signInWith(provider, account)).error, 'not invited').toBe('invitation_required');
@@ -168,10 +166,6 @@ describe('private accounts', () => {
   it('github is asked only for the email address and lets people choose the account', async () => {
     const { authorize } = await signInWith('github', { id: '1', email: 'a@example.org' });
     expect(Object.fromEntries(authorize.searchParams)).toMatchObject({ scope: 'user:email', prompt: 'select_account' });
-  });
-  it('microsoft-personal works without an email address', async () => {
-    await addPerson('nora');
-    expect((await signInWith('microsoft-personal', { id: '4711' }, await invite('nora'))).error).toBeNull();
   });
   it('an invitation works once', async () => {
     await addPerson('nora');

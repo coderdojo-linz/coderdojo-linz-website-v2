@@ -19,12 +19,11 @@ Lokal stehen alle Einstellungen in `.dev.vars`. Die Datei entsteht mit `npm run 
 
 Jeder Anbieter braucht eine Registrierung mit einer Rücksprungadresse. Lokal beginnt sie mit `http://localhost:4321`, später mit der Adresse des Mentorenbereichs.
 
-| Anbieter                                | Wo                                                      | Rücksprungadresse                       |
-| --------------------------------------- | ------------------------------------------------------- | --------------------------------------- |
-| Vereinskonto (`ENTRA_`)                 | Entra, App-Registrierung **nur für den eigenen Tenant** | `/api/auth/callback/microsoft`          |
-| Privates Microsoft-Konto (`MICROSOFT_`) | Entra, eigene App-Registrierung für persönliche Konten  | `/api/auth/callback/microsoft-personal` |
-| Google (`GOOGLE_`)                      | Google Cloud Console, OAuth-Client „Webanwendung“       | `/api/auth/callback/google`             |
-| GitHub (`GITHUB_`)                      | GitHub, OAuth App                                       | `/api/auth/callback/github`             |
+| Anbieter                | Wo                                                      | Rücksprungadresse              |
+| ----------------------- | ------------------------------------------------------- | ------------------------------ |
+| Vereinskonto (`ENTRA_`) | Entra, App-Registrierung **nur für den eigenen Tenant** | `/api/auth/callback/microsoft` |
+| Google (`GOOGLE_`)      | Google Cloud Console, OAuth-Client „Webanwendung“       | `/api/auth/callback/google`    |
+| GitHub (`GITHUB_`)      | GitHub, OAuth App                                       | `/api/auth/callback/github`    |
 
 Beim Vereinskonto muss das Token die Gruppen enthalten: in der App-Registrierung unter „Tokenkonfiguration“ den Gruppenanspruch für Sicherheitsgruppen hinzufügen.
 
@@ -57,9 +56,7 @@ Für GitHub gibt es in der Organisation **coderdojo-linz** die OAuth App **Coder
 - „Expire user access tokens“ darf an sein. Die Website verwendet das Token nur im Moment der Anmeldung und speichert es nicht.
 - GitHub zeigt das Geheimnis nur beim Anlegen. Ist es verloren, erzeugt man ein neues und löscht das alte. Es gehört nur in `.dev.vars`.
 
-Die Registrierung für private Microsoft-Konten darf später nie ersetzt werden, nur ihr Geheimnis. Sonst kennt die Website alle diese Personen nicht mehr.
-
-Mit dem Vereinskonto, mit Google und mit GitHub (beide samt Einladung) ist die Anmeldung lokal ausprobiert. Offen sind private Microsoft-Konten und ein Vereinskonto außerhalb der Gruppe, das abgelehnt werden muss. Die Tests spielen die Antworten der Anbieter nach.
+Mit dem Vereinskonto, mit Google und mit GitHub (beide samt Einladung) ist die Anmeldung lokal ausprobiert. Offen ist ein Vereinskonto außerhalb der Gruppe, das abgelehnt werden muss. Die Tests spielen die Antworten der Anbieter nach.
 
 ## Die erste Person mit der Rolle Organisation
 
