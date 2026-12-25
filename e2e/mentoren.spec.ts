@@ -1,0 +1,111 @@
+import { expect, test } from './fixtures';
+
+test('nobody gets in without signing in', async ({ page }) => {
+  await page.goto('/mentoren-bereich');
+  await expect(page).toHaveURL(/\/anmelden$/);
+  await expect(page.getByRole('heading', { name: 'Mentorenbereich' })).toBeVisible();
+});
+
+test('a mentor answers with one tap', async ({ page, signIn, db }) => {
+  await signIn('demo-mia');
+  await page.goto('/mentoren-bereich');
+  // The next event was already answered. Its buttons are visible without scrolling.
+  const cards = page.locator('main li.karte');
+  await expect(cards.first().getByRole('button', { name: 'Ich komme' })).toBeInViewport({ ratio: 1 });
+  await expect(cards.first().getByRole('button', { name: 'Ich komme' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('link', { name: 'Bearbeiten' })).toHaveCount(0);
+
+  const second = cards.nth(1);
+  await second.getByRole('button', { name: 'Vielleicht' }).click();
+  await expect(second.getByText('Gespeichert.')).toBeVisible();
+  await expect(second).toContainText('Vielleicht (1): Du');
+  await second.getByRole('button', { name: 'Kommentar hinzufügen' }).click();
+  await second.getByLabel('Kommentar für die Organisation').fill('Ich komme später');
+  await second.getByRole('button', { name: 'Kommentar speichern' }).click();
+  await expect(second.getByRole('button', { name: /Ich komme später/ })).toBeVisible();
+  expect(db.prepare("SELECT status, comment FROM registrations WHERE person_id = 'demo-mia' AND event_id <> 'demo-online'").all()).toEqual([
+    { status: 'maybe', comment: 'Ich komme später' },
+  ]);
+  await page.reload();
+  await expect(second.getByRole('button', { name: 'Vielleicht' })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('an organizer creates, publishes and cancels an event, and the public page follows', async ({ page, signIn }) => {
+  await signIn('demo-olga');
+  await page.goto('/mentoren-bereich');
+  await page.getByRole('link', { name: '+ Termin' }).click();
+  await page.getByLabel('Datum 1').fill('2099-01-09');
+  await page.getByRole('button', { name: 'Veröffentlichen' }).click();
+  await expect(page.getByText('Wähle einen Ort')).toBeVisible();
+  await page.getByLabel('Ort', { exact: true }).selectOption('Grand Garage');
+  await expect(page.getByLabel('Beginn')).toHaveValue('16:00');
+  await page.getByLabel('Titel').fill('CoderDojo Test');
+  await page.getByRole('button', { name: 'Als Entwurf speichern' }).click();
+  await expect(page.getByRole('heading', { name: 'Freitag, 9. Jänner 2099' })).toBeVisible();
+  const editor = page.url();
+
+  await page.goto('/termine/');
+  await expect(page.getByText('CoderDojo Test')).toHaveCount(0);
+  await page.goto(editor);
+  await page.getByRole('button', { name: 'Speichern und veröffentlichen' }).click();
+  await expect(page.getByText('Veröffentlicht.')).toBeVisible();
+  await page.goto('/termine/#09.01.2099');
+  const card = page.locator('main li.karte', { hasText: 'CoderDojo Test' });
+  await expect(card).toContainText('16:00 – 18:00 Uhr');
+
+  await page.goto(editor);
+  await page.getByRole('button', { name: 'Termin absagen …' }).click();
+  await page.getByLabel('Grund (öffentlich zu sehen)').fill('Alle sind krank.');
+  await page.getByRole('button', { name: 'Termin absagen', exact: true }).click();
+  await expect(page.getByLabel('Nachricht für den Chat')).toHaveValue(
+    /Freitag, 9\. Jänner 2099 \(16:00 – 18:00, Grand Garage\).*Alle sind krank\./s,
+  );
+  await page.goto('/termine/');
+  await expect(card).toContainText('Dieser Termin ist abgesagt: Alle sind krank.');
+});
+
+test('an organizer adds a workshop and copies the event', async ({ page, signIn, db }) => {
+  await signIn('demo-olga');
+  await page.goto('/mentoren-bereich/termine/demo-online');
+  await page.getByRole('button', { name: '+ Workshop hinzufügen' }).click();
+  const form = page.locator('form', { has: page.getByRole('button', { name: 'Workshop hinzufügen', exact: true }) });
+  await form.getByLabel('Titel').fill('Löten & Elektronik');
+  await expect(form.getByLabel('Kürzel für Links')).toHaveValue('Loeten-Elektronik');
+  await form.getByLabel('Person hinzufügen').selectOption('Max Mentor');
+  await form.getByRole('button', { name: 'Workshop hinzufügen' }).click();
+  await expect(page.locator('summary', { hasText: 'Löten & Elektronik' })).toContainText('Link fehlt');
+
+  await page.getByText('Termin kopieren').first().click();
+  await expect(page.getByText('Prüfe danach, ob sie für das neue Datum noch stimmen')).toBeVisible();
+  await page.getByLabel('Datum 1').fill('2099-01-02');
+  await page.getByRole('button', { name: '+ Weiteres Datum' }).click();
+  await expect(page.getByLabel('Datum 2', { exact: true })).toHaveValue('2099-01-16');
+  await page.getByRole('button', { name: 'Termin kopieren' }).click();
+  await expect(page).toHaveURL(/mentoren-bereich$/);
+  expect(db.prepare("SELECT count(*) AS n FROM workshops JOIN events ON events.id = event_id WHERE event_date > '2099'").get()).toEqual({
+    n: 6,
+  });
+});
+
+test('an organizer invites somebody, who sees the invitation page', async ({ page, signIn, browser }) => {
+  await signIn('demo-olga');
+  await page.goto('/mentoren-bereich/team');
+  await page.getByText('Nora Neu').click();
+  await page.getByRole('button', { name: 'Einladungslink erstellen' }).click();
+  const link = await page.getByLabel('Einladungslink').inputValue();
+  expect(link).toMatch(/\/einladung#[\w-]{43}$/);
+  const guest = await browser.newPage();
+  await guest.goto(new URL(new URL(link).pathname + new URL(link).hash, page.url()).href);
+  await expect(guest.getByText('Wähle das Konto')).toBeVisible();
+  // The secret is gone from the address bar.
+  expect(guest.url()).toMatch(/\/einladung$/);
+  await guest.close();
+});
+
+test('signing out ends the session', async ({ page, signIn, db }) => {
+  await signIn('demo-mia');
+  await page.goto('/mentoren-bereich');
+  await page.getByRole('button', { name: 'Abmelden' }).click();
+  await expect(page).toHaveURL(/\/anmelden$/);
+  expect(db.prepare('SELECT count(*) AS n FROM session').get()).toEqual({ n: 0 });
+});

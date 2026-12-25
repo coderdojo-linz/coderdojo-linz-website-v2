@@ -26,6 +26,8 @@ const rules = lines(join(ASSETS, '_redirects')).map((line) => {
 const dynamic = rules.filter((rule) => rule.from.includes('*'));
 if (dynamic.length > 100 || rules.length - dynamic.length > 2000)
   problems.push('_redirects: mehr Regeln, als Cloudflare erlaubt (2000 feste, 100 mit *).');
+if (rules.slice(0, -dynamic.length || undefined).some((rule) => rule.from.includes('*')))
+  problems.push('_redirects: Regeln mit * müssen am Ende stehen.');
 const fixed = new Map(rules.toReversed().map((rule) => [rule.from, rule.to]));
 
 function works(path: string, depth = 0): boolean {

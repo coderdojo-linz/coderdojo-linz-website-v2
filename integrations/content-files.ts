@@ -1,5 +1,5 @@
 import { createReadStream, existsSync, statSync } from 'node:fs';
-import { appendFile, cp, readdir, readFile } from 'node:fs/promises';
+import { cp, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { AstroIntegration } from 'astro';
@@ -90,7 +90,11 @@ export default function contentFiles(): AstroIntegration {
           });
         }
         const rules = await redirects(root);
-        await appendFile(join(out, '_redirects'), `\n${rules.join('\n')}\n`);
+        const file = join(out, '_redirects');
+        const own = (await readFile(file, 'utf8')).split('\n').filter((line) => line.trim() && !line.startsWith('#'));
+        // Rules with * must come last. Cloudflare counts everything after the first one as such a rule and allows only 100.
+        const all = [...own, ...rules];
+        await writeFile(file, `${[...all.filter((r) => !r.includes('*')), ...all.filter((r) => r.includes('*'))].join('\n')}\n`);
         logger.info(`${rules.length} Weiterleitungen aus den Inhalten`);
       },
     },

@@ -15,7 +15,8 @@
     "check:build": "node scripts/check-build.ts",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@astrojs/cloudflare": "15.0.0",

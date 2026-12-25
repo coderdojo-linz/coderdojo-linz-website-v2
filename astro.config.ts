@@ -13,7 +13,12 @@ export default defineConfig({
   site: 'https://linz.coderdojo.net',
   output: 'static',
   trailingSlash: 'ignore',
-  adapter: cloudflare({ imageService: 'compile', prerenderEnvironment: 'node' }),
+  adapter: cloudflare({
+    imageService: 'compile',
+    prerenderEnvironment: 'node',
+    // The end-to-end tests have their own local database.
+    persistState: process.env['E2E_STATE'] ? { path: process.env['E2E_STATE'] } : true,
+  }),
   // The default drops the space at line breaks between text and a link.
   compressHTML: true,
   session: false,
