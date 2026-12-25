@@ -83,22 +83,22 @@ export AZURE_CONFIG_DIR=~/.azure-coderdojo
 az login --tenant codingclublinz.onmicrosoft.com --allow-no-subscriptions
 ```
 
-Ein neues Geheimnis erzeugt `az ad app credential reset --id <ENTRA_CLIENT_ID> --append --years 1`. Es gehört nur in `.dev.vars`.
+Ein neues Geheimnis erzeugt `az ad app credential reset --id <ENTRA_CLIENT_ID> --append --years 1`. Es gehört nur in `.dev.vars` oder zu den Geheimnissen des Workers.
 
-Für Google gibt es das Projekt **CoderDojo Linz Mentors Local** (`coderdojo-linz-mentors-local`). Der Client darin erlaubt nur `http://localhost:4321`. Die Einstellungen stehen in der Google Cloud Console unter „Google Auth Platform“:
+Für Google gibt es das Projekt **CoderDojo Linz Mentors Local** (`coderdojo-linz-mentors-local`). Es enthält zwei Clients: einen für `http://localhost:4321` und einen für die Produktion. Die Einstellungen stehen in der Google Cloud Console unter „Google Auth Platform“:
 
 - Zielgruppe **Extern**. „Intern“ ließe nur Konten der eigenen Google-Organisation zu.
-- Status **Testing** genügt lokal. Eine Liste von Testpersonen braucht es nicht, weil die Website nur Name, E-Mail-Adresse und Profil abfragt ([Hilfe von Google](https://support.google.com/cloud/answer/15549945)).
-- Google zeigt das Geheimnis nur beim Anlegen. Ist es verloren, erzeugt man beim Client ein neues. Es gehört nur in `.dev.vars`.
+- Status **Testing** genügt, auch für die Produktion. Eine Liste von Testpersonen braucht es nicht, weil die Website nur Name, E-Mail-Adresse und Profil abfragt ([Hilfe von Google](https://support.google.com/cloud/answer/15549945)).
+- Google zeigt das Geheimnis nur beim Anlegen. Ist es verloren, erzeugt man beim Client ein neues. Es gehört nur in `.dev.vars` oder zu den Geheimnissen des Workers.
 - Google löscht Clients, die sechs Monate lang niemand benutzt ([Hilfe von Google](https://support.google.com/cloud/answer/15549257)).
 
-Für GitHub gibt es in der Organisation **coderdojo-linz** die OAuth App **CoderDojo Linz Website (lokal)** ([OAuth Apps der Organisation](https://github.com/organizations/coderdojo-linz/settings/applications)). Verwalten können sie die Owner der Organisation:
+Für GitHub gibt es in der Organisation **coderdojo-linz** zwei OAuth Apps, eine lokale mit dem Namen **CoderDojo Linz Website (lokal)** und eine für die Produktion ([OAuth Apps der Organisation](https://github.com/organizations/coderdojo-linz/settings/applications)). Verwalten können sie die Owner der Organisation:
 
-- Als Rücksprungadresse ist nur `http://localhost:4321/api/auth/callback/github` eingetragen. „Device Flow“ bleibt aus.
+- Jede hat nur ihre eigene Rücksprungadresse, lokal `http://localhost:4321/api/auth/callback/github`. „Device Flow“ bleibt aus.
 - „Expire user access tokens“ darf an sein. Die Website verwendet das Token nur im Moment der Anmeldung und speichert es nicht.
-- GitHub zeigt das Geheimnis nur beim Anlegen. Ist es verloren, erzeugt man ein neues und löscht das alte. Es gehört nur in `.dev.vars`.
+- GitHub zeigt das Geheimnis nur beim Anlegen. Ist es verloren, erzeugt man ein neues und löscht das alte. Es gehört nur in `.dev.vars` oder zu den Geheimnissen des Workers.
 
-Mit dem Vereinskonto, mit Google und mit GitHub (beide samt Einladung) ist die Anmeldung lokal ausprobiert. Offen ist ein Vereinskonto außerhalb der Gruppe, das abgelehnt werden muss. Die Tests spielen die Antworten der Anbieter nach.
+Mit dem Vereinskonto, mit Google und mit GitHub (beide samt Einladung) ist die Anmeldung lokal und in der Produktion ausprobiert. Offen ist ein Vereinskonto außerhalb der Gruppe, das abgelehnt werden muss. Die Tests spielen die Antworten der Anbieter nach.
 
 ## Die erste Person mit der Rolle Organisation
 
