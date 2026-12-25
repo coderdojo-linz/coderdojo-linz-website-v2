@@ -1,0 +1,49 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import type { Uebung } from '../lib/uebungen';
+import { breadcrumb, children } from '../lib/uebungen';
+import Breadcrumb from './Breadcrumb.astro';
+import TutorialCard from './TutorialCard.astro';
+
+interface Props {
+  entry: Uebung;
+}
+const { entry } = Astro.props;
+const start = entry.id === 'start';
+/** The lists directly below the two main topics contain topics, all others contain tutorials. */
+const topics = !start && !entry.id.includes('/');
+const cards = start ? children(entry).toReversed() : children(entry);
+const categories = [...new Set(cards.flatMap((c) => c.data.categories))].toSorted((a, b) => a.localeCompare(b, 'de'));
+
+/** First paragraphs of a topic page, shown on its card. */
+const cardText = (card: Uebung) => (start || topics ? (card.data.abstract ?? card.rendered?.html.replace(/<\/?p>/g, ' ').trim()) : undefined);
+const hasText = !start && !topics && entry.body?.trim();
+await Promise.all(cards.map(render));
+---
+
+<Base title={entry.data.title} description={entry.data.description} lang={entry.data.lang}>
+  {!start && <Breadcrumb items={breadcrumb(entry)} />}
+  <div class:list={['container-page pb-16', start ? 'pt-12' : 'pt-4']}>
+    <h1>{entry.data.title}</h1>
+    {hasText && <div class="text mx-auto mb-10 max-w-3xl"><slot /></div>}
+    {
+      categories.length > 1 && (
+        <div data-filter hidden role="group" aria-label="Nach Thema filtern" class="mb-6 flex flex-wrap items-center gap-2">
+          <button type="button" value="" aria-pressed="true" class="min-h-11 rounded-card bg-surface-muted px-4 font-semibold aria-pressed:bg-brand-strong aria-pressed:text-white">
+            Alle
+          </button>
+          {categories.map((category) => (
+            <button type="button" value={category} aria-pressed="false" class="min-h-11 rounded-card bg-surface-muted px-4 font-semibold aria-pressed:bg-brand-strong aria-pressed:text-white">
+              {category}
+            </button>
+          ))}
+          <span role="status" class="text-sm text-ink-soft" />
+        </div>
+      )
+    }
+    <ul class:list={['grid gap-8 md:grid-cols-2', !start && 'lg:grid-cols-3']}>
+      {cards.map((card) => <TutorialCard entry={card} topic={topics} large={start} text={cardText(card)} />)}
+    </ul>
+  </div>
+</Base>

@@ -1,0 +1,27 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Tutorials tell kids to load pictures and scripts from here into online editors.
+/uebungsanleitungen/*
+  Access-Control-Allow-Origin: *
+
+# Workers sends no content type for these files.
+/uebungsanleitungen/*.sb2
+  Content-Type: application/octet-stream
+/uebungsanleitungen/*.sb3
+  Content-Type: application/octet-stream
+/uebungsanleitungen/*.sprite2
+  Content-Type: application/octet-stream
+/uebungsanleitungen/*.sprite3
+  Content-Type: application/octet-stream
+/uebungsanleitungen/*.py
+  Content-Type: text/plain; charset=utf-8
+/uebungsanleitungen/*.pyw
+  Content-Type: text/plain; charset=utf-8
+/uebungsanleitungen/*.cs
+  Content-Type: text/plain; charset=utf-8
+/uebungsanleitungen/*.properties
+  Content-Type: text/plain; charset=utf-8
+/uebungsanleitungen/*.ps1
+  Content-Type: text/plain; charset=utf-8

@@ -1,0 +1,83 @@
+---
+import { statSync } from 'node:fs';
+import { join } from 'node:path';
+import { Image } from 'astro:assets';
+import ClipboardList from '@lucide/astro/icons/clipboard-list';
+import Code from '@lucide/astro/icons/code';
+import CirclePlus from '@lucide/astro/icons/circle-plus';
+import ExternalLink from '@lucide/astro/icons/external-link';
+import Ghost from '@lucide/astro/icons/ghost';
+import User from '@lucide/astro/icons/user';
+import type { Uebung } from '../lib/uebungen';
+import { badge as badgeOf, cardTarget } from '../lib/uebungen';
+import LevelBadge from './LevelBadge.astro';
+
+interface Props {
+  entry: Uebung;
+  /** Topic lists show the age instead of the level and the text of the topic page. */
+  topic?: boolean;
+  large?: boolean;
+  text?: string | undefined;
+}
+const { entry, topic = false, large = false, text } = Astro.props;
+const { data } = entry;
+const target = cardTarget(entry);
+const badge = badgeOf(entry, topic);
+const cover = data.imgcover ?? !topic;
+
+let size = '';
+if (target.file) {
+  const bytes = statSync(join('src/content/uebungen', entry.id, target.file)).size;
+  size = bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1).replace('.', ',')} MB`;
+}
+const kind = target.file ? (target.file.split('.').at(-1) ?? '').toUpperCase() : undefined;
+---
+
+<li class="karte relative flex flex-col transition-transform hover:scale-[1.02] motion-reduce:transform-none" data-kategorien={data.categories.join('|')}>
+  {
+    data.img && (
+      <div class:list={['flex w-full items-center justify-center overflow-hidden', large ? 'h-[150px]' : topic ? 'h-[130px]' : 'h-[200px]', !cover && 'px-8 py-4']}>
+        <Image
+          src={data.img}
+          alt=""
+          width={600}
+          class:list={['h-full w-full', cover ? 'object-cover' : 'object-contain']}
+          style={`object-position:${data.imgposition ?? 'center'}`}
+          sizes="(min-width: 64rem) 370px, (min-width: 48rem) 50vw, 100vw"
+        />
+      </div>
+    )
+  }
+  <div class="flex grow flex-col p-5">
+    <div class="flex items-start justify-between gap-3">
+      <h2 class="titel m-0 text-left text-[1.3rem] sm:text-[1.4rem]">
+        <a
+          href={target.href}
+          target={target.external ? '_blank' : undefined}
+          rel={target.external ? 'noopener' : undefined}
+          class="no-underline after:absolute after:inset-0 after:content-['']">{data.title}</a
+        >
+      </h2>
+      {badge && <LevelBadge badge={badge} />}
+    </div>
+    {data.description && <p class:list={['mb-0 mt-3', topic && 'font-medium text-ink-soft']}>{data.description}</p>}
+    {text && <p class="mb-0 mt-3" set:html={text} />}
+    <div class="mt-auto flex flex-wrap items-center gap-2 text-sm text-ink-soft empty:hidden [&>*]:mt-4">
+      {data.categories.toSorted().map((category) => <span class="rounded-card bg-surface-muted px-2 font-semibold text-ink">{category}</span>)}
+      {data.sprites !== undefined && <span class="mr-2 inline-flex items-center gap-1"><Ghost size={16} aria-hidden="true" /> {data.sprites} <span class="sr-only">Figuren</span></span>}
+      {data.scripts !== undefined && <span class="mr-2 inline-flex items-center gap-1"><Code size={16} aria-hidden="true" /> {data.scripts} <span class="sr-only">Skripte</span></span>}
+      {data.data !== undefined && <span class="mr-2 inline-flex items-center gap-1"><ClipboardList size={16} aria-hidden="true" /> {data.data} <span class="sr-only">Variablen</span></span>}
+      {data.players !== undefined && <span class="mr-2 inline-flex items-center gap-1"><User size={16} aria-hidden="true" /> {data.players} Spieler</span>}
+      {data.supplementaryMaterial && <span class="mr-2 inline-flex items-center gap-1"><CirclePlus size={16} aria-hidden="true" /> Zusatzmaterial benötigt</span>}
+      {data.lang === 'en' && <span class="rounded-card bg-surface-muted px-2 font-semibold text-ink">English</span>}
+      {kind && <span class="ml-auto"><span class="marke bg-level-2">{kind}</span> {size}</span>}
+      {target.external && !target.file && <span class="ml-auto inline-flex items-center gap-1"><ExternalLink size={16} aria-hidden="true" /> {new URL(target.href).hostname.replace(/^www\./, '')}</span>}
+    </div>
+  </div>
+</li>
+
+<style>
+  .titel::after {
+    display: none;
+  }
+</style>

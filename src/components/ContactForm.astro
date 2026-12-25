@@ -1,0 +1,36 @@
+---
+import { CONTACT_EMAIL } from '../lib/site';
+
+interface Props {
+  text: string;
+  /** Says in the message which page the form was on. */
+  topic: string;
+  muted?: boolean;
+}
+const { text, topic, muted = false } = Astro.props;
+---
+
+<section id="contact" class:list={['band', muted && 'band-muted']}>
+  <div class="container-page max-w-3xl">
+    <h2>Kontakt</h2>
+    <p class="text-center">{text}</p>
+    <form method="post" action="/api/contact" data-kontakt class="space-y-4">
+      <input type="hidden" name="thema" value={topic} />
+      <div class="absolute -left-[5000px]" aria-hidden="true">
+        <label>Dieses Feld bitte leer lassen <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+      </div>
+      <div>
+        <label for="kontakt-email" class="mb-1 block font-medium">E-Mail-Adresse</label>
+        <input id="kontakt-email" class="feld" type="email" name="email" autocomplete="email" maxlength="200" required />
+      </div>
+      <div>
+        <label for="kontakt-nachricht" class="mb-1 block font-medium">Nachricht</label>
+        <textarea id="kontakt-nachricht" class="feld" name="nachricht" rows="5" maxlength="5000" required></textarea>
+      </div>
+      <p class="text-sm">Wir verwenden deine Angaben nur, um dir zu antworten. Mehr dazu unter <a href="/datenschutz/">Datenschutz</a>.</p>
+      <p class="text-center"><button class="knopf">Nachricht senden</button></p>
+      <p data-ergebnis role="status" class="text-center font-medium"></p>
+    </form>
+    <p class="text-center">Oder schreib uns an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  </div>
+</section>

@@ -1,0 +1,32 @@
+---
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Draft from '../components/Draft.astro';
+import Base from '../layouts/Base.astro';
+import { BOARD, CONTACT_EMAIL } from '../lib/site';
+---
+
+<Base title="Impressum" noindex>
+  <Breadcrumb items={[{ href: '/', label: 'Home' }]} />
+  <div class="container-page max-w-3xl pt-4 pb-16">
+    <h1>Impressum</h1>
+    <Draft />
+    <div class="text">
+      <h2>Medieninhaber und Herausgeber</h2>
+      <p>
+        <mark>[genauer Vereinsname laut Vereinsregister]</mark> Coding Club Linz<br />Birkenweg 16<br />4060 Leonding<br />Österreich
+      </p>
+      <p>E-Mail: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><br />ZVR-Zahl: <mark>[ZVR-Zahl ergänzen]</mark></p>
+      <h2>Vorstand</h2>
+      <ul>
+        {BOARD.map(({ name, role }) => <li>{name}, {role}</li>)}
+      </ul>
+      <h2>Zweck des Vereins und Blattlinie</h2>
+      <p>
+        <mark>[Vereinszweck laut Statuten]</mark> Der Verein ist gemeinnützig und veranstaltet das CoderDojo Linz, einen kostenlosen Programmierclub für Kinder und Jugendliche. Diese Website informiert über
+        die Termine und bietet Übungsanleitungen zum Programmieren und Löten.
+      </p>
+      <h2>Bildnachweise</h2>
+      <p>Fotos und Texte: CoderDojo Linz, soweit nicht direkt bei einem Bild anders angegeben.</p>
+    </div>
+  </div>
+</Base>

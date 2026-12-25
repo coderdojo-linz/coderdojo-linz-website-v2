@@ -1,0 +1,47 @@
+---
+// Text of a page with its table of contents: beside the text on wide screens, folded above it on phones.
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+  lang?: 'de' | 'en';
+}
+const { headings, lang = 'de' } = Astro.props;
+const entries = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const show = entries.length > 2;
+const label = lang === 'en' ? 'Contents' : 'Inhalt';
+---
+
+<div class:list={[show && 'lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10']}>
+  {
+    show && (
+      <>
+        <details class="mb-8 border border-line bg-white lg:hidden">
+          <summary class="min-h-11 px-4 py-2.5 font-semibold">{label}</summary>
+          <nav aria-label={label} class="border-t border-line py-1">
+            <ul>
+              {entries.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`} class:list={['flex min-h-11 items-center py-1 pr-4 no-underline', h.depth === 3 ? 'pl-9' : 'pl-4']}>
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </details>
+        <nav aria-label={label} class="sticky top-[70px] hidden max-h-[calc(100dvh-90px)] self-start overflow-y-auto border-l-2 border-brand pl-4 text-sm lg:block">
+          <p class="mb-2 font-semibold">{label}</p>
+          <ul class="space-y-1.5">
+            {entries.map((h) => (
+              <li class:list={[h.depth === 3 && 'pl-3']}>
+                <a href={`#${h.slug}`} class="no-underline">{h.text}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </>
+    )
+  }
+  <div class="text min-w-0 [&>h2:first-child]:mt-0"><slot /></div>
+</div>

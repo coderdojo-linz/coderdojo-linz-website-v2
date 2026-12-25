@@ -1,0 +1,70 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { Image } from 'astro:assets';
+import ClipboardList from '@lucide/astro/icons/clipboard-list';
+import Code from '@lucide/astro/icons/code';
+import Ghost from '@lucide/astro/icons/ghost';
+import Base from '../layouts/Base.astro';
+import type { Uebung } from '../lib/uebungen';
+import { address, badge as badgeOf, breadcrumb, isScratch, neighbours } from '../lib/uebungen';
+import Breadcrumb from './Breadcrumb.astro';
+import Contents from './Contents.astro';
+import LevelBadge from './LevelBadge.astro';
+
+interface Props {
+  entry: Uebung;
+  heading: string;
+  headings: MarkdownHeading[];
+}
+const { entry, heading, headings } = Astro.props;
+const { data } = entry;
+const scratch = isScratch(entry);
+const badge = badgeOf(entry, false);
+const { parent, previous, next } = neighbours(entry);
+const facts = [
+  { label: 'Figuren', value: data.sprites, icon: Ghost },
+  { label: 'Skripte', value: data.scripts, icon: Code },
+  { label: 'Variablen', value: data.data, icon: ClipboardList },
+].filter((fact) => fact.value !== undefined);
+---
+
+<Base title={data.title} description={data.description} lang={data.lang} image={data.img?.src}>
+  <article>
+    <header class:list={['pb-10', scratch && 'bg-surface-muted']}>
+      <Breadcrumb items={breadcrumb(entry)} />
+      <div class="container-page pt-4">
+        <h1 class="mb-4">{heading}</h1>
+        {badge && <p class="mb-6 text-center"><LevelBadge badge={badge} /></p>}
+        {
+          scratch && (
+            <div class="grid gap-8 md:grid-cols-2">
+              {data.img && <Image src={data.img} alt="" width={800} priority class="h-auto w-full rounded-lg" sizes="(min-width: 48rem) 50vw, 100vw" />}
+              <div>
+                {data.description && <p>{data.description}</p>}
+                {facts.length > 0 && (
+                  <dl class="space-y-0.5">
+                    {facts.map(({ label, value, icon: Icon }) => (
+                      <div class="flex items-center gap-3 bg-black/8 px-3 py-2.5">
+                        <Icon size={18} aria-hidden="true" />
+                        <dt class="grow">{label}</dt>
+                        <dd class="w-1/5">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+              </div>
+            </div>
+          )
+        }
+      </div>
+    </header>
+    <div class:list={['container-page', scratch && 'pt-10']}>
+      <Contents headings={headings} lang={data.lang}><slot /></Contents>
+    </div>
+    <nav aria-label="Weitere Übungen" class="container-page mt-12 grid gap-4 pb-16 sm:grid-cols-3">
+      <div>{previous && <a class="knopf knopf-hell w-full" href={address(previous.id)} rel="prev"><span aria-hidden="true">‹</span> {previous.data.title}</a>}</div>
+      <div>{parent && <a class="knopf knopf-hell w-full" href={address(parent.id)}>Alle Übungen: {parent.data.title}</a>}</div>
+      <div>{next && <a class="knopf knopf-hell w-full" href={address(next.id)} rel="next">{next.data.title} <span aria-hidden="true">›</span></a>}</div>
+    </nav>
+  </article>
+</Base>

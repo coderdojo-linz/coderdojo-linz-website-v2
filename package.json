@@ -1,0 +1,58 @@
+{
+  "name": "coderdojo-linz",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.ts",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "cf workers types && astro sync && tsc --noEmit --runExternalCode",
+    "check:content": "node scripts/check-content.ts",
+    "check:build": "node scripts/check-build.ts"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "15.0.0",
+    "@astrojs/markdown-satteri": "0.5.1",
+    "@astrojs/react": "7.1.11",
+    "@astrojs/sitemap": "3.7.8",
+    "@better-auth/drizzle-adapter": "1.7.32",
+    "@fontsource-variable/open-sans": "5.3.1",
+    "@lucide/astro": "1.96.0",
+    "@shikijs/transformers": "4.8.2",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.5.3",
+    "better-auth": "1.7.32",
+    "drizzle-orm": "0.45.4",
+    "markdown-it": "15.2.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6",
+    "tailwindcss": "4.3.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/ts-content-mapper": "0.2.1",
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.12",
+    "@cloudflare/vitest-plugin": "1.13.2",
+    "@playwright/test": "1.66.0",
+    "@types/markdown-it": "14.2.0",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "@vitest/browser-playwright": "5.1.2",
+    "cf": "1.4.0",
+    "drizzle-kit": "0.31.11",
+    "jose": "6.3.1",
+    "satteri": "0.11.7",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2",
+    "vitest-browser-react": "2.3.0",
+    "yaml": "2.9.1"
+  }
+}

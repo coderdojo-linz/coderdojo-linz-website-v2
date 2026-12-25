@@ -1,0 +1,103 @@
+---
+import CalendarDays from '@lucide/astro/icons/calendar-days';
+import MapPin from '@lucide/astro/icons/map-pin';
+import Monitor from '@lucide/astro/icons/monitor';
+import type { PublicEvent } from '../lib/events';
+import { renderMarkdown } from '../lib/markdown';
+import { addDays, formatLong } from '../lib/time';
+
+interface Props {
+  event: PublicEvent;
+  id: string;
+  /** Short code of a workshop to its anchor. */
+  anchors: string[];
+}
+const { event, id, anchors } = Astro.props;
+const { location } = event;
+---
+
+<li id={id} class="karte p-5 sm:p-6">
+  <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+    <h3 class="m-0 text-[1.3rem]">
+      {formatLong(event.eventDate)}
+      {event.title && <span class="block text-lg text-ink-soft">{event.title}</span>}
+    </h3>
+    <span class="flex flex-wrap gap-2">
+      {event.cancelled && <span class="marke bg-danger">Abgesagt</span>}
+      <span class:list={['marke', event.isOnline ? 'bg-playground' : 'bg-brand-strong']}>{event.isOnline ? 'Online' : 'Vor Ort'}</span>
+    </span>
+  </div>
+
+  {event.cancelled && event.cancelReason && <p class="mt-4 mb-0 border-l-8 border-danger bg-surface-muted px-4 py-3 font-medium">Dieser Termin ist abgesagt: {event.cancelReason}</p>}
+
+  <ul class:list={['mt-4 space-y-3', event.cancelled && 'text-ink-soft']}>
+    <li class="flex items-start gap-3">
+      <CalendarDays size={22} class="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
+      <span>{event.times ? `${event.times.start} – ${event.times.end} Uhr` : 'Die Uhrzeit folgt.'}</span>
+    </li>
+    {
+      location && (
+        <li class="flex items-start gap-3">
+          <MapPin size={22} class="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
+          <span>
+            {location.websiteUrl ? <a href={location.websiteUrl} target="_blank" rel="noopener" class="font-semibold">{location.name}</a> : <strong>{location.name}</strong>}
+            {location.detail && `, ${location.detail}`}
+            <br />
+            {location.mapsUrl ? <a href={location.mapsUrl} target="_blank" rel="noopener" class="inline-block py-1.5">{location.address}</a> : location.address}
+          </span>
+        </li>
+      )
+    }
+    {
+      event.isOnline && (
+        <li class="flex items-start gap-3">
+          <Monitor size={22} class="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
+          <span>Zu Hause am Computer, via Zoom</span>
+        </li>
+      )
+    }
+  </ul>
+
+  {!event.cancelled && (event.signupUrl ? <p class="mt-4 mb-0"><a class="knopf" href={event.signupUrl} target="_blank" rel="noopener">Zur Anmeldung</a></p> : <p class="mt-4 mb-0">Keine Anmeldung erforderlich.</p>)}
+  {event.publicNote && <div class="text mt-4" set:html={renderMarkdown(event.publicNote)} />}
+
+  {
+    event.workshops.length > 0 && (
+      <ul class="mt-4 space-y-4">
+        {event.workshops.map((workshop, i) => (
+          <li id={anchors[i]} class="border-t border-line pt-4">
+            <h4 class="m-0">
+              {workshop.title}
+              {workshop.cancelled && !event.cancelled && <span class="marke ml-2 bg-danger align-middle">Abgesagt</span>}
+            </h4>
+            <p class="my-1 text-ink-soft">
+              {workshop.startTime} – {workshop.endTime} Uhr
+              {!event.isOnline && workshop.mode === 'online' && ', online'}
+              {workshop.targetAudience && ` · ${workshop.targetAudience}`}
+              {workshop.mentors.length > 0 && ` · mit ${workshop.mentors.join(', ')}`}
+            </p>
+            {workshop.description && <div class="text" set:html={renderMarkdown(workshop.description)} />}
+            {workshop.prerequisites && (
+              <div class="text">
+                <p class="mb-1 font-semibold">Das brauchst du:</p>
+                <Fragment set:html={renderMarkdown(workshop.prerequisites)} />
+              </div>
+            )}
+            {workshop.joinUrl && (
+              <p class="mb-0">
+                <a class="knopf" href={workshop.joinUrl} target="_blank" rel="noopener noreferrer">
+                  Am Workshop teilnehmen
+                </a>
+              </p>
+            )}
+            {workshop.joinLater && (
+              <p class="mb-0 font-medium">
+                Der Link zum Teilnehmen erscheint hier am {formatLong(addDays(event.eventDate, -1))} um {workshop.startTime} Uhr.
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</li>

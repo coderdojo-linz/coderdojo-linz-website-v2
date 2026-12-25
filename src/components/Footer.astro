@@ -1,0 +1,18 @@
+---
+import { CONTACT_EMAIL } from '../lib/site';
+---
+
+<footer class="bg-surface-dark py-8 text-sm leading-relaxed text-white">
+  <div class="container-page flex flex-col items-center justify-center gap-6 sm:flex-row sm:gap-10">
+    <img src="/img/logo-coding-club-linz-white.svg" alt="Coding Club Linz" width="70" height="70" class="h-[70px] w-auto" loading="lazy" />
+    <address class="text-center not-italic sm:text-left">
+      Coding Club Linz<br />Birkenweg 16, 4060 Leonding<br />
+      <a href={`mailto:${CONTACT_EMAIL}`} class="inline-flex min-h-11 items-center text-white">{CONTACT_EMAIL}</a>
+    </address>
+    <ul class="flex flex-wrap justify-center gap-x-6 sm:flex-col">
+      <li><a href="/impressum/" class="inline-flex min-h-11 items-center text-white">Impressum</a></li>
+      <li><a href="/datenschutz/" class="inline-flex min-h-11 items-center text-white">Datenschutz</a></li>
+      <li><a href="/mentoren-bereich" class="inline-flex min-h-11 items-center text-white">Für Mentoren</a></li>
+    </ul>
+  </div>
+</footer>

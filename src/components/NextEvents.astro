@@ -1,0 +1,33 @@
+---
+// The next dates on the home page. The page itself is static; this part comes from the Worker (server:defer).
+import { logError } from '../lib/errors';
+import { formatDotted, formatLong } from '../lib/time';
+
+// Not a normal import: the home page is rendered in Node, where the database does not exist.
+const { listPublic } = await import('../lib/events');
+const events = await listPublic()
+  .then((all) => all.slice(0, 5))
+  .catch((error: unknown) => {
+    logError('Termine auf der Startseite', error);
+    return undefined;
+  });
+---
+
+{!events && <p class="text-center">Die Termine können gerade nicht geladen werden. Versuche es bitte auf der Seite <a href="/termine/">Termine</a>.</p>}
+{events?.length === 0 && <p class="text-center">Zurzeit sind keine Termine geplant. Schau bald wieder vorbei!</p>}
+{
+  events && events.length > 0 && (
+    <ul class="mx-auto max-w-2xl divide-y divide-white/30 border-y border-white/30">
+      {events.map((event) => (
+        <li>
+          <a href={`/termine/#${formatDotted(event.eventDate)}`} class="flex min-h-11 flex-col gap-x-4 py-3 no-underline! hover:underline! sm:flex-row sm:justify-between">
+            <span class="font-semibold">
+              {formatLong(event.eventDate)}{event.times && <span class="font-normal whitespace-nowrap">, {event.times.start} – {event.times.end}</span>}
+            </span>
+            <span>{event.cancelled ? <strong>Abgesagt</strong> : event.isOnline ? 'Online' : event.location?.name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

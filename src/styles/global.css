@@ -1,0 +1,299 @@
+@import "tailwindcss";
+@import "@fontsource-variable/open-sans/index.css";
+
+@theme {
+  --font-sans: "Open Sans Variable", "Helvetica Neue", Arial, sans-serif;
+  /* The original blue is for lines, icons and large shapes. Text on or in blue uses brand-strong (contrast 4.5). */
+  --color-brand: #129ad4;
+  --color-brand-strong: #0b76a4;
+  --color-brand-dark: #085a7e;
+  --color-ink: #333333;
+  --color-ink-soft: #595959;
+  --color-surface-muted: #f4f4f4;
+  --color-surface-dark: #272727;
+  --color-line: #dee2e6;
+  --color-level-0: #953e93;
+  --color-level-1: #0b76a4;
+  --color-level-2: #3d852b;
+  --color-level-3: #d02a2c;
+  --color-playground: #b85c00;
+  --color-danger: #c22325;
+  --color-success: #3d852b;
+  --radius-card: 0.25rem;
+  --shadow-card: 0 1px 10px 5px rgb(0 0 0 / 0.1);
+  --container-page: 71.25rem;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply min-h-dvh flex flex-col bg-white font-sans text-ink leading-relaxed tracking-[0.02em];
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2 {
+    @apply text-center font-medium leading-tight text-[1.6rem] mt-12 mb-8 text-balance;
+    hyphens: auto;
+  }
+  h1 {
+    @apply mt-0 text-[1.9rem] sm:text-[2.2rem];
+  }
+  h2 {
+    @apply sm:text-[1.8rem];
+  }
+  h1::after,
+  h2::after {
+    @apply block w-[50px] mx-auto mt-4 border-t-2 border-brand content-[""];
+  }
+  h3 {
+    @apply text-[1.3rem] sm:text-[1.5rem] font-medium leading-snug mt-10 mb-4;
+  }
+  h4 {
+    @apply text-[1.2rem] font-medium leading-snug mt-8 mb-3;
+  }
+  h5,
+  h6 {
+    @apply text-base font-semibold mt-6 mb-2;
+  }
+  p {
+    @apply mb-4;
+  }
+  a {
+    @apply text-brand-strong underline-offset-2 hover:underline;
+  }
+  main :where(p, li, td) a {
+    @apply underline;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-brand-strong;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-page px-4 sm:px-6;
+  }
+  .band {
+    @apply py-12 sm:py-[70px];
+  }
+  .band > .container-page > :first-child {
+    margin-top: 0;
+  }
+  .band-muted {
+    @apply bg-surface-muted;
+  }
+  .band-dark {
+    @apply bg-surface-dark text-white;
+  }
+  .band-dark :where(h2)::after {
+    @apply border-white;
+  }
+  .band-dark :where(a:not(.knopf)) {
+    @apply text-white underline;
+  }
+  .knopf {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 bg-brand-strong px-6 py-2 text-center font-medium text-white no-underline hover:bg-brand-dark hover:no-underline disabled:opacity-50;
+  }
+  main .knopf {
+    @apply no-underline;
+  }
+  .knopf-hell {
+    @apply border border-brand-strong bg-white text-brand-strong hover:bg-surface-muted;
+  }
+  .knopf-gefahr {
+    @apply bg-danger hover:bg-[#931a1c];
+  }
+  .feld {
+    @apply block w-full min-h-11 border border-[#8a8a8a] bg-white px-3 py-2 text-base text-ink aria-invalid:border-danger;
+  }
+  .karte {
+    @apply rounded-card border border-line bg-white shadow-card;
+  }
+  .marke {
+    @apply inline-block shrink-0 rounded-full px-3 py-0.5 text-sm font-semibold leading-snug text-white whitespace-nowrap;
+  }
+
+  /* Text from Markdown files */
+  .text {
+    ul,
+    ol {
+      @apply mb-4 pl-6;
+    }
+    ul {
+      @apply list-disc;
+    }
+    ol {
+      @apply list-decimal;
+    }
+    li {
+      @apply mb-2;
+    }
+    li > :where(ul, ol) {
+      @apply mt-2;
+    }
+    a:not(.knopf, .datei, .bild-link) {
+      overflow-wrap: anywhere;
+    }
+    img {
+      @apply my-4 h-auto max-w-full;
+    }
+    .bild-link {
+      @apply inline-block max-w-full align-top;
+      cursor: zoom-in;
+    }
+    .bild {
+      @apply my-6 flex flex-col gap-3;
+    }
+    .bild-text > :last-child {
+      margin-bottom: 0;
+    }
+    .bild img {
+      @apply my-0;
+    }
+    li > .bild:first-child {
+      @apply mt-0;
+    }
+    li:has(> .bild) {
+      @apply mb-8;
+    }
+    code {
+      @apply rounded bg-surface-muted px-1 py-0.5 text-[0.92em];
+      overflow-wrap: anywhere;
+    }
+    pre {
+      @apply my-0 overflow-x-auto border border-line bg-surface-muted! p-4 text-sm leading-normal;
+      tab-size: 4;
+    }
+    pre code {
+      @apply bg-transparent p-0 text-[1em];
+      overflow-wrap: normal;
+    }
+    .code-box {
+      @apply relative my-4;
+    }
+    pre:not(.code-box pre) {
+      @apply my-4;
+    }
+    .code-box .kopieren {
+      @apply flex ml-auto min-h-11 items-center gap-2 border border-b-0 border-line bg-white px-3 text-sm font-medium text-brand-strong hover:bg-surface-muted;
+    }
+    pre .highlighted {
+      @apply inline-block min-w-full bg-[#fff3c4];
+    }
+    blockquote {
+      @apply my-4 border-l-4 border-brand pl-4;
+    }
+    .hinweis {
+      @apply my-6 border-l-8 border-[#f8b732] bg-surface-muted px-4 py-3;
+    }
+    .hinweis > :last-child {
+      margin-bottom: 0;
+    }
+    .tabelle {
+      @apply my-6 overflow-x-auto;
+    }
+    table {
+      @apply border-collapse text-left;
+    }
+    th {
+      @apply bg-brand-strong px-3 py-2 font-semibold text-white;
+    }
+    td {
+      @apply border-b border-line px-3 py-2 align-top;
+      min-width: 5rem;
+    }
+    hr {
+      @apply my-8 border-t border-brand;
+    }
+    kbd {
+      @apply rounded border border-[#8a8a8a] bg-surface-muted px-1.5 text-sm;
+    }
+    .datei {
+      @apply inline-flex min-h-11 max-w-full items-center gap-3 border border-line bg-white px-4 py-2 shadow-card;
+      overflow-wrap: anywhere;
+    }
+    .datei-art {
+      @apply rounded-full bg-level-2 px-2 py-0.5 text-xs font-bold text-white;
+    }
+    .datei-groesse {
+      @apply whitespace-nowrap text-ink-soft;
+    }
+    .einbettung {
+      @apply relative mx-auto my-6 flex max-w-full flex-col items-center justify-center gap-3 border border-line bg-surface-muted p-4 text-center;
+      width: calc(var(--breite) * 1px);
+      min-height: min(calc(var(--hoehe) * 1px), 20rem);
+    }
+    .einbettung > * {
+      margin: 0;
+    }
+    .einbettung-titel {
+      @apply font-semibold;
+    }
+    .einbettung-info {
+      @apply text-sm text-ink-soft;
+    }
+    .einbettung iframe {
+      @apply block w-full border-0;
+      aspect-ratio: var(--breite) / var(--hoehe);
+    }
+    .einbettung:has(iframe) {
+      @apply min-h-0 p-0;
+    }
+    .bankverbindung {
+      @apply my-6 grid gap-6 bg-surface-muted p-6 sm:grid-cols-2;
+    }
+    .bankverbindung h4 {
+      @apply mt-0;
+    }
+    figure {
+      @apply my-6;
+    }
+    iframe,
+    video,
+    svg {
+      max-width: 100%;
+    }
+  }
+
+  @media (width >= 48rem) {
+    .text .bild {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: calc(100% - var(--breite) / 12 * 100% - 1.5rem) calc(var(--breite) / 12 * 100%);
+    }
+    .text .bild[style*="--breite:12"] {
+      display: block;
+    }
+  }
+}
+
+@media print {
+  nav,
+  footer,
+  .kein-druck,
+  .einbettung,
+  .kopieren {
+    display: none !important;
+  }
+  .bild,
+  figure,
+  img {
+    break-inside: avoid;
+  }
+  .text img {
+    max-height: 12cm;
+    width: auto;
+  }
+  main {
+    padding-top: 0 !important;
+  }
+}

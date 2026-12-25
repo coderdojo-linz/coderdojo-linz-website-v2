@@ -1,0 +1,25 @@
+---
+import { render } from 'astro:content';
+import Uebersicht from '../../components/Uebersicht.astro';
+import Uebung from '../../components/Uebung.astro';
+import { isList, pages } from '../../lib/uebungen';
+
+export function getStaticPaths() {
+  return pages.map((entry) => ({ params: { slug: entry.id === 'start' ? undefined : entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content, headings, remarkPluginFrontmatter } = await render(entry);
+const heading = (remarkPluginFrontmatter as { ueberschrift?: string }).ueberschrift ?? entry.data.title;
+---
+
+{
+  isList(entry) ? (
+    <Uebersicht entry={entry}>
+      <Content />
+    </Uebersicht>
+  ) : (
+    <Uebung entry={entry} heading={heading} headings={headings}>
+      <Content />
+    </Uebung>
+  )
+}

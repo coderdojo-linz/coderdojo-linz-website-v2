@@ -1,0 +1,30 @@
+{
+    "levels": [
+        {
+            "title": "Level 1 - Warm Up",
+            "length": 20,
+            "traps": [
+                { "position": 10, "length": 1 },
+                { "position": 15, "length": 1 }
+            ],
+            "platforms": [
+                { "position": 14, "length": 3 },
+                { "position": 20, "length": 2 }
+            ]
+        },
+        {
+            "title": "Level 2 - Still Easy",
+            "length": 30,
+            "traps": [
+                { "position": 9, "length": 2 },
+                { "position": 13, "length": 5 },
+                { "position": 18, "length": 1 },
+                { "position": 22, "length": 1 }
+            ],
+            "platforms": [
+                { "position": 14, "length": 3 },
+                { "position": 28, "length": 3 }
+            ]
+        }
+    ]
+}

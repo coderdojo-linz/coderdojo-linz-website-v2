@@ -1,0 +1,59 @@
+---
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Draft from '../components/Draft.astro';
+import Base from '../layouts/Base.astro';
+import { CONTACT_EMAIL } from '../lib/site';
+---
+
+<Base title="Datenschutz" noindex>
+  <Breadcrumb items={[{ href: '/', label: 'Home' }]} />
+  <div class="container-page max-w-3xl pt-4 pb-16">
+    <h1>Datenschutz</h1>
+    <Draft />
+    <div class="text">
+      <h2>Kurz gesagt</h2>
+      <ul>
+        <li>Diese Website verwendet keine Analysewerkzeuge und keine Werbung.</li>
+        <li>Beim Lesen der Seiten werden keine Cookies gesetzt und keine Inhalte anderer Anbieter geladen.</li>
+        <li>Für die Teilnahme an unseren Terminen brauchen Kinder und Jugendliche kein Konto auf dieser Website.</li>
+      </ul>
+      <h2>Verantwortlich</h2>
+      <p>Coding Club Linz, Birkenweg 16, 4060 Leonding, <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+      <h2>Betrieb der Website</h2>
+      <p>
+        Die Website läuft bei Cloudflare, Inc. Beim Aufruf verarbeitet Cloudflare technische Daten wie die IP-Adresse, die Uhrzeit und die aufgerufene Adresse, um die Seite auszuliefern und vor Angriffen zu
+        schützen. Protokolle zur Fehlersuche werden bis zu 7 Tage aufbewahrt und können außerhalb der EU gespeichert werden. <mark>[Rechtsgrundlage und Angaben zur Übermittlung in Drittländer prüfen]</mark>
+      </p>
+      <h2>Kontaktformular</h2>
+      <p>
+        Wenn du uns über das Formular schreibst, schicken wir deine E-Mail-Adresse und deine Nachricht per E-Mail an den Verein. Sie werden auf der Website nicht gespeichert. Zum Schutz vor Missbrauch
+        merken wir uns kurzzeitig, wie oft von einer IP-Adresse gesendet wurde. Dieser Eintrag wird spätestens nach einem Tag gelöscht.
+      </p>
+      <h2>Videos, Spiele und Demos anderer Anbieter</h2>
+      <p>
+        Manche Anleitungen enthalten Videos oder Beispiele, die bei anderen Anbietern liegen, zum Beispiel bei YouTube, Scratch, JSFiddle oder StackBlitz. Sie werden erst geladen, wenn du auf „Starten“
+        klickst. Dann erhält der jeweilige Anbieter deine IP-Adresse und kann eigene Cookies setzen.
+      </p>
+      <h2>Newsletter</h2>
+      <p>Der Link zum Newsletter führt zu einem Formular von Mailchimp (The Rocket Science Group LLC, USA). Es gelten die Bestimmungen dieses Anbieters. <mark>[prüfen, ob der Newsletter noch versendet wird]</mark></p>
+      <h2>Bereich für Mentorinnen und Mentoren</h2>
+      <p>Für Mentorinnen und Mentoren speichern wir:</p>
+      <ul>
+        <li>Name, Rolle und die Kennung des Kontos, mit dem sie sich anmelden (Microsoft, Google oder GitHub), samt E-Mail-Adresse,</li>
+        <li>ihre Antworten, ob sie zu einem Termin kommen, mit einem freiwilligen Kommentar.</li>
+      </ul>
+      <p>
+        Andere angemeldete Mentorinnen und Mentoren sehen Namen und Antworten. Kommentare sehen nur die Organisatoren. Antworten löschen wir 12 Monate nach dem Termin, alle übrigen Daten, wenn jemand nicht
+        mehr mitarbeitet oder darum bittet. Sicherungen der Datenbank enthalten gelöschte Daten noch bis zu 30 Tage. Für die Anmeldung setzen wir ein technisch notwendiges Cookie, das nach 30 Tagen abläuft. Beim
+        Anmelden wird die IP-Adresse kurzzeitig gespeichert, um Missbrauch zu verhindern.
+      </p>
+      <h2>Fotos</h2>
+      <p>Auf unseren Veranstaltungen entstehen Fotos, die wir hier veröffentlichen. Wenn du auf einem Bild zu sehen bist und das nicht möchtest, schreib uns, dann entfernen wir es. <mark>[Einwilligung bei Kindern beschreiben]</mark></p>
+      <h2>Deine Rechte</h2>
+      <p>
+        Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Schreib uns dafür an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Wenn du glaubst, dass
+        wir deine Daten nicht richtig verarbeiten, kannst du dich bei der <a href="https://dsb.gv.at/" target="_blank" rel="noopener">österreichischen Datenschutzbehörde</a> beschweren.
+      </p>
+    </div>
+  </div>
+</Base>

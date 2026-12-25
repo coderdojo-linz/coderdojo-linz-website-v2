@@ -1,0 +1,66 @@
+---
+// Rendered by the Worker on every request, so a change in the mentor area is visible at once and without JavaScript.
+import EventCard from '../../components/EventCard.astro';
+import Base from '../../layouts/Base.astro';
+import { assignAnchors } from '../../lib/anchors';
+import { logError } from '../../lib/errors';
+import { listPublic } from '../../lib/events';
+import { CONTACT_EMAIL } from '../../lib/site';
+
+export const prerender = false;
+
+const events = await listPublic().catch((error: unknown) => {
+  logError('Termine', error);
+  return undefined;
+});
+if (!events) Astro.response.status = 503;
+const anchors = assignAnchors(events ?? []);
+---
+
+<Base title="Termine" description="Die nächsten Termine des CoderDojo Linz. Die Teilnahme ist kostenlos und ohne Anmeldung möglich." noindex={!events}>
+  <section class="band band-dark">
+    <div class="container-page max-w-3xl text-center">
+      <h1 class="after:border-white">CoderDojo Termine</h1>
+      <p class="mb-0">
+        Unsere persönlichen Treffen finden abwechselnd in der <a href="https://grandgarage.eu/" target="_blank" rel="noopener">Grand Garage</a> und im
+        <a href="https://wissensturm.linz.at/" target="_blank" rel="noopener">Wissensturm</a> statt. Dort helfen dir Mentorinnen und Mentoren von deinen ersten Schritten im Programmieren bis zu
+        kniffligen technischen Problemen. Bei virtuellen CoderDojos nimmst du via Zoom teil.
+      </p>
+    </div>
+  </section>
+
+  <section id="events" class="band">
+    <div class="container-page max-w-3xl">
+      <h2>Nächste Termine</h2>
+      {
+        !events && (
+          <p class="text-center">
+            Die Termine können gerade nicht geladen werden. Bitte versuche es in ein paar Minuten noch einmal oder schreib uns an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+          </p>
+        )
+      }
+      {events?.length === 0 && <p class="text-center">Zurzeit sind keine Termine geplant. Schau bald wieder vorbei!</p>}
+      <ul class="space-y-6">
+        {events?.map((event, i) => <EventCard event={event} id={anchors[i]?.id ?? ''} anchors={anchors[i]?.workshops ?? []} />)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="virtualCoderDojos" class="band band-muted">
+    <div class="container-page max-w-3xl">
+      <h2>Online CoderDojos</h2>
+      <h3>Voraussetzungen für Online CoderDojos</h3>
+      <p>
+        Bitte installiere für die Teilnahme an den online Workshops die <a href="https://zoom.us/download" target="_blank" rel="noopener">Zoom App</a>. Es gibt sie kostenlos für alle erdenklichen
+        Plattformen. Danach klicke zum Teilnehmen einfach auf den Teilnahmelink des jeweiligen Workshops. Eine Anleitung, wie du an den Onlinemeetings teilnimmst, findest du unter <a
+          href="/termine/online-coderdojo-tipps/">Tipps für Online CoderDojos</a
+        >.
+      </p>
+      <p class="mb-0">
+        Du kannst jederzeit bei den online CoderDojos einsteigen, auch wenn du Anfänger bist. Wenn du nicht sicher bist, welcher Workshop für dich geeignet ist, schreib uns an <a
+          href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a
+        > wie alt du bist und ob du schon Programmiererfahrung hast. Wir werden dir dann einen Vorschlag machen, mit welchem Workshop du beginnen könntest.
+      </p>
+    </div>
+  </section>
+</Base>

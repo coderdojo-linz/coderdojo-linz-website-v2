@@ -1,0 +1,28 @@
+---
+// Info pages, sponsoring and other texts: optional hero picture, breadcrumb, heading, contents list, text.
+import type { MarkdownHeading } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import Contents from './Contents.astro';
+import Hero from './Hero.astro';
+
+interface Props {
+  entry: CollectionEntry<'seiten'>;
+  heading: string;
+  headings: MarkdownHeading[];
+  parents: { href: string; label: string }[];
+}
+const { entry, heading, headings, parents } = Astro.props;
+const { data } = entry;
+---
+
+<Base title={data.title} description={data.description} image={data.ogImage ?? data.heroImage?.src}>
+  {data.heroImage && <Hero image={data.heroImage} position={data.heroPosition} description={data.heroDescription} />}
+  <Breadcrumb items={parents} />
+  <article class="container-page pt-6 pb-16">
+    <h1>{heading}</h1>
+    <Contents headings={headings}><slot /></Contents>
+  </article>
+  <slot name="danach" />
+</Base>

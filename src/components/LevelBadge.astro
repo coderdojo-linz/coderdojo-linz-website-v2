@@ -1,0 +1,9 @@
+---
+interface Props {
+  badge: { text: string; level: number };
+}
+const { badge } = Astro.props;
+const colors = ['bg-level-0', 'bg-level-1', 'bg-level-2', 'bg-level-3'];
+---
+
+<span class:list={['marke', colors[badge.level]]}>{badge.text}</span>

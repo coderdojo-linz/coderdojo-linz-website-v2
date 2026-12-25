@@ -1,0 +1,21 @@
+# Adressen der alten Website, zu denen es keine Inhaltsdatei gibt. Alle anderen stehen als "aliases" in den Inhalten.
+/termine/index.html /termine/ 301
+/termine.html /termine/ 301
+/anmeldung.html /termine/ 301
+/anmeldung /termine/ 301
+/kontakt.html /#contact 301
+/kontakt /#contact 301
+/mentoren.html /mentoren/ 301
+/categories/* /uebungsanleitungen/ 301
+/images/ / 301
+/images/index.html / 301
+/tags/ /uebungsanleitungen/ 301
+/tags/index.xml /uebungsanleitungen/ 301
+/uebungsanleitungen/programmieren/uebungsbuch-1/uebungsbuch-1/index.xml /uebungsanleitungen/programmieren/uebungsbuch-1/ 301
+/images/index.xml / 301
+/index.xml / 301
+/info/index.xml /info/ 301
+/linz-codes/index.xml /linz-codes/ 301
+/mentoren/index.xml /mentoren/ 301
+/termine/index.xml /termine/ 301
+/sitemap.xml /sitemap-index.xml 301

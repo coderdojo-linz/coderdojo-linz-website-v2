@@ -1,0 +1,16 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  image: ImageMetadata;
+  position?: string | undefined;
+  description?: string | undefined;
+}
+const { image, position = '50% 50%', description } = Astro.props;
+---
+
+<div class="relative h-[40vh] min-h-60 sm:h-[50vh]">
+  <Image src={image} alt="" layout="full-width" priority class="absolute inset-0 h-full w-full object-cover" style={`object-position:${position}`} />
+  {description && <p class="absolute inset-x-0 bottom-0 m-0 bg-black/60 px-4 py-3 text-center font-semibold text-white">{description}</p>}
+</div>

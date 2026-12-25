@@ -1,0 +1,146 @@
+---
+import CalendarDays from '@lucide/astro/icons/calendar-days';
+import ChevronLeft from '@lucide/astro/icons/chevron-left';
+import ChevronRight from '@lucide/astro/icons/chevron-right';
+import Info from '@lucide/astro/icons/info';
+import PersonArmsSpread from '@lucide/astro/icons/person-arms-spread';
+import { Image } from 'astro:assets';
+import ContactForm from '../components/ContactForm.astro';
+import NextEvents from '../components/NextEvents.astro';
+import together from '../assets/fotos/gemeinsam-programmieren.jpg';
+import university from '../content/seiten/bilder/uni-linz.jpg';
+import soldering from '../content/seiten/bilder/loeten.jpg';
+import robots from '../content/seiten/bilder/roboter.jpg';
+import festival from '../content/seiten/bilder/ars-electronica-festival.jpg';
+import Base from '../layouts/Base.astro';
+import { NEWSLETTER_URL } from '../lib/site';
+
+const pictures = [
+  { image: together, title: 'Gemeinsam programmieren', text: 'Im CoderDojo helfen dir Mentorinnen und Mentoren bei deinen Ideen.', position: '50% 50%' },
+  { image: university, title: 'Zu Gast auf der Uni Linz', text: 'In den Sommerferien durften wir das CoderDojo im Science Park der Uni Linz abhalten.', position: '50% 50%' },
+  { image: soldering, title: 'Löten & Elektronik', text: 'In der Werkstatt des Wissensturms wird gelötet.', position: '50% 100%' },
+  { image: robots, title: 'Robotik-Workshop', text: 'Die HTL Leonding war zu Gast mit ihren programmierbaren Robotern.', position: '50% 50%' },
+  { image: festival, title: 'Ars Electronica Festival', text: 'Beim Ars Electronica Festival wird am CoderDojo Stand im U19 Bereich programmiert und gelötet.', position: '50% 50%' },
+];
+const dojos = [
+  { href: 'https://neusiedl.coderdojo.net/', logo: '/img/logo.png', name: 'Neusiedl am See', state: 'Burgenland', showName: true },
+  { href: '/', logo: '/img/logo-linz.png', name: 'CoderDojo Linz', state: 'Oberösterreich' },
+  { href: 'https://coderdojo-steyr.at/', logo: '/img/logo-steyr.png', name: 'CoderDojo Steyr', state: 'Oberösterreich' },
+  { href: 'https://wien.coderdojo.net/', logo: '/img/logo-wien.png', name: 'CoderDojo Wien', state: 'Wien' },
+];
+const arrow = 'absolute top-1/3 flex h-12 w-12 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80';
+---
+
+<Base>
+  <section aria-label="Bilder aus dem CoderDojo" class="relative">
+    <ul data-bilder class="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]" tabindex="0" aria-label="Bilder, seitlich verschiebbar">
+      {
+        pictures.map(({ image, title, text, position }, i) => (
+          <li class="relative h-[60vh] max-h-[560px] min-h-80 w-full shrink-0 snap-center">
+            <Image src={image} alt="" layout="full-width" priority={i === 0} class="absolute inset-0 h-full w-full object-cover" style={`object-position:${position}`} />
+            <div class="absolute inset-x-0 bottom-0 bg-black/60 px-4 py-4 text-center text-white sm:py-6">
+              <p class="m-0 text-lg font-semibold">{title}</p>
+              <p class="m-0 mt-1">{text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <button type="button" hidden data-bilder-schritt="-1" class:list={[arrow, 'left-2 sm:left-4']} aria-label="Voriges Bild"><ChevronLeft size={28} aria-hidden="true" /></button>
+    <button type="button" hidden data-bilder-schritt="1" class:list={[arrow, 'right-2 sm:right-4']} aria-label="Nächstes Bild"><ChevronRight size={28} aria-hidden="true" /></button>
+  </section>
+
+  <section class="band">
+    <div class="container-page">
+      <h1>Lerne programmieren im CoderDojo Linz</h1>
+      <div class="grid gap-8 md:grid-cols-3">
+        <div>
+          <Info size={48} class="mx-auto mb-4 text-brand" aria-hidden="true" />
+          <p>Das CoderDojo ist ein Club für Kinder und Jugendliche, die programmieren lernen und Spaß haben wollen.</p>
+          <p>In regelmäßigen Treffen wird gelernt wie man Code schreibt, Webseiten entwickelt oder Apps und Spiele programmiert.</p>
+        </div>
+        <div>
+          <PersonArmsSpread size={48} class="mx-auto mb-4 text-brand" aria-hidden="true" />
+          <p>Teilnehmen können Kinder und Jugendliche im Alter von 8 bis 17 Jahren. Es sind keine Vorkenntnisse notwendig und die Teilnahme ist kostenfrei.</p>
+          <p>Kinder unter 13 Jahren müssen von einem Erwachsenen begleitet werden.</p>
+        </div>
+        <div>
+          <CalendarDays size={48} class="mx-auto mb-4 text-brand" aria-hidden="true" />
+          <p>
+            Zweimal im Monat gibt es persönliche Treffen, abwechselnd in der <a href="https://grandgarage.eu/" target="_blank" rel="noopener">Grand Garage</a> und im
+            <a href="https://wissensturm.linz.at/" target="_blank" rel="noopener">Wissensturm</a>.
+          </p>
+          <p>Manchmal gibt es auch Online-CoderDojos, an denen du via Zoom teilnehmen kannst.</p>
+        </div>
+      </div>
+      <p class="mt-8 mb-0 text-center"><a class="knopf" href="/info/">Infos im Detail</a></p>
+    </div>
+  </section>
+
+  <section class="band band-dark">
+    <div class="container-page">
+      <h2>Nächste Termine</h2>
+      <p class="text-center">Hast du Lust bekommen, beim CoderDojo mitzumachen? Hier findest du die nächsten Termine.</p>
+      <NextEvents server:defer>
+        <p slot="fallback" class="min-h-80 text-center sm:min-h-60">Die Termine werden geladen …</p>
+      </NextEvents>
+      <p class="mt-8 mb-0 text-center"><a class="knopf" href="/termine/">Details zu den Terminen</a></p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container-page text-center">
+      <h2>Newsletter abonnieren</h2>
+      <p>Im Newsletter informieren wir euch über alle neuen CoderDojo Veranstaltungen.</p>
+      <p class="mb-0"><a class="knopf" href={NEWSLETTER_URL} target="_blank" rel="noopener">Newsletter abonnieren</a></p>
+      <p class="mt-3 mb-0 text-sm">Der Link öffnet das Formular unseres Anbieters Mailchimp.</p>
+    </div>
+  </section>
+
+  <section class="band band-muted">
+    <div class="container-page">
+      <h2>CoderDojos in Österreich</h2>
+      <p class="text-center">In Österreich gibt es mittlerweile {dojos.length} CoderDojos:</p>
+      <ul class="flex flex-wrap justify-center gap-6">
+        {
+          dojos.map(({ href, logo, name, state, showName }) => (
+            <li class="w-full bg-white sm:w-80">
+              <a href={href} {...(href === '/' ? {} : { target: '_blank', rel: 'noopener' })} class="flex h-full flex-col items-center justify-center gap-3 px-4 py-8 text-ink no-underline!">
+                <span class="flex items-center gap-2 text-lg font-bold text-brand-strong">
+                  <img src={logo} alt={showName ? 'CoderDojo' : name} height="30" class="h-[30px] w-auto" loading="lazy" />
+                  {showName && name}
+                </span>
+                {state}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container-page">
+      <h2>CoderDojo International</h2>
+      <p>
+        Die <a href="https://coderdojo.com/" target="_blank" rel="noopener">CoderDojo Foundation</a> wurde 2013 in Irland gegründet und ist seitdem rasant gewachsen. Seit 2017 <a
+          href="https://coderdojo.com/2017/05/26/coderdojo-and-raspberry-pi-join-forces/"
+          target="_blank"
+          rel="noopener">kooperiert sie mit der Raspberry Pi Foundation</a
+        >.
+      </p>
+      <p>
+        Freiwillige auf der ganzen Welt veranstalten regelmäßig Programmier-Events für Kinder und Jugendliche. Mittlerweile gibt es mehr als 2000 CoderDojos in mehr als 100 Ländern. Die
+        verschiedenen Dojos werden von vielen engagierten Personen ehrenamtlich organisiert und durchgeführt. Jedes Dojo ist eigenständig und unabhängig.
+      </p>
+      <p>
+        <a href="https://zen.coderdojo.com/find" target="_blank" rel="noopener">
+          <img src="/img/coderdojos-international.png" alt="Weltkarte mit den Standorten der CoderDojos. Der Link öffnet die Suche nach CoderDojos." width="937" height="320" class="mx-auto h-auto max-w-full" loading="lazy" />
+        </a>
+      </p>
+      <p class="mt-8 mb-0 text-center"><a class="knopf" href="https://coderdojo.com/" target="_blank" rel="noopener">Zur CoderDojo Foundation</a></p>
+    </div>
+  </section>
+
+  <ContactForm text="Hast du Fragen oder Anregungen?" topic="CoderDojo Anfrage" muted />
+</Base>

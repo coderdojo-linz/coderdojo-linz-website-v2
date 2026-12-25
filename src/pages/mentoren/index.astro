@@ -1,0 +1,88 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import Hero from '../../components/Hero.astro';
+import heroImage from '../../content/seiten/bilder/mentoren.jpg';
+import Base from '../../layouts/Base.astro';
+import { BOARD } from '../../lib/site';
+
+const mentors = await Promise.all(
+  (await getCollection('mentoren')).toSorted((a, b) => a.data.title.localeCompare(b.data.title, 'de')).map(async (entry) => ({ entry, Content: (await render(entry)).Content })),
+);
+const photos = import.meta.glob<{ default: ImageMetadata }>('../../content/mentoren/fotos/*', { eager: true });
+const photo = (name: string) => {
+  const image = photos[`../../content/mentoren/fotos/${name}`]?.default;
+  if (!image) throw new Error(`Das Foto ${name} fehlt.`);
+  return image;
+};
+---
+
+<Base title="Mentoren" description="Die ehrenamtlichen Mentorinnen und Mentoren des CoderDojo Linz.">
+  <Hero image={heroImage} description="Weihnachtsfeier der Mentoren im NIU" />
+  <Breadcrumb items={[{ href: '/', label: 'Home' }]} />
+  <div class="container-page pt-6 pb-16">
+    <h1>Unsere Mentoren</h1>
+    <ul class="grid items-start gap-x-8 gap-y-4 md:grid-cols-2">
+      {
+        mentors.map(({ entry, Content }) => (
+          <li id={entry.id} class="border-b border-line pb-4">
+            <details class="group">
+              <summary class="flex min-h-11 list-none items-center gap-4 [&::-webkit-details-marker]:hidden">
+                <Image src={entry.data.image} alt="" width={192} height={192} class="h-20 w-20 shrink-0 rounded-full object-cover sm:h-24 sm:w-24" />
+                <span class="grow">
+                  <span class="block text-lg font-medium">{entry.data.title}</span>
+                  {entry.data.company && <span class="block text-sm text-ink-soft">{entry.data.company}</span>}
+                  <span class="block text-sm text-brand-strong underline group-open:hidden">Mehr erfahren</span>
+                  <span class="hidden text-sm text-brand-strong underline group-open:block">Weniger anzeigen</span>
+                </span>
+              </summary>
+              <div class="text pt-4">
+                <Content />
+              </div>
+            </details>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <section class="band band-muted">
+    <div class="container-page max-w-3xl">
+      <h2>Möchtest du Mentor werden?</h2>
+      <p>
+        Wenn du technikbegeistert bist und dein Wissen gerne weitergibst, solltest du es probieren! Schreib uns, bei welchem der <a href="/termine/">nächsten CoderDojos</a> zum Schnuppern vorbeikommen
+        willst. Wir freuen uns auf dich!
+      </p>
+      <p class="text-center"><a class="knopf" href="/info/mentoren/">Infos für Mentoren</a></p>
+    </div>
+  </section>
+
+  <ContactForm topic="Mentoren" text="Willst du zu einem der nächsten Termine vorbeikommen? Oder hast du andere Fragen?" />
+
+  <section id="board" class="band band-muted">
+    <div class="container-page">
+      <h2>Vorstand</h2>
+      <ul class="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-8">
+        {
+          BOARD.map(({ slug, name, role }) => (
+            <li class="karte flex flex-col items-center p-3 text-center sm:p-5">
+              <Image src={photo(slug)} alt="" width={256} height={256} class="mb-4 aspect-square w-4/5 max-w-32 rounded-full object-cover" />
+              <span class="font-medium sm:text-lg">{name}</span>
+              <span class="text-sm text-brand-strong">{role}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // A link such as /mentoren/#stropek-rainer opens the biography.
+  const open = () => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.querySelector('details')?.setAttribute('open', '');
+  open();
+  addEventListener('hashchange', open);
+</script>

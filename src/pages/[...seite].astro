@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import ContactForm from '../components/ContactForm.astro';
+import TextPage from '../components/TextPage.astro';
+import { loadEntry } from '../lib/pages';
+
+export async function getStaticPaths() {
+  return (await getCollection('seiten')).map((entry) => ({ params: { seite: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content, headings, heading } = await loadEntry(entry);
+const PARENTS = { info: { href: '/info/', label: 'Infos' }, termine: { href: '/termine/', label: 'Termine' } };
+const folder = entry.id.split('/')[0] as keyof typeof PARENTS;
+const parents = [{ href: '/', label: 'Home' }, ...(PARENTS[folder] ? [PARENTS[folder]] : [])];
+---
+
+<TextPage entry={entry} heading={heading} headings={headings} parents={parents}>
+  <Content />
+  {entry.id === 'sponsoring' && <ContactForm slot="danach" muted topic="Sponsoring" text="Möchtest du uns unterstützen oder hast du Fragen dazu?" />}
+</TextPage>
