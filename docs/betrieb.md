@@ -46,7 +46,7 @@ Ein neues Geheimnis erzeugt `az ad app credential reset --id <ENTRA_CLIENT_ID> -
 
 Die Registrierung für private Microsoft-Konten darf später nie ersetzt werden, nur ihr Geheimnis. Sonst kennt die Website alle diese Personen nicht mehr.
 
-Mit echten Anbietern ist die Anmeldung noch nicht ausprobiert. Die Tests spielen die Antworten der Anbieter nach.
+Mit dem Vereinskonto ist die Anmeldung lokal ausprobiert. Offen sind die anderen Anbieter und ein Vereinskonto außerhalb der Gruppe, das abgelehnt werden muss. Die Tests spielen die Antworten der Anbieter nach.
 
 ## Die erste Person mit der Rolle Organisation
 

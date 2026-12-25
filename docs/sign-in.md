@@ -28,4 +28,4 @@
 
 Our own endpoints go through `endpoint()` in `src/lib/api.ts`, and a test fails for each one that is missing in the permission table. Better Auth protects only its own endpoints, so the `Origin` check there is ours.
 
-The real providers have not been tried yet. `test/worker/sign-in.test.ts` answers in their format. If a real provider behaves differently, correct the simulation first and then the code.
+Only the club account has been tried for real, with a group member. `test/worker/sign-in.test.ts` answers in their format. If a real provider behaves differently, correct the simulation first and then the code.
