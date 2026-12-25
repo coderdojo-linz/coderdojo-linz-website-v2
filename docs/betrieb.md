@@ -1,0 +1,65 @@
+# Betrieb
+
+Diese erste Fassung läuft nur lokal. Dieses Dokument beschreibt, was dafür eingestellt werden kann. Veröffentlichung, Umstellung der Adresse und Sicherungen stehen in den Abschnitten 10 und 11 der [Spezifikation](../specs/2026-12-25-tech-redesign.md) und kommen hierher, sobald sie ausprobiert sind.
+
+## Einstellungen
+
+Lokal stehen alle Einstellungen in `.dev.vars`. Die Datei entsteht mit `npm run setup` und kommt nie ins Repository.
+
+| Einstellung                         | Bedeutung                                                                                 |
+| ----------------------------------- | ----------------------------------------------------------------------------------------- |
+| `SITE_URL`                          | Adresse der öffentlichen Website                                                          |
+| `BETTER_AUTH_URL`                   | Adresse des Mentorenbereichs. Steht hier `localhost`, dient eine Adresse für beides       |
+| `BETTER_AUTH_SECRET`                | Zufälliger Text, mit dem Anmeldungen unterschrieben werden. Ein neuer Wert meldet alle ab |
+| `CLUB_TENANT_ID`, `MENTOR_GROUP_ID` | Microsoft-Tenant und Gruppe der Mentoren                                                  |
+| `…_CLIENT_ID`, `…_CLIENT_SECRET`    | Zugangsdaten je Anbieter. Ist die `ID` leer, erscheint der Anbieter nicht                 |
+
+## Echte Anmeldung einrichten
+
+Jeder Anbieter braucht eine Registrierung mit einer Rücksprungadresse. Lokal beginnt sie mit `http://localhost:4321`, später mit der Adresse des Mentorenbereichs.
+
+| Anbieter                                | Wo                                                      | Rücksprungadresse                       |
+| --------------------------------------- | ------------------------------------------------------- | --------------------------------------- |
+| Vereinskonto (`ENTRA_`)                 | Entra, App-Registrierung **nur für den eigenen Tenant** | `/api/auth/callback/microsoft`          |
+| Privates Microsoft-Konto (`MICROSOFT_`) | Entra, eigene App-Registrierung für persönliche Konten  | `/api/auth/callback/microsoft-personal` |
+| Google (`GOOGLE_`)                      | Google Cloud Console, OAuth-Client „Webanwendung“       | `/api/auth/callback/google`             |
+| GitHub (`GITHUB_`)                      | GitHub, OAuth App                                       | `/api/auth/callback/github`             |
+
+Beim Vereinskonto muss das Token die Gruppen enthalten: in der App-Registrierung unter „Tokenkonfiguration“ den Gruppenanspruch für Sicherheitsgruppen hinzufügen.
+
+Die Registrierung für private Microsoft-Konten darf später nie ersetzt werden, nur ihr Geheimnis. Sonst kennt die Website alle diese Personen nicht mehr.
+
+Mit echten Anbietern ist die Anmeldung noch nicht ausprobiert. Die Tests spielen die Antworten der Anbieter nach.
+
+## Die erste Person mit der Rolle Organisation
+
+Melde dich einmal mit dem Vereinskonto an. Danach bist du Mentor. Für die lokale Datenbank macht dich dieser Befehl zur Organisation:
+
+```
+node scripts/make-organizer.ts "Vorname Nachname"
+```
+
+Für die echte Datenbank ist es diese Anweisung, auszuführen mit `npx cf d1 query <Datenbank-ID> --sql "…"` oder im Cloudflare-Dashboard:
+
+```sql
+UPDATE people SET role = 'organizer' WHERE full_name = 'Vorname Nachname'
+```
+
+Dieselbe Anweisung hilft, wenn sich niemand von der Organisation mehr anmelden kann.
+
+## Termine aus dem alten System übernehmen
+
+```
+curl 'https://cdw-planner.azurewebsites.net/api/events?past=false' > termine.json
+node scripts/import-events.ts termine.json > import.sql
+```
+
+Das Skript ändert keine Datenbank. Lies `import.sql` durch, bevor du es ausführst. Bereits übernommene Termine werden übersprungen. Bei einem unbekannten Ort bricht das Skript ab.
+
+## Kontaktformular
+
+Lokal wird keine Nachricht verschickt. Die Simulation legt sie als Datei ab und schreibt den Pfad in die Ausgabe von `npm run dev`. Für den Betrieb muss die Empfängeradresse einmal bei Cloudflare bestätigt und die Absender-Domain `web.linz.coderdojo.net` eingerichtet werden. Bitte nie `coderdojo.net` oder `linz.coderdojo.net` dafür registrieren, siehe Spezifikation, Abschnitt 10.
+
+## Aufräumen
+
+Jeden Tag um 3 Uhr (UTC) löscht die Website Antworten, die älter als 12 Monate sind, und abgelaufene Anmeldungen, Einladungen und Zähler (`src/lib/clean-up.ts`).

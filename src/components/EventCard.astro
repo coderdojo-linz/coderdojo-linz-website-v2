@@ -40,8 +40,7 @@ const { location } = event;
         <li class="flex items-start gap-3">
           <MapPin size={22} class="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
           <span>
-            {location.websiteUrl ? <a href={location.websiteUrl} target="_blank" rel="noopener" class="font-semibold">{location.name}</a> : <strong>{location.name}</strong>}
-            {location.detail && `, ${location.detail}`}
+            {location.websiteUrl ? <a href={location.websiteUrl} target="_blank" rel="noopener" class="font-semibold">{location.name}</a> : <strong>{location.name}</strong>}{location.detail && `, ${location.detail}`}
             <br />
             {location.mapsUrl ? <a href={location.mapsUrl} target="_blank" rel="noopener" class="inline-block py-1.5">{location.address}</a> : location.address}
           </span>
