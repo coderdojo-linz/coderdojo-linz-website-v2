@@ -2,7 +2,8 @@ import { statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineHastPlugin, defineMdastPlugin } from 'satteri';
 
-const escapeHtml = (text: string) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const escapeHtml = (text: string) =>
+  text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 function fileSize(page: URL | undefined, src: string): string {
   if (!page || /^(https?:|\/)/.test(src)) return '';
@@ -67,8 +68,20 @@ export const blockPlugin = defineMdastPlugin({
       attributes: {},
       data: { hName: 'div', hProperties: { class: 'bild', style: `--breite:${Number(node.attributes?.breite) || 6}` } },
       children: [
-        { type: 'containerDirective', name: 'bild-text', attributes: {}, data: { hName: 'div', hProperties: { class: 'bild-text' } }, children: text },
-        { type: 'containerDirective', name: 'bild-bild', attributes: {}, data: { hName: 'div', hProperties: { class: 'bild-bild' } }, children: [picture] },
+        {
+          type: 'containerDirective',
+          name: 'bild-text',
+          attributes: {},
+          data: { hName: 'div', hProperties: { class: 'bild-text' } },
+          children: text,
+        },
+        {
+          type: 'containerDirective',
+          name: 'bild-bild',
+          attributes: {},
+          data: { hName: 'div', hProperties: { class: 'bild-bild' } },
+          children: [picture],
+        },
       ],
     };
   },
@@ -79,12 +92,16 @@ export const blockPlugin = defineMdastPlugin({
     if (node.name === 'pdf') {
       const src = attributes.src ?? '';
       const size = fileSize(ctx.fileURL, src);
-      return html(`<p><a class="datei" href="${escapeHtml(encodeURI(src))}" target="_blank" rel="noopener"><span class="datei-art">PDF</span> ${escapeHtml(decodeURI(src).split('/').at(-1) ?? src)}${size ? ` <span class="datei-groesse">(${size})</span>` : ''}</a></p>`);
+      return html(
+        `<p><a class="datei" href="${escapeHtml(encodeURI(src))}" target="_blank" rel="noopener"><span class="datei-art">PDF</span> ${escapeHtml(decodeURI(src).split('/').at(-1) ?? src)}${size ? ` <span class="datei-groesse">(${size})</span>` : ''}</a></p>`,
+      );
     }
     if (node.name === 'knopf') {
       const href = attributes.href ?? '';
       const target = /^https?:|\.(pdf|zip)$/.test(href) ? ' target="_blank" rel="noopener"' : '';
-      return html(`<p class="knopf-zeile"><a class="knopf" href="${escapeHtml(encodeURI(decodeURI(href)))}"${target}>${escapeHtml(ctx.textContent(node))}</a></p>`);
+      return html(
+        `<p class="knopf-zeile"><a class="knopf" href="${escapeHtml(encodeURI(decodeURI(href)))}"${target}>${escapeHtml(ctx.textContent(node))}</a></p>`,
+      );
     }
     return undefined;
   },
@@ -105,7 +122,12 @@ export const htmlPlugin = defineHastPlugin({
     {
       filter: ['table'],
       visit(node, ctx) {
-        ctx.wrapNode(node, { type: 'element', tagName: 'div', properties: { className: ['tabelle'], tabIndex: 0, role: 'region', ariaLabel: 'Tabelle' }, children: [] });
+        ctx.wrapNode(node, {
+          type: 'element',
+          tagName: 'div',
+          properties: { className: ['tabelle'], tabIndex: 0, role: 'region', ariaLabel: 'Tabelle' },
+          children: [],
+        });
       },
     },
     {
@@ -119,7 +141,13 @@ export const htmlPlugin = defineHastPlugin({
         ctx.wrapNode(node, {
           type: 'element',
           tagName: 'a',
-          properties: { href: src, target: '_blank', rel: ['noopener'], className: ['bild-link'], ariaLabel: alt ? `Bild vergrößern: ${alt}` : 'Bild vergrößern' },
+          properties: {
+            href: src,
+            target: '_blank',
+            rel: ['noopener'],
+            className: ['bild-link'],
+            ariaLabel: alt ? `Bild vergrößern: ${alt}` : 'Bild vergrößern',
+          },
           children: [],
         });
       },

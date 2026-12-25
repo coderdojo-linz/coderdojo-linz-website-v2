@@ -15,6 +15,8 @@ export async function cleanUp(now = new Date()) {
     db.delete(verification).where(lt(verification.expiresAt, now)),
     db.delete(rateLimit).where(lt(rateLimit.lastRequest, now.getTime() - DAY)),
     // Used and expired links stay visible for a month, so that organizers can see what happened to them.
-    db.delete(invitations).where(or(lt(invitations.expiresAt, monthAgo), and(isNotNull(invitations.revokedAt), lt(invitations.revokedAt, monthAgo)))),
+    db
+      .delete(invitations)
+      .where(or(lt(invitations.expiresAt, monthAgo), and(isNotNull(invitations.revokedAt), lt(invitations.revokedAt, monthAgo)))),
   ]);
 }

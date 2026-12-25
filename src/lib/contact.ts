@@ -10,7 +10,13 @@ const MAX_PER_HOUR = 5;
 
 /** Counts messages per sender. The address is stored only as a keyed hash and deleted by the daily clean-up. */
 export async function limitContact(ip: string, now = Date.now()) {
-  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.BETTER_AUTH_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const key = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(env.BETTER_AUTH_SECRET),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign'],
+  );
   const hash = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(ip))).toHex().slice(0, 32);
   const [row] = await db
     .insert(rateLimit)
@@ -23,7 +29,11 @@ export async function limitContact(ip: string, now = Date.now()) {
       },
     })
     .returning({ count: rateLimit.count });
-  if (row && row.count > MAX_PER_HOUR) throw new ApiError('too_many', 'Du hast schon mehrere Nachrichten geschickt. Bitte versuche es in einer Stunde noch einmal oder schreib uns eine E-Mail.');
+  if (row && row.count > MAX_PER_HOUR)
+    throw new ApiError(
+      'too_many',
+      'Du hast schon mehrere Nachrichten geschickt. Bitte versuche es in einer Stunde noch einmal oder schreib uns eine E-Mail.',
+    );
 }
 
 export interface ContactMessage {

@@ -33,11 +33,31 @@ const REMOVED: [RegExp, string][] = [
 const DEAD = null;
 /** Pictures that the old site loaded from other hosts. Local copies avoid foreign requests; dead ones are dropped. */
 const REMOTE_IMAGES: Record<string, { file: string; source: string; label: string } | null> = {
-  'https://upload.wikimedia.org/wikipedia/commons/6/60/Tower_of_Hanoi_4.gif': { file: 'tower-of-hanoi.gif', source: 'https://commons.wikimedia.org/wiki/File:Tower_of_Hanoi_4.gif', label: 'Wikimedia Commons' },
-  'https://upload.wikimedia.org/wikipedia/commons/1/13/Zeichen_224_20px.png': { file: 'zeichen-224-20px.png', source: 'https://commons.wikimedia.org/wiki/File:Zeichen_224_20px.png', label: 'Wikimedia Commons' },
-  'https://upload.wikimedia.org/wikipedia/commons/e/e5/Zeichen_224.svg': { file: 'zeichen-224.svg', source: 'https://commons.wikimedia.org/wiki/File:Zeichen_224.svg', label: 'Wikimedia Commons' },
-  'https://upload.wikimedia.org/wikipedia/commons/f/fe/TusiCouple.gif': { file: 'tusi-couple.gif', source: 'https://commons.wikimedia.org/wiki/File:TusiCouple.gif', label: 'Wikimedia Commons' },
-  'https://upload.wikimedia.org/wikipedia/commons/a/ad/HueScale.svg': { file: 'hue-scale.svg', source: 'https://commons.wikimedia.org/wiki/File:HueScale.svg', label: 'Wikimedia Commons' },
+  'https://upload.wikimedia.org/wikipedia/commons/6/60/Tower_of_Hanoi_4.gif': {
+    file: 'tower-of-hanoi.gif',
+    source: 'https://commons.wikimedia.org/wiki/File:Tower_of_Hanoi_4.gif',
+    label: 'Wikimedia Commons',
+  },
+  'https://upload.wikimedia.org/wikipedia/commons/1/13/Zeichen_224_20px.png': {
+    file: 'zeichen-224-20px.png',
+    source: 'https://commons.wikimedia.org/wiki/File:Zeichen_224_20px.png',
+    label: 'Wikimedia Commons',
+  },
+  'https://upload.wikimedia.org/wikipedia/commons/e/e5/Zeichen_224.svg': {
+    file: 'zeichen-224.svg',
+    source: 'https://commons.wikimedia.org/wiki/File:Zeichen_224.svg',
+    label: 'Wikimedia Commons',
+  },
+  'https://upload.wikimedia.org/wikipedia/commons/f/fe/TusiCouple.gif': {
+    file: 'tusi-couple.gif',
+    source: 'https://commons.wikimedia.org/wiki/File:TusiCouple.gif',
+    label: 'Wikimedia Commons',
+  },
+  'https://upload.wikimedia.org/wikipedia/commons/a/ad/HueScale.svg': {
+    file: 'hue-scale.svg',
+    source: 'https://commons.wikimedia.org/wiki/File:HueScale.svg',
+    label: 'Wikimedia Commons',
+  },
   'https://imgs.xkcd.com/comics/reaction_maps.png': { file: 'reaction-maps.png', source: 'https://xkcd.com/', label: 'xkcd.com' },
   'http://www.scalingbits.com/sites/default/files/4hanoi.png': DEAD,
   'http://www.antme.net/wp-content/themes/antme/img/logo.png': DEAD,
@@ -83,7 +103,11 @@ const NEEDS_KEYBOARD = /source\/index\.html|projects\/(554364689|891152093|55454
 // Paths
 
 /** How Hugo turned a folder name into a part of the address. */
-const segment = (name: string) => name.toLowerCase().replaceAll(' ', '-').replace(/[^\p{L}\p{N}_+.-]/gu, '');
+const segment = (name: string) =>
+  name
+    .toLowerCase()
+    .replaceAll(' ', '-')
+    .replace(/[^\p{L}\p{N}_+.-]/gu, '');
 
 /** Folders down to the page are renamed like Hugo did; everything below the page keeps its name. */
 function outputDir(root: string, dir: string): string {
@@ -154,13 +178,18 @@ function convertHtml(text: string): string {
           const url = (get('src') ?? '').replace('www.youtube.com', 'www.youtube-nocookie.com').replace(/\?si=.*$/, '');
           return `\n${embed(url, title, get('height'), get('width'))}\n`;
         })
-        .replace(/<script async src="\/\/(jsfiddle\.net\/[^"]+?)\/embed\/([^"]*)"><\/script>/g, (_, fiddle: string, rest: string) => embed(`https://${fiddle}/embedded/${rest}`, title, '400'));
+        .replace(/<script async src="\/\/(jsfiddle\.net\/[^"]+?)\/embed\/([^"]*)"><\/script>/g, (_, fiddle: string, rest: string) =>
+          embed(`https://${fiddle}/embedded/${rest}`, title, '400'),
+        );
     })
     .join('')
-    .replace(/(?:<br\s*\/?>\s*)?<p class="text-center"><a class="btn btn-primary" href="([^"]+)"[^>]*>(.*?)<\/a><\/p>[ \t]*/g, (_, href: string, label: string) => {
-      count('Knöpfe');
-      return `\n\n::knopf[${label.replaceAll('&nbsp;', ' ').replace(/\s*\.\.\.$/, '')}]{href=${attribute(href)}}\n`;
-    })
+    .replace(
+      /(?:<br\s*\/?>\s*)?<p class="text-center"><a class="btn btn-primary" href="([^"]+)"[^>]*>(.*?)<\/a><\/p>[ \t]*/g,
+      (_, href: string, label: string) => {
+        count('Knöpfe');
+        return `\n\n::knopf[${label.replaceAll('&nbsp;', ' ').replace(/\s*\.\.\.$/, '')}]{href=${attribute(href)}}\n`;
+      },
+    )
     .replace(/\n{4,}/g, '\n\n\n')
     .replace(/(\]\(|href=")\/termine\.html/g, '$1/termine/')
     .replace(/(\]\(|href=")\/anmeldung\.html/g, '$1/termine/')
@@ -170,7 +199,8 @@ function convertHtml(text: string): string {
 const LANGUAGES: Record<string, string> = { cmd: 'bat', batch: 'bat', highlight: 'text' };
 const language = (name: string) => LANGUAGES[name.toLowerCase()] ?? name.toLowerCase();
 
-const imageBlock = /(?<pre>^[ \t]*(?:\d+\.|[-*])?[ \t]*)?\{\{<\s*imgblock\s+(?<args>(?:(?!>\}\}).)*?)\s*>\}\}(?<inner>(?:(?!\{\{<\s*imgblock)[\s\S])*?)\{\{<\s*\/imgblock\s*>\}\}/gm;
+const imageBlock =
+  /(?<pre>^[ \t]*(?:\d+\.|[-*])?[ \t]*)?\{\{<\s*imgblock\s+(?<args>(?:(?!>\}\}).)*?)\s*>\}\}(?<inner>(?:(?!\{\{<\s*imgblock)[\s\S])*?)\{\{<\s*\/imgblock\s*>\}\}/gm;
 
 function convertImages(text: string, page: string, dir: string): string {
   const files = new Map(walk(dir).map((f) => [f.toLowerCase(), f]));
@@ -204,7 +234,9 @@ function convertImages(text: string, page: string, dir: string): string {
     }
     if (!image) return pre + body.trimStart();
     count(':::bild');
-    const colons = ':'.repeat(3 + (/^\s*:{3,}/m.test(body) ? Math.max(...[...body.matchAll(/^\s*(:{3,})/gm)].map((c) => c[1]?.length ?? 0)) - 2 : 0));
+    const colons = ':'.repeat(
+      3 + (/^\s*:{3,}/m.test(body) ? Math.max(...[...body.matchAll(/^\s*(:{3,})/gm)].map((c) => c[1]?.length ?? 0)) - 2 : 0),
+    );
     const indent = ' '.repeat(pre.length);
     const lines = [image, '', ...body.trimStart().split('\n'), colons].map((l) => (l.trim() ? indent + l : ''));
     return `${pre}${colons}bild${width ? `{breite=${width}}` : ''}\n${lines.join('\n')}`;
@@ -223,11 +255,14 @@ function convertImages(text: string, page: string, dir: string): string {
 }
 
 function convertBody(text: string, page: string, dir: string): string {
-  let t = text.replace(/^([ \t]*)\{\{<\s*highlight\s+(.*?)\s*>\}\}([\s\S]*?)\{\{<\s*\/\s*highlight\s*>\}\}/gm, (_, indent: string, args: string, code: string) => {
-    count('highlight');
-    const lines = /hl_lines="?([\d\-\s]+)/.exec(args)?.[1]?.trim().split(/\s+/).join(',');
-    return `${indent}\`\`\`${language(args.split(/\s/)[0] ?? '')}${lines ? ` {${lines}}` : ''}\n${code.replace(/^\n+|\n+$/g, '')}\n${indent}\`\`\``;
-  });
+  let t = text.replace(
+    /^([ \t]*)\{\{<\s*highlight\s+(.*?)\s*>\}\}([\s\S]*?)\{\{<\s*\/\s*highlight\s*>\}\}/gm,
+    (_, indent: string, args: string, code: string) => {
+      count('highlight');
+      const lines = /hl_lines="?([\d\-\s]+)/.exec(args)?.[1]?.trim().split(/\s+/).join(',');
+      return `${indent}\`\`\`${language(args.split(/\s/)[0] ?? '')}${lines ? ` {${lines}}` : ''}\n${code.replace(/^\n+|\n+$/g, '')}\n${indent}\`\`\``;
+    },
+  );
   t = convertImages(t, page, dir);
   t = t
     .replace(/\{\{<\s*alertblock\s*>\}\}\s*([\s\S]*?)\s*\{\{<\s*\/alertblock\s*>\}\}/g, ':::hinweis\n$1\n:::')
@@ -237,7 +272,8 @@ function convertBody(text: string, page: string, dir: string): string {
     .replace(/^([ \t]*(?:>[ \t]*)?```)[ \t]*([A-Za-z#+]+)[ \t]*(?=\n)/gm, (_, ticks: string, lang: string) => ticks + language(lang));
   t = outsideCode(t, convertHtml);
   if (/\{\{</.test(outsideCode(t, (p) => p).replace(/```[\s\S]*?```/g, ''))) warnings.push(`${page}: Shortcode übrig`);
-  for (const m of t.matchAll(/^\s*:{3,}(?![:\s]*$|:*bild(\{breite=\d+\})?\s*$|:*hinweis\s*$).*$/gm)) warnings.push(`${page}: unklare Zeile "${m[0].trim()}"`);
+  for (const m of t.matchAll(/^\s*:{3,}(?![:\s]*$|:*bild(\{breite=\d+\})?\s*$|:*hinweis\s*$).*$/gm))
+    warnings.push(`${page}: unklare Zeile "${m[0].trim()}"`);
   return t.replace(/[ \t]+$/gm, (spaces) => (spaces === '  ' ? spaces : '')).trim();
 }
 
@@ -247,7 +283,9 @@ function convertBody(text: string, page: string, dir: string): string {
 type Matter = Record<string, unknown>;
 
 function readPage(path: string, key: string): { matter: Matter; body: string } {
-  let text = readFileSync(path, 'utf8').replace(/^\uFEFF/, '').replaceAll('\r\n', '\n');
+  let text = readFileSync(path, 'utf8')
+    .replace(/^\uFEFF/, '')
+    .replaceAll('\r\n', '\n');
   for (const [from, to] of FIXES[key] ?? []) {
     const next = text.replace(from, to);
     if (next === text) warnings.push(`${key}: Korrektur "${from}" passt nicht mehr`);
@@ -265,7 +303,8 @@ function writePage(path: string, matter: Matter, body: string) {
   count('Seiten');
 }
 
-const aliases = (m: Matter) => (Array.isArray(m.aliases) && m.aliases.length ? m.aliases.map((a) => (String(a).startsWith('/') ? a : `/${a}`)) : undefined);
+const aliases = (m: Matter) =>
+  Array.isArray(m.aliases) && m.aliases.length ? m.aliases.map((a) => (String(a).startsWith('/') ? a : `/${a}`)) : undefined;
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Tutorials
@@ -369,14 +408,25 @@ function migrateMentors() {
     copyFile(join(OLD as string, 'static/img/mentoren', picture), join(target, 'fotos', picture));
     writePage(join(target, file), { title: m.title, company: m.company, image: `./fotos/${picture}` }, convertBody(body, file, root));
   }
-  for (const picture of ['daniel-sklenitzka.jpg']) copyFile(join(OLD as string, 'static/img/mentoren', picture), join(target, 'fotos', picture)); // board member without a profile
+  for (const picture of ['daniel-sklenitzka.jpg'])
+    copyFile(join(OLD as string, 'static/img/mentoren', picture), join(target, 'fotos', picture)); // board member without a profile
 }
 
 function migratePages() {
   const root = join(OLD as string, 'content');
   const target = join(CONTENT, 'seiten');
   rmSync(target, { recursive: true, force: true });
-  const pages = ['info/eltern.md', 'info/kinder-und-jugendliche.md', 'info/mentoren.md', 'info/schulen.md', 'sponsoring.md', 'uebungsbuch-ausprobieren.md', 'termine/playgrounds.md', 'termine/online-coderdojo-tipps/index.md', 'linz-codes/_index.md'];
+  const pages = [
+    'info/eltern.md',
+    'info/kinder-und-jugendliche.md',
+    'info/mentoren.md',
+    'info/schulen.md',
+    'sponsoring.md',
+    'uebungsbuch-ausprobieren.md',
+    'termine/playgrounds.md',
+    'termine/online-coderdojo-tipps/index.md',
+    'linz-codes/_index.md',
+  ];
   const image = (name: unknown) => {
     if (!name) return undefined;
     copyFile(join(root, 'images', String(name)), join(target, 'bilder', String(name)));
@@ -393,7 +443,18 @@ function migratePages() {
     }
     writePage(
       join(target, id),
-      { title: m.title, description: m.description, weight: m.weight, img: path(m.img), imgposition: m.imgposition, heroImage: path(m.heroImage), heroPosition: m.heroImagePosition, heroDescription: m.heroDescription, ogImage: m.ogImage, aliases: aliases(m) },
+      {
+        title: m.title,
+        description: m.description,
+        weight: m.weight,
+        img: path(m.img),
+        imgposition: m.imgposition,
+        heroImage: path(m.heroImage),
+        heroPosition: m.heroImagePosition,
+        heroDescription: m.heroDescription,
+        ogImage: m.ogImage,
+        aliases: aliases(m),
+      },
       convertBody(body, file, folder),
     );
   }
@@ -420,12 +481,26 @@ function shrinkPdf() {
   const path = join(CONTENT, 'uebungen/loeten-und-elektronik/raspberry-pi/lab-Heft_Stationenlernen.pdf');
   if (!existsSync(path) || statSync(path).size < 24 * 1024 * 1024) return;
   const cache = 'scripts/fremde-bilder/lab-Heft_Stationenlernen.pdf';
-  if (!existsSync(cache)) execFileSync('gs', ['-q', '-dNOPAUSE', '-dBATCH', '-dSAFER', '-sDEVICE=pdfwrite', '-dPDFSETTINGS=/printer', `-sOutputFile=${cache}`, path]);
+  if (!existsSync(cache))
+    execFileSync('gs', [
+      '-q',
+      '-dNOPAUSE',
+      '-dBATCH',
+      '-dSAFER',
+      '-sDEVICE=pdfwrite',
+      '-dPDFSETTINGS=/printer',
+      `-sOutputFile=${cache}`,
+      path,
+    ]);
   cpSync(cache, path);
 }
 
 function writeLegacyUrls() {
-  const list = execFileSync('git', ['-C', OLD as string, 'ls-tree', '-r', '-z', '--name-only', 'origin/master'], { maxBuffer: 1e8 }).toString().split('\0').filter(Boolean).sort();
+  const list = execFileSync('git', ['-C', OLD as string, 'ls-tree', '-r', '-z', '--name-only', 'origin/master'], { maxBuffer: 1e8 })
+    .toString()
+    .split('\0')
+    .filter(Boolean)
+    .sort();
   mkdirSync('test/urls', { recursive: true });
   const removed = list.flatMap((path) => {
     const reason = REMOVED.find(([pattern]) => pattern.test(path))?.[1];
@@ -448,7 +523,9 @@ function useNewPhotos() {
     }
     writeFileSync(join(CONTENT, page), text);
   };
-  change('uebungen/loeten-und-elektronik/index.md', 'geloetetes-polizeiauto.jpg', 'uebungen/loeten-und-elektronik', [[/^img: .*$/m, 'img: ./geloetetes-polizeiauto.jpg\nimgposition: 50% 55%']]);
+  change('uebungen/loeten-und-elektronik/index.md', 'geloetetes-polizeiauto.jpg', 'uebungen/loeten-und-elektronik', [
+    [/^img: .*$/m, 'img: ./geloetetes-polizeiauto.jpg\nimgposition: 50% 55%'],
+  ]);
   change('seiten/info/mentoren.md', 'mentor-mit-kindern.jpg', 'seiten/bilder', [
     [/^heroImage: .*$/m, 'heroImage: ../bilder/mentor-mit-kindern.jpg'],
     [/^heroPosition: .*$/m, 'heroPosition: 50% 45%'],

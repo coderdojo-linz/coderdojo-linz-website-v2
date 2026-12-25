@@ -1,0 +1,80 @@
+---
+import Insel from '../../../components/Insel.astro';
+import Mentoren from '../../../layouts/Mentoren.astro';
+import { PUBLIC_URL } from '../../../lib/config';
+import { ApiError } from '../../../lib/errors';
+import { getEvent, listAnswers } from '../../../lib/events';
+import { listLocations } from '../../../lib/locations';
+import { listActivePeople } from '../../../lib/people';
+import { formatLong, formatMoment } from '../../../lib/time';
+
+export const prerender = false;
+
+const event = await getEvent(Astro.params.id ?? '').catch((error: unknown) => {
+  if (error instanceof ApiError) return undefined;
+  throw error;
+});
+if (!event) Astro.response.status = 404;
+const [locations, active, answerMap] = await Promise.all([listLocations(), listActivePeople(), event ? listAnswers([event.id], Astro.locals.person) : undefined]);
+const answers = (answerMap?.get(event?.id ?? '') ?? []).map((a) => ({ personId: a.personId, name: a.fullName ?? a.name, status: a.status, comment: a.comment }));
+const people = active.map((p) => ({ id: p.id, name: p.fullName ?? p.displayName }));
+// People who left the team keep their answers and workshops.
+const everybody = new Map(people.map((p) => [p.id, p.name]));
+for (const a of answers) if (!everybody.has(a.personId)) everybody.set(a.personId, a.name);
+const mentorOptions = new Map(people.map((p) => [p.id, p.name]));
+for (const m of event?.workshops.flatMap((w) => w.mentors) ?? []) if (m.personId && !mentorOptions.has(m.personId)) mentorOptions.set(m.personId, m.name);
+const asOptions = (map: Map<string, string>) => [...map].map(([id, name]) => ({ id, name }));
+const box = 'karte mt-6 px-4 py-1';
+const boxTitle = 'min-h-11 py-2.5 text-lg font-medium';
+---
+
+<Mentoren title={event ? formatLong(event.eventDate) : 'Termin nicht gefunden'}>
+  <p class="mb-2"><a class="inline-flex min-h-11 items-center" href="/mentoren-bereich">← Alle Termine</a></p>
+  {!event && <p>Diesen Termin gibt es nicht mehr.</p>}
+  {
+    event && (
+      <>
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-2">
+          <h1 class="m-0 text-left text-2xl! after:hidden!">{formatLong(event.eventDate)}</h1>
+          <span class:list={['marke', { draft: 'bg-ink-soft', published: 'bg-success', cancelled: 'bg-danger' }[event.status]]}>{{ draft: 'Entwurf', published: 'Veröffentlicht', cancelled: 'Abgesagt' }[event.status]}</span>
+        </div>
+        <Insel
+          name="EventForm"
+          data={{
+            event: {
+              id: event.id, rev: event.rev, eventDate: event.eventDate, startTime: event.startTime, endTime: event.endTime, title: event.title, locationId: event.locationId, isOnline: event.isOnline,
+              status: event.status, signupUrl: event.signupUrl, publicNote: event.publicNote, cancelReason: event.cancelReason, internalNote: event.internalNote,
+            },
+            locations: locations.filter((l) => l.active || l.id === event.locationId).map(({ id, name, defaultStart, defaultEnd }) => ({ id, name, defaultStart, defaultEnd })),
+            coming: answers.filter((a) => a.status !== 'no').map(({ name, status }) => ({ name, status })),
+            missingLink: event.workshops.some((w) => w.mode === 'online' && !w.cancelled && !w.joinUrl),
+            publicUrl: PUBLIC_URL,
+          }}
+        />
+        <details class={box} open={event.workshops.length > 0}>
+          <summary class={boxTitle}>Workshops ({event.workshops.length})</summary>
+          <Insel
+            class="py-3"
+            name="Workshops"
+            data={{
+              eventId: event.id,
+              isOnline: event.isOnline,
+              times: event.times ?? null,
+              people: asOptions(mentorOptions),
+              workshops: event.workshops.map(({ eventId: _e, createdAt: _c, updatedAt: _u, updatedBy: _b, mentors, ...w }) => ({ ...w, mentors: mentors.map((m) => ({ personId: m.personId, guestName: m.personId ? null : m.name })) })),
+            }}
+          />
+        </details>
+        <details class={box}>
+          <summary class={boxTitle}>Antworten eintragen ({answers.filter((a) => a.status === 'yes').length} kommen)</summary>
+          <Insel class="py-3" name="AnswersForOthers" data={{ eventId: event.id, people: asOptions(everybody), answers }} />
+        </details>
+        <details class={box}>
+          <summary class={boxTitle}>Termin kopieren</summary>
+          <Insel class="py-3" name="Duplicate" data={{ eventId: event.id, hasJoinLinks: event.workshops.some((w) => !!w.joinUrl) }} />
+        </details>
+        <p class="mt-6 text-sm text-ink-soft">Zuletzt gespeichert: {formatMoment(event.updatedAt)}</p>
+      </>
+    )
+  }
+</Mentoren>

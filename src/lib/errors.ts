@@ -1,6 +1,14 @@
 export type ErrorCode = 'invalid' | 'not_signed_in' | 'forbidden' | 'not_found' | 'conflict' | 'too_many' | 'server_error';
 
-const STATUS: Record<ErrorCode, number> = { invalid: 400, not_signed_in: 401, forbidden: 403, not_found: 404, conflict: 409, too_many: 429, server_error: 500 };
+const STATUS: Record<ErrorCode, number> = {
+  invalid: 400,
+  not_signed_in: 401,
+  forbidden: 403,
+  not_found: 404,
+  conflict: 409,
+  too_many: 429,
+  server_error: 500,
+};
 
 export type FieldErrors = Record<string, string>;
 
@@ -22,13 +30,15 @@ export class ApiError extends Error {
 
 /** D1 reports broken constraints only as text. */
 export const isUniqueError = (error: unknown, column: string) => {
-  for (let e = error; e instanceof Error; e = e.cause) if (e.message.includes('UNIQUE constraint failed') && e.message.includes(column)) return true;
+  for (let e = error; e instanceof Error; e = e.cause)
+    if (e.message.includes('UNIQUE constraint failed') && e.message.includes(column)) return true;
   return false;
 };
 
 /** Never logs the request or the values of a query, because they can contain names and addresses. */
 export function logError(where: string, error: unknown) {
   const reasons: string[] = [];
-  for (let e = error; e instanceof Error; e = e.cause) reasons.push(e.message.startsWith('Failed query') ? 'Datenbankabfrage' : (e.message.split('\n')[0] ?? ''));
+  for (let e = error; e instanceof Error; e = e.cause)
+    reasons.push(e.message.startsWith('Failed query') ? 'Datenbankabfrage' : (e.message.split('\n')[0] ?? ''));
   console.error(where, reasons.join(' < '));
 }

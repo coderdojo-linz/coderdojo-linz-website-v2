@@ -1,0 +1,17 @@
+---
+import Insel from '../../../components/Insel.astro';
+import Mentoren from '../../../layouts/Mentoren.astro';
+import { PUBLIC_URL } from '../../../lib/config';
+import { listLocations } from '../../../lib/locations';
+
+export const prerender = false;
+
+const locations = (await listLocations()).filter((l) => l.active).map(({ id, name, defaultStart, defaultEnd }) => ({ id, name, defaultStart, defaultEnd }));
+---
+
+<Mentoren title="Neue Termine">
+  <p class="mb-2"><a class="inline-flex min-h-11 items-center" href="/mentoren-bereich">← Alle Termine</a></p>
+  <h1 class="text-left text-2xl! after:hidden!">Neue Termine</h1>
+  <p>Trag alle Termine mit gleichem Ort und gleicher Uhrzeit auf einmal ein. Einzelne Termine kannst du danach ändern. Workshops kommen nach dem Speichern dazu.</p>
+  <Insel name="EventForm" data={{ locations, publicUrl: PUBLIC_URL }} />
+</Mentoren>

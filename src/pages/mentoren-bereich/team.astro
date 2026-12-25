@@ -1,0 +1,23 @@
+---
+import Insel from '../../components/Insel.astro';
+import Mentoren from '../../layouts/Mentoren.astro';
+import { listPeople } from '../../lib/people';
+import { addMonths, formatDotted, viennaClock } from '../../lib/time';
+
+export const prerender = false;
+
+const now = new Date().toISOString();
+const yearAgo = addMonths(viennaClock().date, -12);
+const people = (await listPeople()).map(({ invitationId, invitationExpiresAt, providers, deactivatedAt, ...person }) => ({
+  ...person,
+  providers: providers?.split(',') ?? [],
+  invitation: invitationId && invitationExpiresAt ? { id: invitationId, until: formatDotted(viennaClock(new Date(invitationExpiresAt)).date), expired: invitationExpiresAt <= now } : null,
+  stale: !person.active && !!deactivatedAt && deactivatedAt.slice(0, 10) < yearAgo,
+}));
+---
+
+<Mentoren title="Team">
+  <h1 class="text-left text-2xl! after:hidden!">Team</h1>
+  <p>Wer zur Mentorengruppe des Vereins gehört, erscheint nach der ersten Anmeldung von selbst. Alle anderen fügst du hier hinzu und schickst ihnen einen Einladungslink.</p>
+  <Insel name="Team" data={{ people }} />
+</Mentoren>

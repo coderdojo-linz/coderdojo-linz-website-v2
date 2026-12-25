@@ -48,7 +48,11 @@ export type PersonListItem = Awaited<ReturnType<typeof listPeople>>[number];
 
 /** Names for the workshop form and for answers entered by an organizer. */
 export const listActivePeople = () =>
-  db.select({ id: people.id, displayName: people.displayName, fullName: people.fullName }).from(people).where(eq(people.active, true)).orderBy(asc(sql`${people.displayName} COLLATE NOCASE`));
+  db
+    .select({ id: people.id, displayName: people.displayName, fullName: people.fullName })
+    .from(people)
+    .where(eq(people.active, true))
+    .orderBy(asc(sql`${people.displayName} COLLATE NOCASE`));
 
 export async function createPerson(input: { displayName: string; fullName: string | null; role: Person['role'] }) {
   const id = newId();
@@ -57,14 +61,29 @@ export async function createPerson(input: { displayName: string; fullName: strin
   return { id };
 }
 
-export async function updatePerson(id: string, input: { displayName?: string | undefined; fullName?: string | null | undefined; role?: Person['role'] | undefined; active?: boolean | undefined }) {
+export async function updatePerson(
+  id: string,
+  input: {
+    displayName?: string | undefined;
+    fullName?: string | null | undefined;
+    role?: Person['role'] | undefined;
+    active?: boolean | undefined;
+  },
+) {
   const person = await findPerson(id);
   const now = nowIso();
   const losesPower = input.role === 'mentor' || input.active === false;
   const deactivatedAt = input.active === undefined || input.active === person.active ? undefined : input.active ? null : now;
   const changed = await db
     .update(people)
-    .set({ displayName: input.displayName, fullName: input.fullName, role: input.role, active: input.active, deactivatedAt, updatedAt: now })
+    .set({
+      displayName: input.displayName,
+      fullName: input.fullName,
+      role: input.role,
+      active: input.active,
+      deactivatedAt,
+      updatedAt: now,
+    })
     .where(and(eq(people.id, id), losesPower ? isDispensable(id) : undefined))
     .returning({ id: people.id });
   if (changed.length === 0) throw lastOrganizer();
@@ -74,7 +93,10 @@ export async function resetLogin(id: string) {
   const person = await findPerson(id);
   if (!person.userId) throw new ApiError('conflict', 'Diese Person hat keinen Login.');
   // Sessions and accounts disappear with the login. The person stays, with user_id empty.
-  const deleted = await db.delete(user).where(and(eq(user.id, person.userId), isDispensable(id))).returning({ id: user.id });
+  const deleted = await db
+    .delete(user)
+    .where(and(eq(user.id, person.userId), isDispensable(id)))
+    .returning({ id: user.id });
   if (deleted.length === 0) throw lastOrganizer();
 }
 
@@ -83,9 +105,14 @@ export async function deletePerson(id: string, keepName: boolean) {
   const person = await findPerson(id);
   const mentions = and(eq(workshopMentors.personId, id), isDispensable(id));
   const [, , deleted] = await db.batch([
-    keepName ? db.update(workshopMentors).set({ personId: null, guestName: person.displayName }).where(mentions) : db.delete(workshopMentors).where(mentions),
+    keepName
+      ? db.update(workshopMentors).set({ personId: null, guestName: person.displayName }).where(mentions)
+      : db.delete(workshopMentors).where(mentions),
     db.delete(user).where(sql`${user.id} = (SELECT user_id FROM people WHERE id = ${id}) AND ${isDispensable(id)}`),
-    db.delete(people).where(and(eq(people.id, id), isDispensable(id))).returning({ id: people.id }),
+    db
+      .delete(people)
+      .where(and(eq(people.id, id), isDispensable(id)))
+      .returning({ id: people.id }),
   ]);
   if (deleted.length === 0) throw lastOrganizer();
 }
@@ -107,13 +134,20 @@ export async function createInvitation(personId: string, createdBy: string) {
   const now = new Date();
   const expiresAt = new Date(now.getTime() + INVITATION_DAYS * 86_400_000).toISOString();
   const [, created] = await db.batch([
-    db.update(invitations).set({ revokedAt: now.toISOString() }).where(and(eq(invitations.personId, personId), isNull(invitations.acceptedAt), isNull(invitations.revokedAt))),
-    db.insert(invitations).select(
-      sql`SELECT ${id}, ${await hashToken(token)}, ${personId}, ${createdBy}, ${now.toISOString()}, ${expiresAt}, NULL, NULL
+    db
+      .update(invitations)
+      .set({ revokedAt: now.toISOString() })
+      .where(and(eq(invitations.personId, personId), isNull(invitations.acceptedAt), isNull(invitations.revokedAt))),
+    db
+      .insert(invitations)
+      .select(
+        sql`SELECT ${id}, ${await hashToken(token)}, ${personId}, ${createdBy}, ${now.toISOString()}, ${expiresAt}, NULL, NULL
           WHERE EXISTS (SELECT 1 FROM people WHERE id = ${personId} AND user_id IS NULL)`,
-    ).returning({ id: invitations.id }),
+      )
+      .returning({ id: invitations.id }),
   ]);
-  if (created.length === 0) throw new ApiError('conflict', 'Diese Person hat schon einen Login. Setze ihn zuerst zurück, wenn sie einen neuen braucht.');
+  if (created.length === 0)
+    throw new ApiError('conflict', 'Diese Person hat schon einen Login. Setze ihn zuerst zurück, wenn sie einen neuen braucht.');
   // The part after # never reaches a server log.
   return { id, url: `${MENTOR_URL}/einladung#${token}`, expiresAt };
 }
@@ -127,10 +161,14 @@ export async function revokeInvitation(id: string) {
   if (revoked.length === 0) throw new ApiError('not_found', 'Diese Einladung ist nicht mehr offen.');
 }
 
-const isOpen = (hash: string, now: string) => sql`token_hash = ${hash} AND accepted_at IS NULL AND revoked_at IS NULL AND expires_at > ${now}`;
+const isOpen = (hash: string, now: string) =>
+  sql`token_hash = ${hash} AND accepted_at IS NULL AND revoked_at IS NULL AND expires_at > ${now}`;
 
 export async function hasOpenInvitation(token: string): Promise<boolean> {
-  const rows = await db.select({ id: invitations.id }).from(invitations).where(isOpen(await hashToken(token), nowIso()));
+  const rows = await db
+    .select({ id: invitations.id })
+    .from(invitations)
+    .where(isOpen(await hashToken(token), nowIso()));
   return rows.length > 0;
 }
 
@@ -139,8 +177,15 @@ export async function acceptInvitation(token: string, userId: string): Promise<b
   const now = nowIso();
   const open = isOpen(await hashToken(token), now);
   const [, accepted] = await db.batch([
-    db.update(people).set({ userId, updatedAt: now }).where(and(isNull(people.userId), sql`${people.id} = (SELECT person_id FROM invitations WHERE ${open})`)),
-    db.update(invitations).set({ acceptedAt: now }).where(and(open, sql`person_id IN (SELECT id FROM people WHERE user_id = ${userId})`)).returning({ id: invitations.id }),
+    db
+      .update(people)
+      .set({ userId, updatedAt: now })
+      .where(and(isNull(people.userId), sql`${people.id} = (SELECT person_id FROM invitations WHERE ${open})`)),
+    db
+      .update(invitations)
+      .set({ acceptedAt: now })
+      .where(and(open, sql`person_id IN (SELECT id FROM people WHERE user_id = ${userId})`))
+      .returning({ id: invitations.id }),
   ]);
   return accepted.length > 0;
 }

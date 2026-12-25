@@ -9,7 +9,10 @@ export const prerender = false;
 /** The only endpoint without sign-in. It also works as a plain HTML form, without JavaScript. */
 export const POST: APIRoute = async ({ request, url, clientAddress }) => {
   const wantsJson = request.headers.get('accept')?.includes('application/json');
-  const done = () => (wantsJson ? Response.json({ message: 'Danke für deine Nachricht! Wir melden uns so bald wie möglich bei dir.' }) : new Response(null, { status: 303, headers: { location: '/kontakt/gesendet/' } }));
+  const done = () =>
+    wantsJson
+      ? Response.json({ message: 'Danke für deine Nachricht! Wir melden uns so bald wie möglich bei dir.' })
+      : new Response(null, { status: 303, headers: { location: '/kontakt/gesendet/' } });
   try {
     if (request.headers.get('origin') !== url.origin) throw new ApiError('forbidden', 'Diese Anfrage kommt nicht von unserer Website.');
     const form = await request.formData().catch(() => new FormData());
@@ -27,6 +30,9 @@ export const POST: APIRoute = async ({ request, url, clientAddress }) => {
     const response = errorResponse(error);
     if (wantsJson) return response;
     const { error: details } = (await response.json()) as { error: { message: string } };
-    return new Response(`${details.message}\n\nMit "Zurück" kommst du wieder zum Formular.`, { status: response.status, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+    return new Response(`${details.message}\n\nMit "Zurück" kommst du wieder zum Formular.`, {
+      status: response.status,
+      headers: { 'content-type': 'text/plain; charset=utf-8' },
+    });
   }
 };

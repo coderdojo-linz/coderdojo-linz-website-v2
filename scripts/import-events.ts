@@ -11,4 +11,6 @@ if (!file) {
   console.error('Aufruf: node scripts/import-events.ts <gespeicherte API-Antwort.json>');
   process.exit(1);
 }
-console.log(importEvents(JSON.parse(readFileSync(file, 'utf8')) as LegacyEvent[], { now: new Date().toISOString(), id: randomUUID }).join('\n'));
+console.log(
+  importEvents(JSON.parse(readFileSync(file, 'utf8')) as LegacyEvent[], { now: new Date().toISOString(), id: randomUUID }).join('\n'),
+);

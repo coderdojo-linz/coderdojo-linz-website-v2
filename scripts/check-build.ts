@@ -24,7 +24,8 @@ const rules = lines(join(ASSETS, '_redirects')).map((line) => {
   return { from: from.replace(/\/$/, ''), to };
 });
 const dynamic = rules.filter((rule) => rule.from.includes('*'));
-if (dynamic.length > 100 || rules.length - dynamic.length > 2000) problems.push('_redirects: mehr Regeln, als Cloudflare erlaubt (2000 feste, 100 mit *).');
+if (dynamic.length > 100 || rules.length - dynamic.length > 2000)
+  problems.push('_redirects: mehr Regeln, als Cloudflare erlaubt (2000 feste, 100 mit *).');
 const fixed = new Map(rules.toReversed().map((rule) => [rule.from, rule.to]));
 
 function works(path: string, depth = 0): boolean {
@@ -55,9 +56,12 @@ const pictures = globSync(`${ASSETS}/**/*.{jpg,jpeg,png,webp,JPG,PNG}`);
 for (const file of pictures) {
   const data = readFileSync(file);
   // Converted WebP pictures must not have any metadata.
-  if (inspectPicture(data).gps || (file.endsWith('.webp') && data.includes('EXIF'))) problems.push(`Bild mit GPS-Position oder Metadaten: ${file}`);
+  if (inspectPicture(data).gps || (file.endsWith('.webp') && data.includes('EXIF')))
+    problems.push(`Bild mit GPS-Position oder Metadaten: ${file}`);
 }
 
 for (const problem of problems) console.error(`✗ ${problem}`);
-console.log(`${legacy.length} alte Adressen, ${rules.length} Weiterleitungen, ${pictures.length} Bilder geprüft: ${problems.length} Probleme`);
+console.log(
+  `${legacy.length} alte Adressen, ${rules.length} Weiterleitungen, ${pictures.length} Bilder geprüft: ${problems.length} Probleme`,
+);
 process.exit(problems.length > 0 ? 1 : 0);

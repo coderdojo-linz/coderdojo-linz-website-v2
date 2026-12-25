@@ -59,7 +59,8 @@ export function isAnswerOpen(event: Times, workshops: WorkshopTimes[], now = vie
 }
 
 /** Join links are public from the same clock time on the previous day. */
-export const isJoinLinkPublic = (eventDate: string, startTime: string, now = viennaClock()) => isReached(now, addDays(eventDate, -1), startTime);
+export const isJoinLinkPublic = (eventDate: string, startTime: string, now = viennaClock()) =>
+  isReached(now, addDays(eventDate, -1), startTime);
 
 const asDate = (date: string) => new Date(`${date}T12:00:00Z`);
 const long = new Intl.DateTimeFormat('de-AT', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });

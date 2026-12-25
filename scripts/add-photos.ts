@@ -18,6 +18,10 @@ const PHOTOS = {
 mkdirSync(target, { recursive: true });
 for (const [from, to] of Object.entries(PHOTOS)) {
   // rotate() applies the orientation that is stored in the metadata before the metadata is dropped.
-  const { width, height, size } = await sharp(join(source, from)).rotate().resize({ width: 1920, withoutEnlargement: true }).jpeg({ quality: 82, mozjpeg: true }).toFile(join(target, to));
+  const { width, height, size } = await sharp(join(source, from))
+    .rotate()
+    .resize({ width: 1920, withoutEnlargement: true })
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toFile(join(target, to));
   console.log(`${to}: ${width} x ${height}, ${Math.round(size / 1024)} KB`);
 }

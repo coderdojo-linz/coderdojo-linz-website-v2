@@ -1,0 +1,55 @@
+---
+import Insel from '../components/Insel.astro';
+import Mentoren from '../layouts/Mentoren.astro';
+import { currentPerson, PROVIDERS } from '../lib/auth';
+import { CONTACT_EMAIL } from '../lib/site';
+
+export const prerender = false;
+
+if (await currentPerson(Astro.request.headers)) return Astro.redirect('/mentoren-bereich');
+
+const MESSAGES: Record<string, string> = {
+  not_in_mentor_group: 'Dein Vereinskonto gehört nicht zur Mentorengruppe. Verwende dein privates Konto, oder bitte jemanden von der Organisation, dich in die Gruppe aufzunehmen.',
+  invitation_required: 'Dieses Konto kennen wir noch nicht. Bitte jemanden von der Organisation um einen Einladungslink.',
+  invitation_invalid: 'Dieser Einladungslink ist abgelaufen oder wurde schon verwendet. Bitte jemanden von der Organisation um einen neuen.',
+  sign_in_incomplete: 'Dieser Einladungslink ist abgelaufen oder wurde schon verwendet. Bitte jemanden von der Organisation um einen neuen.',
+  access_removed: 'Dein Zugang ist deaktiviert. Wende dich bitte an die Organisation.',
+  access_denied: 'Du hast die Anmeldung abgebrochen.',
+  account_not_linked: 'Mit dieser E-Mail-Adresse gibt es schon einen Login über einen anderen Anbieter. Melde dich dort an, oder bitte die Organisation, deinen Login zurückzusetzen.',
+};
+const error = Astro.url.searchParams.get('error');
+const club = PROVIDERS.filter((p) => p.club);
+const others = PROVIDERS.filter((p) => !p.club);
+---
+
+<Mentoren title="Anmelden" menu={false}>
+  <div class="mx-auto max-w-md py-6">
+    <h1>Mentorenbereich</h1>
+    {
+      error && (
+        <p role="alert" class="border-l-8 border-danger bg-surface-muted px-4 py-3 font-medium">
+          {MESSAGES[error] ?? 'Die Anmeldung hat nicht geklappt. Bitte versuche es noch einmal.'}
+        </p>
+      )
+    }
+    {PROVIDERS.length === 0 && <p>Auf diesem Server ist noch keine Anmeldung eingerichtet.</p>}
+    {club.length > 0 && <Insel name="SignIn" data={{ providers: club }} />}
+    {
+      others.length > 0 && (
+        <>
+          <p class="mt-8 mb-3 font-medium">Mit deinem privaten Konto, wenn du eingeladen wurdest:</p>
+          <Insel name="SignIn" data={{ providers: others }} />
+        </>
+      )
+    }
+    {
+      import.meta.env.DEV && (
+        <p>
+          <a class="knopf knopf-hell w-full" href="/dev/anmelden-als">Anmelden als … (nur auf Entwicklungsrechnern)</a>
+        </p>
+      )
+    }
+    <p class="mt-8">Dieser Bereich ist für Mentorinnen und Mentoren. Kinder und Eltern brauchen keine Anmeldung.</p>
+    <p>Du möchtest mithelfen? Schreib uns an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  </div>
+</Mentoren>

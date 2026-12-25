@@ -1,0 +1,73 @@
+---
+// Frame of the mentor area. It has its own address later, where the files of the public site do not exist. So the logo
+// comes from src/assets, and links to the public site are complete addresses.
+import '../styles/global.css';
+import favicon from '../assets/favicon.ico?url';
+import logo from '../assets/logo-linz.png';
+import Insel from '../components/Insel.astro';
+import { PUBLIC_URL } from '../lib/config';
+
+interface Props {
+  title: string;
+  /** Pages before the sign-in have no menu. */
+  menu?: boolean;
+}
+const { title, menu = true } = Astro.props;
+const person = menu ? Astro.locals.person : undefined;
+const path = Astro.url.pathname.replace(/\/$/, '');
+const links = [
+  { href: '/mentoren-bereich', label: 'Termine', current: path === '/mentoren-bereich' || path.startsWith('/mentoren-bereich/termine') },
+  ...(person?.role === 'organizer'
+    ? [
+        { href: '/mentoren-bereich/team', label: 'Team', current: path.endsWith('/team') },
+        { href: '/mentoren-bereich/orte', label: 'Orte', current: path.endsWith('/orte') },
+      ]
+    : []),
+];
+---
+
+<!doctype html>
+<html lang="de-AT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | Mentorenbereich CoderDojo Linz</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href={favicon} />
+    <meta name="theme-color" content="#129ad4" />
+  </head>
+  <body>
+    <a href="#inhalt" class="sr-only focus:not-sr-only focus:fixed focus:top-1 focus:left-1 focus:z-50 focus:bg-white focus:p-3">Zum Inhalt springen</a>
+    <header class="border-b border-line shadow-card">
+      <div class="container-page flex max-w-3xl items-center justify-between">
+        <a href={person ? '/mentoren-bereich' : PUBLIC_URL} class="flex h-12 items-center"><img src={logo.src} alt="CoderDojo Linz" width="126" height="24" class="h-6 w-auto" /></a>
+        {person && <Insel name="SignOut" data={{}} />}
+      </div>
+      {
+        person && (
+          <nav aria-label="Mentorenbereich" class="container-page max-w-3xl">
+            <ul class="-mx-2 flex">
+              {links.map(({ href, label, current }) => (
+                <li>
+                  <a href={href} aria-current={current ? 'page' : undefined} class="flex min-h-11 items-center border-b-4 border-transparent px-3 font-medium text-ink hover:no-underline aria-[current]:border-brand">
+                    {label}
+                  </a>
+                </li>
+              ))}
+              <li class="ml-auto">
+                <a href={PUBLIC_URL} class="flex min-h-11 items-center px-2">Website</a>
+              </li>
+            </ul>
+          </nav>
+        )
+      }
+    </header>
+    <main id="inhalt" class="container-page max-w-3xl grow py-5 sm:py-8">
+      <noscript><p class="border-l-8 border-danger bg-surface-muted px-4 py-3">Zum Antworten und Bearbeiten braucht der Mentorenbereich JavaScript.</p></noscript>
+      <slot />
+    </main>
+    <script>
+      import '../mentor/main';
+    </script>
+  </body>
+</html>

@@ -18,14 +18,22 @@ export interface EventView extends EventRow {
 }
 
 async function load(where: ReturnType<typeof and>, order: 'asc' | 'desc' = 'asc'): Promise<EventView[]> {
-  const rows = await db.select({ event: events, location: locations }).from(events).leftJoin(locations, eq(locations.id, events.locationId)).where(where);
+  const rows = await db
+    .select({ event: events, location: locations })
+    .from(events)
+    .leftJoin(locations, eq(locations.id, events.locationId))
+    .where(where);
   if (rows.length === 0) return [];
   // One subquery instead of a list of ids, because D1 allows only 100 values per statement.
   const ids = db.select({ id: events.id }).from(events).where(where);
   const [workshopRows, mentorRows] = await db.batch([
     db.select().from(workshops).where(inArray(workshops.eventId, ids)).orderBy(asc(workshops.startTime), asc(workshops.title)),
     db
-      .select({ workshopId: workshopMentors.workshopId, personId: workshopMentors.personId, name: sql<string>`coalesce(${workshopMentors.guestName}, ${people.displayName})` })
+      .select({
+        workshopId: workshopMentors.workshopId,
+        personId: workshopMentors.personId,
+        name: sql<string>`coalesce(${workshopMentors.guestName}, ${people.displayName})`,
+      })
       .from(workshopMentors)
       .innerJoin(workshops, eq(workshops.id, workshopMentors.workshopId))
       .leftJoin(people, eq(people.id, workshopMentors.personId))
@@ -40,7 +48,10 @@ async function load(where: ReturnType<typeof and>, order: 'asc' | 'desc' = 'asc'
   });
   const direction = order === 'asc' ? 1 : -1;
   return views.sort(
-    (a, b) => direction * a.eventDate.localeCompare(b.eventDate) || Number(a.isOnline) - Number(b.isOnline) || (a.times?.start ?? '').localeCompare(b.times?.start ?? ''),
+    (a, b) =>
+      direction * a.eventDate.localeCompare(b.eventDate) ||
+      Number(a.isOnline) - Number(b.isOnline) ||
+      (a.times?.start ?? '').localeCompare(b.times?.start ?? ''),
   );
 }
 
@@ -48,7 +59,8 @@ async function load(where: ReturnType<typeof and>, order: 'asc' | 'desc' = 'asc'
 export const listUpcoming = (now = viennaClock()) => load(gte(events.eventDate, now.date));
 
 /** Events of the last twelve months, so that organizers can correct answers. */
-export const listPast = (now = viennaClock()) => load(and(lt(events.eventDate, now.date), gte(events.eventDate, addMonths(now.date, -12))), 'desc');
+export const listPast = (now = viennaClock()) =>
+  load(and(lt(events.eventDate, now.date), gte(events.eventDate, addMonths(now.date, -12))), 'desc');
 
 export async function getEvent(id: string): Promise<EventView> {
   const [event] = await load(eq(events.id, id));
@@ -59,7 +71,10 @@ export async function getEvent(id: string): Promise<EventView> {
 // ---------------------------------------------------------------------------------------------------------------------
 // Public view
 
-export type PublicWorkshop = Pick<WorkshopRow, 'shortCode' | 'title' | 'startTime' | 'endTime' | 'mode' | 'targetAudience' | 'description' | 'prerequisites' | 'cancelled'> & {
+export type PublicWorkshop = Pick<
+  WorkshopRow,
+  'shortCode' | 'title' | 'startTime' | 'endTime' | 'mode' | 'targetAudience' | 'description' | 'prerequisites' | 'cancelled'
+> & {
   mentors: string[];
   joinUrl: string | null;
   /** The link exists, but is not public yet. */
@@ -85,7 +100,13 @@ export function toPublic(event: EventView, now: WallTime = viennaClock()): Publi
     cancelReason: cancelled ? event.cancelReason : null,
     cancelled,
     times,
-    location: location && { name: location.name, detail: location.detail, address: location.address, websiteUrl: location.websiteUrl, mapsUrl: location.mapsUrl },
+    location: location && {
+      name: location.name,
+      detail: location.detail,
+      address: location.address,
+      websiteUrl: location.websiteUrl,
+      mapsUrl: location.mapsUrl,
+    },
     workshops: event.workshops.map((w) => {
       const running = w.mode === 'online' && !w.cancelled && !cancelled;
       const joinPublic = running && isJoinLinkPublic(eventDate, w.startTime, now);
@@ -145,23 +166,34 @@ const runBatch = (statements: Batch[number][]) => db.batch(statements as unknown
 export async function createEvents(input: CreateEvents, personId: string) {
   await requireActiveLocation(input.locationId);
   const now = nowIso();
-  const rows = input.dates.toSorted().map((eventDate) => ({ ...columns(input), id: newId(), eventDate, rev: newId(), createdAt: now, updatedAt: now, updatedBy: personId }));
+  const rows = input.dates
+    .toSorted()
+    .map((eventDate) => ({ ...columns(input), id: newId(), eventDate, rev: newId(), createdAt: now, updatedAt: now, updatedBy: personId }));
   await runBatch(rows.map((row) => db.insert(events).values(row)));
   return { ids: rows.map((row) => row.id) };
 }
 
 /** Explains a refused save: either the row is gone, or somebody else saved first. */
 export async function conflict(table: typeof events | typeof workshops, id: string): Promise<ApiError> {
-  const [row] = await db.select({ name: people.displayName }).from(table).leftJoin(people, eq(people.id, table.updatedBy)).where(eq(table.id, id));
+  const [row] = await db
+    .select({ name: people.displayName })
+    .from(table)
+    .leftJoin(people, eq(people.id, table.updatedBy))
+    .where(eq(table.id, id));
   if (!row) return new ApiError('not_found', 'Dieser Eintrag wurde inzwischen gelöscht.');
-  return new ApiError('conflict', `${row.name ?? 'Jemand anderer'} hat inzwischen etwas geändert. Lade die Seite neu und trage deine Änderung noch einmal ein.`);
+  return new ApiError(
+    'conflict',
+    `${row.name ?? 'Jemand anderer'} hat inzwischen etwas geändert. Lade die Seite neu und trage deine Änderung noch einmal ein.`,
+  );
 }
 
 export async function updateEvent(id: string, input: UpdateEvent, personId: string) {
   const before = await getEvent(id);
   if (input.locationId !== before.locationId) await requireActiveLocation(input.locationId);
   if (input.isOnline && before.workshops.some((w) => w.mode === 'in_person')) {
-    throw new ApiError('invalid', 'Dieser Termin hat Workshops vor Ort. Stelle sie zuerst auf online um.', { isOnline: 'Es gibt noch Workshops vor Ort.' });
+    throw new ApiError('invalid', 'Dieser Termin hat Workshops vor Ort. Stelle sie zuerst auf online um.', {
+      isOnline: 'Es gibt noch Workshops vor Ort.',
+    });
   }
   const rev = newId();
   const changed = await db
@@ -172,7 +204,11 @@ export async function updateEvent(id: string, input: UpdateEvent, personId: stri
   if (changed.length === 0) throw await conflict(events, id);
 
   const after = await getEvent(id);
-  const moved = before.eventDate !== after.eventDate || before.locationId !== after.locationId || before.isOnline !== after.isOnline || JSON.stringify(before.times) !== JSON.stringify(after.times);
+  const moved =
+    before.eventDate !== after.eventDate ||
+    before.locationId !== after.locationId ||
+    before.isOnline !== after.isOnline ||
+    JSON.stringify(before.times) !== JSON.stringify(after.times);
   // Answers stay valid when an event is moved. The form lists whom to ask.
   const affected = moved || (before.status !== 'cancelled' && after.status === 'cancelled') ? await listComing(id) : [];
   return { rev, moved, affected };
@@ -181,28 +217,43 @@ export async function updateEvent(id: string, input: UpdateEvent, personId: stri
 export async function deleteEvent(id: string, rev: string) {
   const event = await getEvent(id);
   if (event.status !== 'draft') throw new ApiError('conflict', 'Nur Entwürfe können gelöscht werden. Sage den Termin stattdessen ab.');
-  const deleted = await db.delete(events).where(and(eq(events.id, id), eq(events.rev, rev), eq(events.status, 'draft'))).returning({ id: events.id });
+  const deleted = await db
+    .delete(events)
+    .where(and(eq(events.id, id), eq(events.rev, rev), eq(events.status, 'draft')))
+    .returning({ id: events.id });
   if (deleted.length === 0) throw await conflict(events, id);
 }
 
 /** Copies an event with its workshops to other dates. Answers, cancellations and the import id are not copied. */
 export async function duplicateEvent(id: string, dates: string[], publish: boolean, personId: string) {
   const source = await getEvent(id);
-  if (publish && !source.isOnline && !source.locationId) throw new ApiError('invalid', 'Der Termin hat noch keinen Ort und kann nur als Entwurf kopiert werden.');
+  if (publish && !source.isOnline && !source.locationId)
+    throw new ApiError('invalid', 'Der Termin hat noch keinen Ort und kann nur als Entwurf kopiert werden.');
   const now = nowIso();
   const stamp = () => ({ id: newId(), rev: newId(), createdAt: now, updatedAt: now, updatedBy: personId });
   const { location: _location, workshops: sourceWorkshops, times: _times, ...row } = source;
   const statements: Batch[number][] = [];
   const ids: string[] = [];
   for (const eventDate of dates.toSorted()) {
-    const event = { ...row, ...stamp(), eventDate, status: publish ? ('published' as const) : ('draft' as const), cancelReason: null, legacyId: null };
+    const event = {
+      ...row,
+      ...stamp(),
+      eventDate,
+      status: publish ? ('published' as const) : ('draft' as const),
+      cancelReason: null,
+      legacyId: null,
+    };
     ids.push(event.id);
     statements.push(db.insert(events).values(event));
     for (const { mentors, ...workshop } of sourceWorkshops) {
       const copy = { ...workshop, ...stamp(), eventId: event.id, cancelled: false };
       statements.push(db.insert(workshops).values(copy));
       for (const [position, mentor] of mentors.entries()) {
-        statements.push(db.insert(workshopMentors).values({ workshopId: copy.id, position, personId: mentor.personId, guestName: mentor.personId ? null : mentor.name }));
+        statements.push(
+          db
+            .insert(workshopMentors)
+            .values({ workshopId: copy.id, position, personId: mentor.personId, guestName: mentor.personId ? null : mentor.name }),
+        );
       }
     }
   }
@@ -225,11 +276,22 @@ export interface Answer {
 export async function listAnswers(eventIds: string[], viewer: { id: string; role: string }): Promise<Map<string, Answer[]>> {
   const wanted = new Set(eventIds);
   const rows = await db
-    .select({ eventId: registrations.eventId, personId: people.id, name: people.displayName, fullName: people.fullName, status: registrations.status, comment: registrations.comment })
+    .select({
+      eventId: registrations.eventId,
+      personId: people.id,
+      name: people.displayName,
+      fullName: people.fullName,
+      status: registrations.status,
+      comment: registrations.comment,
+    })
     .from(registrations)
     .innerJoin(people, eq(people.id, registrations.personId))
     .innerJoin(events, eq(events.id, registrations.eventId))
-    .where(eventIds.length === 1 && eventIds[0] ? eq(registrations.eventId, eventIds[0]) : gte(events.eventDate, addMonths(viennaClock().date, -12)))
+    .where(
+      eventIds.length === 1 && eventIds[0]
+        ? eq(registrations.eventId, eventIds[0])
+        : gte(events.eventDate, addMonths(viennaClock().date, -12)),
+    )
     .orderBy(desc(sql`${registrations.status} = 'yes'`), asc(sql`${people.displayName} COLLATE NOCASE`));
   const visible = rows
     .filter((row) => wanted.has(row.eventId))
@@ -249,14 +311,18 @@ async function listComing(eventId: string) {
 
 async function saveAnswer(eventId: string, personId: string, input: RegistrationInput, updatedBy: string) {
   const values = { status: input.status, comment: input.comment, updatedAt: nowIso(), updatedBy };
-  await db.insert(registrations).values({ eventId, personId, ...values }).onConflictDoUpdate({ target: [registrations.eventId, registrations.personId], set: values });
+  await db
+    .insert(registrations)
+    .values({ eventId, personId, ...values })
+    .onConflictDoUpdate({ target: [registrations.eventId, registrations.personId], set: values });
 }
 
 export async function answer(eventId: string, person: { id: string }, input: RegistrationInput, now = viennaClock()) {
   const event = await getEvent(eventId);
   if (event.status === 'cancelled') throw new ApiError('conflict', 'Dieser Termin ist abgesagt.');
   if (event.status === 'draft') throw new ApiError('conflict', 'Dieser Termin ist noch ein Entwurf.');
-  if (!isAnswerOpen(event, event.workshops, now)) throw new ApiError('conflict', 'Der Termin hat schon begonnen. Bitte wende dich an die Organisation, wenn sich etwas geändert hat.');
+  if (!isAnswerOpen(event, event.workshops, now))
+    throw new ApiError('conflict', 'Der Termin hat schon begonnen. Bitte wende dich an die Organisation, wenn sich etwas geändert hat.');
   await saveAnswer(eventId, person.id, input, person.id);
 }
 

@@ -10,7 +10,8 @@ const optional = (max: number, name: string) =>
     .nullish()
     .transform((v) => v || null);
 
-const isDate = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`)) && new Date(`${v}T00:00:00Z`).toISOString().startsWith(v);
+const isDate = (v: string) =>
+  /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`)) && new Date(`${v}T00:00:00Z`).toISOString().startsWith(v);
 const date = z.string('Das Datum fehlt.').refine((v) => isDate(v) && v >= '2015-01-01' && v < '2100-01-01', 'Das ist kein gültiges Datum.');
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 const time = z.string('Die Uhrzeit fehlt.').regex(TIME, 'Das ist keine gültige Uhrzeit.');
@@ -19,7 +20,10 @@ const optionalTime = z
   .nullish()
   .transform((v) => v || null)
   .refine((v) => v === null || TIME.test(v), 'Das ist keine gültige Uhrzeit.');
-const optionalUrl = optional(1000, 'Der Link').refine((v) => v === null || (v.startsWith('https://') && URL.canParse(v)), 'Der Link muss mit https:// beginnen.');
+const optionalUrl = optional(1000, 'Der Link').refine(
+  (v) => v === null || (v.startsWith('https://') && URL.canParse(v)),
+  'Der Link muss mit https:// beginnen.',
+);
 
 const dates = z
   .array(date)
@@ -43,10 +47,13 @@ const eventFields = z.object({
 type EventFields = z.infer<typeof eventFields>;
 function checkEvent(event: EventFields, ctx: z.RefinementCtx<EventFields>) {
   const problem = (path: string, message: string) => ctx.addIssue({ code: 'custom', path: [path], message });
-  if ((event.startTime === null) !== (event.endTime === null)) problem(event.startTime ? 'endTime' : 'startTime', 'Gib Beginn und Ende an oder keines von beiden.');
-  else if (event.startTime && event.endTime && event.startTime >= event.endTime) problem('endTime', 'Das Ende muss nach dem Beginn liegen.');
+  if ((event.startTime === null) !== (event.endTime === null))
+    problem(event.startTime ? 'endTime' : 'startTime', 'Gib Beginn und Ende an oder keines von beiden.');
+  else if (event.startTime && event.endTime && event.startTime >= event.endTime)
+    problem('endTime', 'Das Ende muss nach dem Beginn liegen.');
   if (event.isOnline && event.locationId) problem('locationId', 'Ein Online-Termin hat keinen Ort.');
-  if (event.status !== 'draft' && !event.isOnline && !event.locationId) problem('locationId', 'Wähle einen Ort, bevor du den Termin veröffentlichst.');
+  if (event.status !== 'draft' && !event.isOnline && !event.locationId)
+    problem('locationId', 'Wähle einen Ort, bevor du den Termin veröffentlichst.');
   if (event.status === 'cancelled' && !event.cancelReason) problem('cancelReason', 'Gib einen Grund an. Er ist öffentlich zu sehen.');
 }
 
@@ -68,7 +75,10 @@ const workshopFields = z.object({
   shortCode: z
     .string()
     .trim()
-    .regex(/^[A-Za-z0-9_-]{2,40}$/, 'Das Kürzel braucht 2 bis 40 Zeichen und darf nur Buchstaben ohne Umlaute, Ziffern, - und _ enthalten.'),
+    .regex(
+      /^[A-Za-z0-9_-]{2,40}$/,
+      'Das Kürzel braucht 2 bis 40 Zeichen und darf nur Buchstaben ohne Umlaute, Ziffern, - und _ enthalten.',
+    ),
   title: required(120, 'Titel'),
   startTime: time,
   endTime: time,
@@ -85,11 +95,15 @@ const workshopFields = z.object({
 });
 type WorkshopFields = z.infer<typeof workshopFields>;
 function checkWorkshop(workshop: WorkshopFields, ctx: z.RefinementCtx<WorkshopFields>) {
-  if (workshop.startTime >= workshop.endTime) ctx.addIssue({ code: 'custom', path: ['endTime'], message: 'Das Ende muss nach dem Beginn liegen.' });
-  if (workshop.mode === 'in_person' && workshop.joinUrl) ctx.addIssue({ code: 'custom', path: ['joinUrl'], message: 'Nur Online-Workshops haben einen Teilnahmelink.' });
+  if (workshop.startTime >= workshop.endTime)
+    ctx.addIssue({ code: 'custom', path: ['endTime'], message: 'Das Ende muss nach dem Beginn liegen.' });
+  if (workshop.mode === 'in_person' && workshop.joinUrl)
+    ctx.addIssue({ code: 'custom', path: ['joinUrl'], message: 'Nur Online-Workshops haben einen Teilnahmelink.' });
 }
 export const createWorkshopSchema = workshopFields.superRefine(checkWorkshop);
-export const updateWorkshopSchema = workshopFields.extend({ rev: z.string().min(1) }).superRefine((w, ctx) => checkWorkshop(w, ctx as unknown as z.RefinementCtx<WorkshopFields>));
+export const updateWorkshopSchema = workshopFields
+  .extend({ rev: z.string().min(1) })
+  .superRefine((w, ctx) => checkWorkshop(w, ctx as unknown as z.RefinementCtx<WorkshopFields>));
 
 export const registrationSchema = z.object({ status: z.enum(['yes', 'maybe', 'no']), comment: optional(300, 'Kommentar') });
 
@@ -104,7 +118,10 @@ export const locationSchema = z
     defaultEnd: optionalTime,
     active: z.boolean(),
   })
-  .refine((l) => !l.defaultStart || !l.defaultEnd || l.defaultStart < l.defaultEnd, { path: ['defaultEnd'], message: 'Das Ende muss nach dem Beginn liegen.' });
+  .refine((l) => !l.defaultStart || !l.defaultEnd || l.defaultStart < l.defaultEnd, {
+    path: ['defaultEnd'],
+    message: 'Das Ende muss nach dem Beginn liegen.',
+  });
 
 const displayName = required(60, 'Öffentlicher Name');
 const role = z.enum(['mentor', 'organizer']);

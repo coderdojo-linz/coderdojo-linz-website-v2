@@ -1,0 +1,15 @@
+---
+// The secret is behind the # of the address, which browsers never send to the server.
+import Insel from '../components/Insel.astro';
+import Mentoren from '../layouts/Mentoren.astro';
+import { PROVIDERS } from '../lib/auth';
+
+export const prerender = false;
+---
+
+<Mentoren title="Einladung" menu={false}>
+  <div class="mx-auto max-w-md py-6">
+    <h1>Willkommen im Team!</h1>
+    <Insel name="Invitation" data={{ providers: PROVIDERS.map(({ id, label }) => ({ id, label })) }} />
+  </div>
+</Mentoren>

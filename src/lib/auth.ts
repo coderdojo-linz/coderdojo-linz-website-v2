@@ -33,7 +33,7 @@ export const authOptions = {
     storeStateStrategy: 'cookie', // otherwise the invitation token ends up in the database
   },
   // Everybody at a venue shares one address, so the default of 3 sign-ins per 10 seconds is too strict.
-  rateLimit: { enabled: true, storage: 'database', customRules: { '/sign-in/social': { window: 60, max: 30 }, '/sign-in/oauth2': { window: 60, max: 30 } } },
+  rateLimit: { enabled: true, storage: 'database', customRules: { '/sign-in/social': { window: 60, max: 30 } } },
   advanced: { ipAddress: { ipAddressHeaders: ['cf-connecting-ip'] }, backgroundTasks: { handler: waitUntil } },
   user: {
     /** Decides at every sign-in who gets in. Email addresses never matter here, because they may be unverified. */
@@ -61,7 +61,14 @@ export const authOptions = {
               if (!(await acceptInvitation(token, created.id))) throw new Error('invitation is not open any more');
             } else if (ctx?.params?.['id'] === 'microsoft') {
               const now = nowIso();
-              await db.insert(people).values({ id: newId(), userId: created.id, displayName: firstName(created.name), fullName: created.name, createdAt: now, updatedAt: now });
+              await db.insert(people).values({
+                id: newId(),
+                userId: created.id,
+                displayName: firstName(created.name),
+                fullName: created.name,
+                createdAt: now,
+                updatedAt: now,
+              });
             } else {
               throw new Error('neither invited nor a group member');
             }
@@ -97,11 +104,18 @@ export const authOptions = {
         disableProfilePhoto: true,
         disableIdTokenSignIn: true,
         prompt: 'select_account',
-        mapProfileToUser: (profile: { email?: string; oid?: string }) => ({ email: profile.email ?? `${profile.oid}@entra.placeholder.invalid` }),
+        mapProfileToUser: (profile: { email?: string; oid?: string }) => ({
+          email: profile.email ?? `${profile.oid}@entra.placeholder.invalid`,
+        }),
       },
     }),
     ...(env.GOOGLE_CLIENT_ID && {
-      google: { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET, disableIdTokenSignIn: true, prompt: 'select_account' },
+      google: {
+        clientId: env.GOOGLE_CLIENT_ID,
+        clientSecret: env.GOOGLE_CLIENT_SECRET,
+        disableIdTokenSignIn: true,
+        prompt: 'select_account',
+      },
     }),
     ...(env.GITHUB_CLIENT_ID && { github: { clientId: env.GITHUB_CLIENT_ID, clientSecret: env.GITHUB_CLIENT_SECRET } }),
   },

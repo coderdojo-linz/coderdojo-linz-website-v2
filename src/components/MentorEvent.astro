@@ -1,0 +1,66 @@
+---
+// One event in the list of the mentor area. Date, time, place and the answer buttons come first, for small screens.
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import type { Answer as AnswerRow, EventView } from '../lib/events';
+import { renderMarkdown } from '../lib/markdown';
+import type { Person } from '../lib/schema';
+import { formatShort, isAnswerOpen } from '../lib/time';
+import Answer from '../mentor/Answer';
+import Insel from './Insel.astro';
+
+interface Props {
+  event: EventView;
+  answers: AnswerRow[];
+  person: Person;
+}
+const { event, answers, person } = Astro.props;
+const organizer = person.role === 'organizer';
+const answerProps = {
+  eventId: event.id,
+  me: { id: person.id, name: person.displayName },
+  answers: answers.map(({ personId, name, fullName, status, comment }) => ({ personId, name: fullName ?? name, status, comment })),
+  open: event.status === 'published' && isAnswerOpen(event, event.workshops),
+};
+const showAnswers = event.status !== 'draft';
+---
+
+<li class="karte p-4">
+  <div class="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
+    <h2 class="m-0 text-left text-lg! font-semibold after:hidden!">
+      {formatShort(event.eventDate)}{event.times && `, ${event.times.start} – ${event.times.end}`}
+    </h2>
+    <span class="flex gap-2">
+      {event.status === 'draft' && <span class="marke bg-ink-soft">Entwurf</span>}
+      {event.status === 'cancelled' && <span class="marke bg-danger">Abgesagt</span>}
+    </span>
+  </div>
+  <p class="m-0">
+    {event.isOnline ? 'Online' : event.location ? [event.location.name, event.location.detail].filter(Boolean).join(', ') : 'Ort noch offen'}{event.title && ` · ${event.title}`}
+  </p>
+  {event.cancelReason && <p class="mt-2 mb-0">Grund: {event.cancelReason}</p>}
+  {showAnswers && <Insel name="Answer" data={answerProps}><Fragment set:html={renderToStaticMarkup(createElement(Answer, answerProps))} /></Insel>}
+  {event.internalNote && <div class="text mt-3 border-l-4 border-brand pl-3" set:html={`<p class="mb-0 text-sm font-semibold">Interne Notiz</p>${renderMarkdown(event.internalNote)}`} />}
+  {
+    event.workshops.length > 0 && (
+      <details class="mt-1">
+        <summary class="min-h-11 py-2.5 font-medium">
+          {event.workshops.length} {event.workshops.length === 1 ? 'Workshop' : 'Workshops'}
+        </summary>
+        <ul class="space-y-3 pb-2">
+          {event.workshops.map((w) => (
+            <li>
+              <strong>{w.title}</strong>
+              {w.cancelled && ' (entfällt)'}
+              <br />
+              {w.startTime} – {w.endTime}
+              {w.mentors.length > 0 && `, mit ${w.mentors.map((m) => m.name).join(', ')}`}
+              {w.mode === 'online' && (w.joinUrl ? <a href={w.joinUrl} target="_blank" rel="noopener noreferrer" class="flex min-h-11 items-center">Am Workshop teilnehmen</a> : <span class="block font-medium text-danger">Teilnahmelink fehlt noch</span>)}
+            </li>
+          ))}
+        </ul>
+      </details>
+    )
+  }
+  {organizer && <p class="mt-2 mb-0"><a class="inline-flex min-h-11 items-center" href={`/mentoren-bereich/termine/${event.id}`}>Bearbeiten<span class="sr-only">: {formatShort(event.eventDate)}</span></a></p>}
+</li>

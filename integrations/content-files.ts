@@ -13,7 +13,16 @@ const FOLDERS = [
 /** Hero and card pictures have their own addresses below /images. */
 const PRIVATE = /[\\/]seiten[\\/]bilder([\\/]|$)/;
 
-const TYPES: Record<string, string> = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', gif: 'image/gif', pdf: 'application/pdf' };
+const TYPES: Record<string, string> = {
+  html: 'text/html; charset=utf-8',
+  js: 'text/javascript',
+  css: 'text/css',
+  svg: 'image/svg+xml',
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  gif: 'image/gif',
+  pdf: 'application/pdf',
+};
 
 /** One redirect per former address, plus one without .html, because GitHub Pages served both. */
 async function redirects(root: string): Promise<string[]> {
@@ -24,11 +33,15 @@ async function redirects(root: string): Promise<string[]> {
     for (const file of files) {
       const matter = /^---\n([\s\S]*?)\n---/.exec(await readFile(join(base, file), 'utf8'))?.[1];
       const { aliases = [], file: download } = parse(matter ?? '') as { aliases?: string[]; file?: string };
-      const page = file.replaceAll('\\', '/').replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '/');
+      const page = file
+        .replaceAll('\\', '/')
+        .replace(/(^|\/)index\.md$/, '$1')
+        .replace(/\.md$/, '/');
       // A card for a PDF or a link has no page of its own. Its old address leads to the target.
       if (download) rules.push(`${encodeURI(url + page)} ${download.startsWith('http') ? download : encodeURI(url + page + download)} 301`);
       // The former news feeds.
-      if (url !== '/' && files.some((f) => f !== file && f.startsWith(page))) rules.push(`${encodeURI(url + page)}index.xml ${encodeURI(url + page)} 301`);
+      if (url !== '/' && files.some((f) => f !== file && f.startsWith(page)))
+        rules.push(`${encodeURI(url + page)}index.xml ${encodeURI(url + page)} 301`);
       for (const alias of aliases) {
         const target = encodeURI(url + page);
         rules.push(`${encodeURI(alias)} ${target} 301`);
@@ -71,7 +84,10 @@ export default function contentFiles(): AstroIntegration {
       'astro:build:done': async ({ dir, logger }) => {
         const out = fileURLToPath(dir);
         for (const folder of FOLDERS) {
-          await cp(join(root, folder.dir), join(out, folder.url), { recursive: true, filter: (f) => !f.endsWith('.md') && !PRIVATE.test(f) });
+          await cp(join(root, folder.dir), join(out, folder.url), {
+            recursive: true,
+            filter: (f) => !f.endsWith('.md') && !PRIVATE.test(f),
+          });
         }
         const rules = await redirects(root);
         await appendFile(join(out, '_redirects'), `\n${rules.join('\n')}\n`);

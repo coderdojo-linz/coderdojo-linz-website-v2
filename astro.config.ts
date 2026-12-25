@@ -1,9 +1,9 @@
 import cloudflare from '@astrojs/cloudflare';
 import { satteri } from '@astrojs/markdown-satteri';
-import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import { transformerMetaHighlight } from '@shikijs/transformers';
 import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
 import { defineConfig } from 'astro/config';
 import contentFiles from './integrations/content-files.ts';
 import devSignIn from './integrations/dev-sign-in.ts';
@@ -17,8 +17,8 @@ export default defineConfig({
   // The default drops the space at line breaks between text and a link.
   compressHTML: true,
   session: false,
+  devToolbar: { enabled: false },
   integrations: [
-    react(),
     // /termine comes from the Worker, so the build does not know it.
     sitemap({ customPages: ['https://linz.coderdojo.net/termine/'], filter: (page) => !page.endsWith('/kontakt/gesendet/') }),
     contentFiles(),
@@ -29,5 +29,7 @@ export default defineConfig({
     processor: satteri({ features: { directive: true }, mdastPlugins: [blockPlugin], hastPlugins: [htmlPlugin] }),
     shikiConfig: { theme: 'github-light-high-contrast', transformers: [transformerMetaHighlight()] },
   },
-  vite: { plugins: [tailwindcss()] },
+  // The mentor area allows no inline scripts and styles (see src/middleware.ts), so everything becomes a file.
+  build: { inlineStylesheets: 'never' },
+  vite: { plugins: [tailwindcss(), react()], build: { assetsInlineLimit: 0 } },
 });

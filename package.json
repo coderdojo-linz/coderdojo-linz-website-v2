@@ -12,12 +12,14 @@
     "preview": "astro preview",
     "typecheck": "cf workers types && astro sync && tsc --noEmit --runExternalCode",
     "check:content": "node scripts/check-content.ts",
-    "check:build": "node scripts/check-build.ts"
+    "check:build": "node scripts/check-build.ts",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run"
   },
   "dependencies": {
     "@astrojs/cloudflare": "15.0.0",
     "@astrojs/markdown-satteri": "0.5.1",
-    "@astrojs/react": "7.1.11",
     "@astrojs/sitemap": "3.7.8",
     "@better-auth/drizzle-adapter": "1.7.32",
     "@fontsource-variable/open-sans": "5.3.1",

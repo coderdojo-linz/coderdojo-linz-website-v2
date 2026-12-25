@@ -36,7 +36,8 @@ export const onRequest: MiddlewareHandler = async (context, next) => {
   async function answer(): Promise<Response> {
     if (!isMentorHost(context.url)) {
       if (isMentorPage) return redirect(`${MENTOR_URL}${pathname}${search}`);
-      if (pathname.startsWith('/api/') && !/^\/api\/contact\/?$/.test(pathname)) return Response.json({ error: { code: 'not_found', message: 'Diese Adresse gibt es hier nicht.' } }, { status: 404 });
+      if (pathname.startsWith('/api/') && !/^\/api\/contact\/?$/.test(pathname))
+        return Response.json({ error: { code: 'not_found', message: 'Diese Adresse gibt es hier nicht.' } }, { status: 404 });
     }
     if (/^\/mentoren-bereich(\/|$)/.test(pathname)) {
       const { currentPerson } = await import('./lib/auth');

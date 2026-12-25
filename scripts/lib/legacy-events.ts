@@ -44,7 +44,8 @@ export function importEvents(legacy: LegacyEvent[], { now, id }: { now: string; 
     if (event.type !== 'CoderDojo') throw new Error(`Termin ${event._id}: unbekannte Art "${event.type}".`);
     if (event.workshops.length > 0) throw new Error(`Termin ${event._id} hat Workshops. Trage ihn im Mentorenbereich von Hand ein.`);
     const location = LOCATIONS.find((l) => l.match.test(event.location));
-    if (!location) throw new Error(`Termin ${event._id}: unbekannter Ort "${event.location}". Ergänze ihn in scripts/lib/legacy-events.ts.`);
+    if (!location)
+      throw new Error(`Termin ${event._id}: unbekannter Ort "${event.location}". Ergänze ihn in scripts/lib/legacy-events.ts.`);
     // The old API writes the Vienna date as midnight UTC. It is cut off, never converted.
     const date = event.date.slice(0, 10);
     const values = [id(), date, location.start, location.end, location.id, 'published', event._id, id(), now, now].map(quote).join(', ');

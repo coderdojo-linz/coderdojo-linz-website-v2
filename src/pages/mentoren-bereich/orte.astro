@@ -1,0 +1,12 @@
+---
+import Insel from '../../components/Insel.astro';
+import Mentoren from '../../layouts/Mentoren.astro';
+import { listLocations } from '../../lib/locations';
+
+export const prerender = false;
+---
+
+<Mentoren title="Orte">
+  <h1 class="text-left text-2xl! after:hidden!">Orte</h1>
+  <Insel name="Locations" data={{ locations: await listLocations() }} />
+</Mentoren>

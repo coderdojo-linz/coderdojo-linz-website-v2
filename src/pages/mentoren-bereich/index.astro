@@ -1,0 +1,35 @@
+---
+import Insel from '../../components/Insel.astro';
+import MentorEvent from '../../components/MentorEvent.astro';
+import Mentoren from '../../layouts/Mentoren.astro';
+import { listAnswers, listPast, listUpcoming } from '../../lib/events';
+
+export const prerender = false;
+
+const { person } = Astro.locals;
+const organizer = person.role === 'organizer';
+// Past events are for organizers, who correct answers afterwards.
+const past = organizer && Astro.url.searchParams.has('vergangen');
+const events = await (past ? listPast() : listUpcoming());
+const answers = events.length > 0 ? await listAnswers(events.map((e) => e.id), person) : new Map();
+---
+
+<Mentoren title={past ? 'Vergangene Termine' : 'Termine'}>
+  <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+    <h1 class="m-0 text-left text-2xl! after:hidden!">{past ? 'Vergangene Termine' : 'Kommst du?'}</h1>
+    {organizer && !past && <a class="knopf knopf-hell px-4" href="/mentoren-bereich/termine/neu">+ Termin</a>}
+  </div>
+  {events.length === 0 && <p>{past ? 'In den letzten zwölf Monaten gab es keine Termine.' : 'Zurzeit sind keine Termine geplant.'}</p>}
+  <ul class="space-y-4">
+    {events.map((event) => <MentorEvent event={event} answers={answers.get(event.id) ?? []} person={person} />)}
+  </ul>
+  {organizer && <p class="mt-6"><a class="inline-flex min-h-11 items-center" href={past ? '/mentoren-bereich' : '/mentoren-bereich?vergangen=1'}>{past ? 'Zu den nächsten Terminen' : 'Vergangene Termine'}</a></p>}
+  {
+    !past && (
+      <details class="karte mt-8 px-4 py-1">
+        <summary class="min-h-11 py-2.5 font-medium">Angemeldet als {person.fullName ?? person.displayName}</summary>
+        <Insel name="MyName" data={{ displayName: person.displayName }} />
+      </details>
+    )
+  }
+</Mentoren>

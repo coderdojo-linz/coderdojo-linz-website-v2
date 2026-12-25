@@ -1,0 +1,10 @@
+---
+// A place where src/mentor/main.tsx starts a React component. Astro's own islands need inline scripts, which the
+// mentor area does not allow. What is inside this element is shown until the component takes over.
+import type { IslandData } from '../mentor/islands';
+
+type Props = { [Name in keyof IslandData]: { name: Name; data: IslandData[Name]; class?: string } }[keyof IslandData];
+const { name, data, class: className } = Astro.props;
+---
+
+<div data-insel={name} data-daten={JSON.stringify(data)} class={className}><slot /></div>

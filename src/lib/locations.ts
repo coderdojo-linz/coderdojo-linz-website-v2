@@ -5,10 +5,15 @@ import type { LocationInput } from './validation';
 
 const { locations } = schema;
 
-export const listLocations = () => db.select().from(locations).orderBy(sql`${locations.active} DESC`, asc(sql`${locations.name} COLLATE NOCASE`));
+export const listLocations = () =>
+  db
+    .select()
+    .from(locations)
+    .orderBy(sql`${locations.active} DESC`, asc(sql`${locations.name} COLLATE NOCASE`));
 
 function explain(error: unknown): never {
-  if (isUniqueError(error, 'locations.')) throw new ApiError('conflict', 'Einen Ort mit diesem Namen gibt es schon.', { name: 'Diesen Namen gibt es schon.' });
+  if (isUniqueError(error, 'locations.'))
+    throw new ApiError('conflict', 'Einen Ort mit diesem Namen gibt es schon.', { name: 'Diesen Namen gibt es schon.' });
   throw error;
 }
 
@@ -27,7 +32,10 @@ export const slug = (name: string) =>
 
 export async function createLocation(input: LocationInput) {
   const id = slug(input.name);
-  await db.insert(locations).values({ id, ...input }).catch(explain);
+  await db
+    .insert(locations)
+    .values({ id, ...input })
+    .catch(explain);
   return { id };
 }
 
