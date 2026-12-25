@@ -18,6 +18,10 @@ Damit es nicht langweilig wird, wollen wir die Landschaft im Hintergrund jedes m
 
 ## Landschaft zeichnen
 
+:::hinweis
+Die Malstift-Blöcke musst du erst dazuholen: Klicke ganz unten links auf *Erweiterung hinzufügen* und wähle *Malstift*.
+:::
+
 :::bild
 ![Die Landschaft](img/landschaft.png)
 
@@ -36,7 +40,7 @@ Damit wir die Figuren an den richtigen Positionen zeichnen können, müssen wir 
 * Erstelle zwei Variablen (z.B. *Position Tim* und *Position Melley*) und setze sie auf die y-Position der Landschaft, einmal bevor du anfängst zu zeichnen und einmal nachdem du fertig bist.
 
 :::bild
-![Der Code zum der Landschaft](img/code-landschaft-1.png)
+![Der Code für die Landschaft](img/code-landschaft-1.png)
 
 Zwei Dinge brauchen wir noch, wenn die Landschaft fertig gezeichnet ist: Wir müssen wissen welcher Spieler gerade dran ist, und wir müssen den Figuren mitteilen, dass es losgeht.
 
@@ -53,7 +57,8 @@ Hier siehst du eine Möglichkeit, wie man das Skript bauen kann. Hast du es ande
 
 Als nächstes erstellen wir die zwei Zauberlehrlinge. Beginne zunächst mit einer Figur:
 
-* Die Figur braucht zwei Kostüme, einmal das normale und ein zweites als Frosch (wenn die Figur getroffen wird).
+* Die Figur braucht zwei Kostüme, einmal das normale und ein zweites als Frosch (wenn die Figur getroffen wird). In der Bibliothek passen zum Beispiel *Wizard*, *Wizard Girl* und *Frog*.
+* In den Skripten am Ende heißen die Kostüme *wizard boy*, *wizard girl* und *frog*. Wähle in den Blöcken einfach die Namen deiner eigenen Kostüme.
 * Die Bilder sind etwas zu groß, verkleinere sie (oder zeichne gleich deine eigenen).
 :::
 
@@ -76,9 +81,9 @@ Wenn du Hilfe brauchst, findest du am Ende der Anleitung die Skripte, aber wie g
 :::bild
 ![Das Kostüm](img/girl.png)
 
-Für Melley brauchen wir eigentlich genau das gleiche wie für Tim. Erstelle eine neue Figur mit zwei Kostümen. Einen kleinen Unterschied gibt es aber: Melley soll in die andere Richtung sehen. Damit das nachher richtig funktioniert, müssen wir ihr Kostüm auf dem Kopf stehen lassen! Danach klicke rechts oben auf das Symbol *Horizontal spiegeln*.
+Für Melley brauchen wir eigentlich genau das gleiche wie für Tim. Erstelle eine neue Figur mit zwei Kostümen. Einen kleinen Unterschied gibt es aber: Melley soll in die andere Richtung sehen. Damit das nachher richtig funktioniert, müssen wir das Kostüm auf den Kopf stellen! Klicke dafür im Kostümeditor rechts oben auf das Symbol *Vertikal spiegeln*.
 
-Vergiss auch nicht, den Frosch ebenfalls auf dem Kopf stehen zu lassen.
+Vergiss auch nicht, den Frosch ebenfalls auf den Kopf zu stellen.
 :::
 
 Erstelle dann die gleichen Skripte wie für Tim auch für Melley. Ein paar Dinge musst du dabei aber anpassen:
@@ -93,7 +98,7 @@ Auch die Skripte von Melley findest du am Ende der Anleitung nochmal, falls du H
 :::bild
 ![Die Figuren werden richtig platziert](img/buehne-fertig.png)
 
-So sollte dein Spiel jetzt aussehen, wenn du auf die grüne Fahne klickst. Mit den Pfeiltasten solltest sich die Figur, die gerade dran ist, drehen lassen.
+So sollte dein Spiel jetzt aussehen, wenn du auf die grüne Fahne klickst. Mit den Pfeiltasten sollte sich die Figur, die gerade dran ist, drehen lassen.
 :::
 
 ## Das Zaubern
@@ -115,7 +120,7 @@ Folgendes muss dabei passieren:
 * Zeige den Blitz.
 * Wiederhole:
   * Bewege den Blitz ein Stück vorwärts (z.B. 10er Schritt, je nachdem wie schnell der Blitz fliegen soll).
-  * Drehe den Blitz um 1 Grad (wenn Tim gerade dran ist, gegen den Uhrzeiger, wenn Melley dran ist im Uhrzeigersinn). Dadurch macht der Blitz eine Kurve und man kann über Berge schießen.
+  * Drehe den Blitz um 1 Grad (wenn Tim gerade dran ist, im Uhrzeigersinn, wenn Melley dran ist, gegen den Uhrzeigersinn). Dadurch macht der Blitz eine Kurve und man kann über Berge schießen.
   * Überprüfe, ob der Blitz von Tim kommt (Spieler = "Tim") und Melley berührt wird *oder umgekehrt*.
   * Falls ja:
     * Sende eine Nachricht (z.B. "getroffen") an alle.
@@ -124,7 +129,7 @@ Folgendes muss dabei passieren:
   * Falls nein:
 	* Überprüfe, ob der Blitz den Rand oder die Landschaft (Farbe) berührt.
 	* Falls ja:
-		* Sorge dafür, dass der andere Spieler an die Reihe kommt , indem du den Wert der Variable *Spieler* änderst.
+		* Sorge dafür, dass der andere Spieler an die Reihe kommt, indem du den Wert der Variable *Spieler* änderst.
 		* Verstecke den Blitz.
 		* Stoppe das Skript.
 
