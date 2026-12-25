@@ -25,7 +25,7 @@ Keine Prüfung berührt die echte Datenbank:
 
 Nur der Schritt nach dem Merge hat Zugang. Er steht auf GitHub unter Settings, Environments, `production`, und gilt nur für `main`:
 
-- Geheimnis `CLOUDFLARE_API_TOKEN`: ein Token des Kontos mit dem Recht, diesen einen Worker zu bearbeiten (Rolle „Editor“) und D1 zu ändern. Kein Recht für DNS.
+- Geheimnis `CLOUDFLARE_API_TOKEN`: ein Token des Kontos, das Worker bearbeiten und D1 ändern darf. Kein Recht für DNS.
 - Variable `CLOUDFLARE_ACCOUNT_ID`: die Nummer des Cloudflare-Kontos.
 
 ## Einstellungen
