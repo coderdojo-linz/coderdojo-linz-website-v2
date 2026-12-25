@@ -23,7 +23,7 @@ Es soll so aussehen, dass der Weihnachtsmann sich von links nach rechts bewegt. 
 :::bild{breite=4}
 ![Hintergrund-Position](img/hintergrund-position.PNG)
 
-Erstelle eine neue Figur mit dem Bild aus der heruntergeladenen Vorlage und erstelle ein Skript, dass sie nach links schiebt:
+Erstelle eine neue Figur mit dem Bild aus der heruntergeladenen Vorlage und erstelle ein Skript, das sie nach links schiebt:
 :::
 
 :::bild
@@ -45,19 +45,19 @@ Zeit für einen ersten Versuch: starte das Spiel - die Winterlandschaft sollte s
 :::bild{breite=8}
 ![Script für Häuser](img/haus-script.PNG)
 
-Als nächstes kümmern wir uns um die Häuser. Erstelle eine neue Figur mit mehreren Kostümen, die Bilder dafür kannst du aus der Vorlage nehmen. Diese Figur werden wir nicht anzeigen, aber wir werden regelmäßig Klone erstellen, die dann so wie der Hintergrund von links nach rechts durchs Bild wandern:
+Als nächstes kümmern wir uns um die Häuser. Erstelle eine neue Figur mit mehreren Kostümen, die Bilder dafür kannst du aus der Vorlage nehmen. Diese Figur werden wir nicht anzeigen, aber wir werden regelmäßig Klone erstellen, die dann so wie der Hintergrund von rechts nach links durchs Bild wandern. Verschwindet ein Haus am linken Rand zu früh, nimm im Skript statt -260 eine kleinere Zahl. Für die Häuser in Originalgröße passt -335.
 :::
 
 :::bild
-![Drehmodus](img/Haus-Drehmodus.png)
+![Drehtyp](img/Haus-Drehmodus.png)
 
-Damit für etwas Abwechslung gesorgt ist, wählen wir für jeden Klon ein anderes Kostüm und vertauschen manchmal die Richtung. So sieht jedes Haus ein bisschen anders aus. Achte darauf, dass der Drehmodus richtig eingestellt ist:
+Damit für etwas Abwechslung gesorgt ist, wählen wir für jeden Klon ein anderes Kostüm und vertauschen manchmal die Richtung. So sieht jedes Haus ein bisschen anders aus. Achte darauf, dass der Drehtyp richtig eingestellt ist: Klicke unter der Bühne auf das Feld *Richtung* und wähle *links-rechts*.
 :::
 
 :::bild{breite=4}
 ![Drehpunkt](img/Haus-Drehpunkt.PNG)
 
-Setze den Drehpunkt bei jedem Kostüm in der Mitte am unteren Rand des Hauses:
+Öffne die Kostüme und schiebe jedes Haus so, dass die Mitte seines unteren Randes auf dem kleinen Kreuz in der Mitte der Malfläche liegt.
 :::
 
 ## Weihnachtsmann
@@ -75,7 +75,7 @@ Platziere den Weihnachtsmann oben links auf der Bühne. Sorge dafür, dass beim 
 :::bild
 ![Weihnachtsmann](img/sound-selection.png)
 
-Wenn du willst, kannst du auch einen Sound abspielen. Gehe dafür auf den Reiter "Klänge" und klicke unterhalb von "Neuer Klang" auf das Lautsprechersymbol ("Klang aus der Bibliothek wählen"). Das "horse gallop" würde ganz gut zu den Rentieren passen, oder?
+Wenn du willst, kannst du auch einen Sound abspielen. Gehe dafür auf den Reiter "Klänge" und klicke links unten auf "Klang wählen". Der Klang "Horse Gallop" würde ganz gut zu den Rentieren passen, oder?
 :::
 
 :::bild{breite=4}
@@ -91,7 +91,7 @@ Anschließend kannst du den gewählten Sound zum Skript hinzufügen.
 
 Jetzt beginnt der Stress: der Weihnachtsmann hat nur 60 Sekunden Zeit, um die Packerl zu liefern.
 
-Lege unter "Daten" eine neue Variable namens "Zeit" an. Wenn du den Haken neben der Variable ankreuzt, dann wird der aktuelle Wert auch auf der Bühne angezeigt.
+Lege unter "Variablen" eine neue Variable namens "Zeit" an. Wenn du den Haken neben der Variable ankreuzt, dann wird der aktuelle Wert auch auf der Bühne angezeigt.
 :::
 
 :::bild{breite=4}
@@ -104,7 +104,7 @@ Im Weihnachtsmann-Skript kannst du nun einen neuen Block hinzufügen, der die Ze
 
 Es wird ernst: die Geschenke kommen!
 
-Füge eine neue Figur aus der Bibliothek hinzu: in der Rubrik "Weihnachten" gibt es ein Geschenkpackerl zur Auswahl.
+Füge eine neue Figur aus der Bibliothek hinzu: Suche nach "Gift", dann findest du ein Geschenkpackerl.
 
 :::bild
 ![Geschenke Teil 1](img/gift-scripts-basic.PNG)
@@ -118,7 +118,7 @@ Wenn ein neues Geschenk erzeugt wird ("Wenn ich als Klon entstehe"), dann soll d
 
 ### Punkte zählen
 
-Damit wir am Ende wissen, wie viele Pakete zugestellt werden konnten, benötigen wir wieder eine neue Variable. Erstelle unter "Daten" die Variable "Punkte".
+Damit wir am Ende wissen, wie viele Pakete zugestellt werden konnten, benötigen wir wieder eine neue Variable. Erstelle unter "Variablen" die Variable "Punkte".
 
 :::bild
 ![Geschenke Teil 2](img/gift-scripts-extended.PNG)
@@ -146,4 +146,4 @@ Nach Ablauf der Zeit soll das natürlich nicht mehr möglich sein - daher fragen
 
 ## Fertig!
 
-Und los gehts: wie viele Geschenke schaffst du in einer Minute?
+Und los geht's: wie viele Geschenke schaffst du in einer Minute?
