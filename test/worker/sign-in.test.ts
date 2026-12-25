@@ -28,7 +28,7 @@ function mockProvider(provider: Provider, account: Account) {
       scope: 'openid',
     };
     if (/\/token$|access_token$/.test(url.split('?')[0] ?? '')) {
-      if (provider === 'github') return Response.json(tokens);
+      if (provider === 'github') return Response.json({ ...tokens, scope: 'user:email' });
       const claims =
         provider === 'google'
           ? {
@@ -54,7 +54,7 @@ function mockProvider(provider: Provider, account: Account) {
     // Microsoft sends "sub" and no "id".
     if (url.startsWith('https://graph.microsoft.com/oidc/userinfo')) return Response.json({ sub: account.id, name, email: account.email });
     if (url === 'https://api.github.com/user')
-      return Response.json({ id: account.id, login: 'x', name, email: account.email ?? null, avatar_url: PICTURE });
+      return Response.json({ id: Number(account.id), login: 'x', name, email: account.email ?? null, avatar_url: PICTURE });
     if (url === 'https://api.github.com/user/emails')
       return Response.json(account.email ? [{ email: account.email, primary: true, verified: true }] : []);
     throw new Error(`unexpected request to ${url}`);

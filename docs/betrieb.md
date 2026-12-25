@@ -51,9 +51,15 @@ Für Google gibt es das Projekt **CoderDojo Linz Mentors Local** (`coderdojo-lin
 - Google zeigt das Geheimnis nur beim Anlegen. Ist es verloren, erzeugt man beim Client ein neues. Es gehört nur in `.dev.vars`.
 - Google löscht Clients, die sechs Monate lang niemand benutzt ([Hilfe von Google](https://support.google.com/cloud/answer/15549257)).
 
+Für GitHub gibt es in der Organisation **coderdojo-linz** die OAuth App **CoderDojo Linz Website (lokal)** ([OAuth Apps der Organisation](https://github.com/organizations/coderdojo-linz/settings/applications)). Verwalten können sie die Owner der Organisation:
+
+- Als Rücksprungadresse ist nur `http://localhost:4321/api/auth/callback/github` eingetragen. „Device Flow“ bleibt aus.
+- „Expire user access tokens“ darf an sein. Die Website verwendet das Token nur im Moment der Anmeldung und speichert es nicht.
+- GitHub zeigt das Geheimnis nur beim Anlegen. Ist es verloren, erzeugt man ein neues und löscht das alte. Es gehört nur in `.dev.vars`.
+
 Die Registrierung für private Microsoft-Konten darf später nie ersetzt werden, nur ihr Geheimnis. Sonst kennt die Website alle diese Personen nicht mehr.
 
-Mit dem Vereinskonto und mit Google (samt Einladung) ist die Anmeldung lokal ausprobiert. Offen sind private Microsoft-Konten, GitHub und ein Vereinskonto außerhalb der Gruppe, das abgelehnt werden muss. Die Tests spielen die Antworten der Anbieter nach.
+Mit dem Vereinskonto, mit Google und mit GitHub (beide samt Einladung) ist die Anmeldung lokal ausprobiert. Offen sind private Microsoft-Konten und ein Vereinskonto außerhalb der Gruppe, das abgelehnt werden muss. Die Tests spielen die Antworten der Anbieter nach.
 
 ## Die erste Person mit der Rolle Organisation
 
