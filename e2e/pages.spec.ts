@@ -100,19 +100,16 @@ test('buttons and menu entries are big enough for a finger', async ({ page, sign
   }
 });
 
-test('the home page shows whole photos, and the buttons reach all of them', async ({ page, isMobile }) => {
-  await page.goto('/');
-  const strip = page.locator('[data-bilder]');
-  const photos = await strip.locator('img').evaluateAll((images) =>
-    images.map((i) => ({
-      shown: i.clientWidth / i.clientHeight,
-      real: Number(i.getAttribute('width')) / Number(i.getAttribute('height')),
-    })),
-  );
-  expect(photos.length).toBeGreaterThan(1);
-  // Phones show all of them as 3:2, which cuts off only a bit on the left and right of the wider ones.
-  for (const { shown, real } of photos) expect(shown).toBeCloseTo(isMobile ? 1.5 : real, 1);
+test('photos fill the width without becoming a thin strip, and the buttons reach all of them', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 700 });
+  for (const path of ['/sponsoring/', '/']) {
+    await page.goto(path);
+    const { width, height } = (await page.locator('main img').first().boundingBox()) ?? { width: 0, height: 1 };
+    expect(width, path).toBeGreaterThan(1900);
+    expect(width / height, `${path} cuts off heads`).toBeLessThan(3.4);
+  }
 
+  const strip = page.locator('[data-bilder]');
   const left = () => strip.evaluate((e) => Math.round(e.scrollLeft));
   const end = await strip.evaluate((e) => e.scrollWidth - e.clientWidth);
   await page.getByRole('button', { name: 'Voriges Bild' }).click();

@@ -73,7 +73,7 @@ if (strip) {
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-bilder-schritt]')) {
     button.hidden = false;
     button.addEventListener('click', () => {
-      // Photos have different widths, and several can be visible. After the last one it starts again.
+      // After the last photo it starts again.
       const now = strip.scrollLeft;
       const end = strip.scrollWidth - strip.clientWidth;
       const starts = [...strip.children].map((photo) => Math.min((photo as HTMLElement).offsetLeft, end));

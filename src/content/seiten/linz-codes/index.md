@@ -1,7 +1,7 @@
 ---
 title: Linz Codes!
 heroImage: ../bilder/lentos3.jpg
-heroPosition: 50% 30%
+heroPosition: 50% 45%
 ogImage: /linz-codes/linz-codes.png
 ---
 
