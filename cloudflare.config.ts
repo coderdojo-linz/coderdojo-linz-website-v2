@@ -18,7 +18,7 @@ export default defineConfig({
     triggers: [triggers.scheduled({ schedule: '0 3 * * *' })],
     env: {
       DB: bindings.d1({ id: DATABASE_ID, name: 'coderdojo-linz', jurisdiction: 'eu' }),
-      // Simulated locally. Both addresses are registered at Cloudflare, see docs/betrieb.md.
+      // Simulated locally. Both addresses are registered at Cloudflare, see docs/operations.md.
       CONTACT_MAIL: bindings.sendEmail({
         destinationAddress: 'info@linz.coderdojo.net',
         allowedSenderAddresses: ['formular@web.linz.coderdojo.net'],

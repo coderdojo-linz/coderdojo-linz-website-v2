@@ -1,6 +1,6 @@
 # Deployment
 
-One environment on Cloudflare, production, and no staging (Rainer, 2026-12-25): the club can live with a broken page until the next pull request. `.github/workflows/qa.yml` checks every pull request, checks `main` again after the merge, and then runs `npm run deploy` with the build that was tested. For people: [betrieb.md](betrieb.md).
+One environment on Cloudflare, production, and no staging (Rainer, 2026-12-25): the club can live with a broken page until the next pull request. `.github/workflows/qa.yml` checks every pull request, checks `main` again after the merge, and then runs `npm run deploy` with the build that was tested. For people: [operations.md](operations.md).
 
 ## Rules
 

@@ -1,5 +1,5 @@
 // node scripts/make-organizer.ts "Vorname Nachname": gives somebody in the LOCAL database the organizer role.
-// docs/betrieb.md has the statement for the live database. `cf d1 query` cannot reach the local one.
+// docs/operations.md has the statement for the live database. `cf d1 query` cannot reach the local one.
 import { findLocalDb } from './lib/local-db.ts';
 
 const name = process.argv[2] ?? '';

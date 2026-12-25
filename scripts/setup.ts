@@ -11,7 +11,7 @@ SITE_URL=http://localhost:4321
 BETTER_AUTH_URL=http://localhost:4321
 BETTER_AUTH_SECRET=${randomBytes(32).toString('base64url')}
 
-# Echte Anmeldung: Werte aus docs/betrieb.md eintragen. Ein leerer Eintrag blendet den Anbieter aus.
+# Echte Anmeldung: Werte aus docs/operations.md eintragen. Ein leerer Eintrag blendet den Anbieter aus.
 CLUB_TENANT_ID=
 MENTOR_GROUP_ID=
 ENTRA_CLIENT_ID=
@@ -21,7 +21,7 @@ GOOGLE_CLIENT_SECRET=
 GITHUB_CLIENT_ID=
 GITHUB_CLIENT_SECRET=
 
-# Spamschutz im Kontaktformular: öffentliche Testschlüssel von Cloudflare, die immer zustimmen (docs/betrieb.md).
+# Spamschutz im Kontaktformular: öffentliche Testschlüssel von Cloudflare, die immer zustimmen (docs/operations.md).
 TURNSTILE_SITE_KEY=1x00000000000000000000AA
 TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
 `;
