@@ -28,6 +28,22 @@ Jeder Anbieter braucht eine Registrierung mit einer Rücksprungadresse. Lokal be
 
 Beim Vereinskonto muss das Token die Gruppen enthalten: in der App-Registrierung unter „Tokenkonfiguration“ den Gruppenanspruch für Sicherheitsgruppen hinzufügen.
 
+Für das Vereinskonto gibt es im Tenant des Vereins:
+
+- die Sicherheitsgruppe **CoderDojo Linz Mentors**. Wer Mitglied ist, kann sich anmelden. Andere Dojos teilen sich den Tenant, deshalb gehören nur Linzer Mentorinnen und Mentoren hinein.
+- die App-Registrierung **CoderDojo Linz Website (lokal)**. Sie erlaubt nur `http://localhost:4321`, deshalb klappt die Anmeldung nicht über die Netzwerkadresse des Entwicklungsrechners. Das Geheimnis läuft am 25. Dezember 2027 ab.
+
+Die echte Website bekommt bei der Veröffentlichung eine eigene Registrierung mit eigenem Geheimnis und derselben Gruppe.
+
+Wer das mit der Azure CLI verwaltet, braucht für den Vereins-Tenant ein eigenes Profil. Ohne die Variable arbeitet `az` mit der sonstigen Anmeldung des Rechners:
+
+```
+export AZURE_CONFIG_DIR=~/.azure-coderdojo
+az login --tenant codingclublinz.onmicrosoft.com --allow-no-subscriptions
+```
+
+Ein neues Geheimnis erzeugt `az ad app credential reset --id <ENTRA_CLIENT_ID> --append --years 1`. Es gehört nur in `.dev.vars`.
+
 Die Registrierung für private Microsoft-Konten darf später nie ersetzt werden, nur ihr Geheimnis. Sonst kennt die Website alle diese Personen nicht mehr.
 
 Mit echten Anbietern ist die Anmeldung noch nicht ausprobiert. Die Tests spielen die Antworten der Anbieter nach.
