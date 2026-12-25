@@ -18,8 +18,8 @@ aliases:
 1. :::bild
    ![creating stage and sprites](img/buehne-und-figuren.png)
 
-   You begin by defining what your stage should look like. For this Game we need the beach backdrop, a ball, a paddle a sprite that defines the *out* area.<br/><br/>
-   Select the backdrop from the library with the button on the bottom left.
+   You begin by defining what your stage should look like. For this Game we need the beach backdrop, a ball, a paddle and a sprite that defines the *out* area.<br/><br/>
+   Select the backdrop from the library with the *Choose a Backdrop* button on the bottom right.
    :::
 
 ![select backdrop](img/buehnenbild-auswaehlen.png)
@@ -33,20 +33,20 @@ aliases:
 3. :::bild
    ![add ball sprite](img/figur-hinzufuegen.png)
 
-   Now we need to add the ball sprite. To do so, click on *Choose sprite form Library* and add choose a ball sprite to use.
+   Now we need to add the ball sprite. To do so, click on *Choose a Sprite* and choose a ball.
    :::
 
 4. :::bild
    ![paint sprite](img/figur-zeichnen.png)
 
-   The paddle sprite has to be panted manually. For this we use the *paint new sprite* button.
+   The paddle sprite has to be painted manually. For this, hover over *Choose a Sprite* and click on *Paint*.
    :::
 
 5. :::bild{breite=8}
    ![paint paddle](img/paddle-malen.png)
 
    At the drawing area we have to paint a simple rectangle. Therefore we need the *rectangle* and the *fill with color* tool from the toolbox.<br/><br/>
-   When your have finished drawing the paddle you can move it by clicking and dragging the sprite in the top left scene design area. Drag the paddle to the bottom part of your scene but not at the very bottom, because we need some extra space for the *out* area down there.
+   When you have finished drawing the paddle you can move it by clicking and dragging the sprite on the stage. Drag the paddle to the bottom part of your scene but not at the very bottom, because we need some extra space for the *out* area down there.
    :::
 
 6. :::bild
@@ -58,7 +58,7 @@ aliases:
 7. :::bild
    ![rename the figures](img/figuren-benennen.png)
 
-   To make it easier for you to use the sprites later on, just give them custom names like *paddle* and *out* instead of *Sprite 1* and *Sprite 2*, by clicking on the blue *i* on the top left corner of the selected sprite..
+   To make it easier for you to use the sprites later on, just give them custom names like *paddle* and *out* instead of *Sprite 1* and *Sprite 2*, by typing them into the *Sprite* field below the stage.
    :::
 
 ## Move the Paddle From Left to Right.
@@ -89,7 +89,7 @@ aliases:
 2. :::bild{breite=4}
    ![touching paddle](img/schlaeger-beruehren.png)
 
-   To change the direction of the ball, as soon as he touches the paddle, we need some more actions when the game starts.
+   To change the direction of the ball, as soon as it touches the paddle, we need some more actions when the game starts.
    Here we have to check infinitely whether the ball touches the paddle or not. If it does, the direction is set to a random value between -40 and 40. <br/><br/>
    Direction 0 degrees means straight upwards. A value between -40 and 40 means that the ball will move upwards but spreads slightly to the left or right. <br/><br/>
    Then wait until the ball no longer touches the paddle before continuing the script.
