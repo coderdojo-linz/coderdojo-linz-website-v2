@@ -2,7 +2,7 @@
 import Breadcrumb from '../components/Breadcrumb.astro';
 import Draft from '../components/Draft.astro';
 import Base from '../layouts/Base.astro';
-import { CONTACT_EMAIL } from '../lib/site';
+import { CLUB, CONTACT_EMAIL } from '../lib/site';
 ---
 
 <Base title="Datenschutz" noindex>
@@ -18,7 +18,7 @@ import { CONTACT_EMAIL } from '../lib/site';
         <li>Für die Teilnahme an unseren Terminen brauchen Kinder und Jugendliche kein Konto auf dieser Website.</li>
       </ul>
       <h2>Verantwortlich</h2>
-      <p>Coding Club Linz, Birkenweg 16, 4060 Leonding, <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+      <p>{CLUB.name}, {CLUB.street}, {CLUB.town}, <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
       <h2>Betrieb der Website</h2>
       <p>
         Die Website läuft bei Cloudflare, Inc. Beim Aufruf verarbeitet Cloudflare technische Daten wie die IP-Adresse, die Uhrzeit und die aufgerufene Adresse, um die Seite auszuliefern und vor Angriffen zu

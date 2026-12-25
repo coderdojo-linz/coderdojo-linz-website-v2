@@ -2,7 +2,7 @@
 import Breadcrumb from '../components/Breadcrumb.astro';
 import Draft from '../components/Draft.astro';
 import Base from '../layouts/Base.astro';
-import { BOARD, CONTACT_EMAIL } from '../lib/site';
+import { BOARD, CLUB, CONTACT_EMAIL } from '../lib/site';
 ---
 
 <Base title="Impressum" noindex>
@@ -13,9 +13,9 @@ import { BOARD, CONTACT_EMAIL } from '../lib/site';
     <div class="text">
       <h2>Medieninhaber und Herausgeber</h2>
       <p>
-        <mark>[genauer Vereinsname laut Vereinsregister]</mark> Coding Club Linz<br />Birkenweg 16<br />4060 Leonding<br />Österreich
+        {CLUB.name}<br />{CLUB.street}<br />{CLUB.town}<br />Österreich
       </p>
-      <p>E-Mail: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><br />ZVR-Zahl: <mark>[ZVR-Zahl ergänzen]</mark></p>
+      <p>E-Mail: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><br />ZVR-Zahl: {CLUB.register}<br />UID-Nummer: {CLUB.vat}</p>
       <h2>Vorstand</h2>
       <ul>
         {BOARD.map(({ name, role }) => <li>{name}, {role}</li>)}

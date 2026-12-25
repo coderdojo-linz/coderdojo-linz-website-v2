@@ -1,5 +1,13 @@
 export const SITE_NAME = 'CoderDojo Linz';
 export const CONTACT_EMAIL = 'info@linz.coderdojo.net';
+/** Impressum, privacy page and footer. The bank details are in the block `::bankverbindung` on the sponsoring page. */
+export const CLUB = {
+  name: 'Coding Club Linz e.V.',
+  street: 'Birkenweg 16',
+  town: '4060 Leonding',
+  register: '640875187',
+  vat: 'ATU75142409',
+};
 export const NEWSLETTER_URL = 'https://github.us11.list-manage.com/subscribe?u=94e838cb11a385c5eae673b11&id=6b8e98ac5d';
 
 export const NAVIGATION = [
