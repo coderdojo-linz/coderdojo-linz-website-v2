@@ -18,7 +18,7 @@ Pac-Man muss alle bunten Pillen einsammeln, ohne den Geistern in die Arme zu lau
 :::bild
 ![Figuren](img/figuren.png)
 
-Grafiken und Musik stellen dir deine Mentoren gerne via Memorystick zur Verfügung, bzw. kannst du sie auch unter [pac-man.zip](pac-man.zip) herunterladen.
+Grafiken und Musik kannst du unter [pac-man.zip](pac-man.zip) herunterladen.
 Für das Spiel benötigen wir ein Bühnenbild, und insgesamt drei Figuren: PacMan, Ghost und Pill.
 :::
 
@@ -58,7 +58,7 @@ Die Grid-Daten stehen in der Liste *GridDef*. Jeder Listen-Eintrag beinhaltet ei
 4 = Tunnel
 :::
 
-Damit du das nicht alles einzeln abtippen musst, hier nochmal die Daten in Textform; wenn du diese Seite im Internet unter [http://coderdojo-linz.github.io/trainingsanleitungen/scratch/scratch-pac-man.html](http://coderdojo-linz.github.io/trainingsanleitungen/scratch/scratch-pac-man.html) aufrufst, kannst du Zeile für Zeile in die Zwischenablage kopieren und in dein Skript einfügen.
+Damit du das nicht alles einzeln abtippen musst, hier nochmal die Daten in Textform. Du kannst sie Zeile für Zeile in die Zwischenablage kopieren und in dein Skript einfügen.
 
 ```shell
 0000000000000000000000000000000000000000000000000000
@@ -103,7 +103,7 @@ PacMan besteht aus acht Kostümen, für jeweils jede Richtung und einmal mit ges
 :::bild
 ![Kostüme Pac Man](img/pac-man.png)
 
-Die PacMan Codeblöcke sind relativ umfangreich. Hier die benötigten Variablen, bitte denke daran, dass du sie als *Nur für diese Figur* definierst (außer PosX, PosY, Level, Life und Points, die wir ja schon global in der Bühne definiert haben):
+Die PacMan Codeblöcke sind relativ umfangreich. Hier die benötigten Variablen, bitte denke daran, dass du sie als *Nur für diese Figur* definierst (außer PosX, PosY, Level, Lives und Points, die wir ja schon global in der Bühne definiert haben). Lege zusätzlich die Variable *Captured* an, sie fehlt im Bild:
 :::
 
 ![Daten Pac Man](img/daten-pac-man.png)
@@ -138,7 +138,7 @@ Schließlich benötigen wir noch folgenden Code für die Animation von PacMan; j
 :::bild{breite=3}
 ![Kostüme Ghost](img/ghosts.png)
 
-Ghost hat drei Kostüme, Ghost1, Ghost2 und Ghost3, die du wieder auf dem Memorystick oder im Download-Archiv findest.
+Ghost hat drei Kostüme, Ghost1, Ghost2 und Ghost3, die du wieder im Download-Archiv findest.
 :::
 
 :::bild{breite=3}
@@ -168,7 +168,7 @@ Im Block *CalcNextDir* versucht der Geist möglichst rasch an PacMan heranzukomm
 :::bild{breite=3}
 ![Kostüme Pill](img/pill.png)
 
-Die beiden Kostüme der Pillen können wir einfach aus der Scratch-Bibliothek laden (*Ball*).
+Die Figur mit den beiden Kostümen kannst du oben unter *Downloads* herunterladen (*Pill*). Die Pillen werden mit dem Malstift auf die Bühne gestempelt. Klicke dafür ganz unten links auf *Erweiterung hinzufügen* und wähle *Malstift*.
 :::
 
 :::bild{breite=3}
@@ -186,7 +186,7 @@ Bei Spielstart befüllen wir das Grid mit den Pillen:
 :::bild{breite=4}
 ![Code Pill](img/code-pill-2.png)
 
-Wenn PacMan seine Position verändert, fragen wir ab ob er eine Pille berührt, und löschen sie vom Bildschirm. Außerdem müssen wir auch den *GridDef*-Eintrag an der entsprechenden Stelle aktualisieren, denn das Feld ist jetzt leer. Und wir stellen hier fest, ob alle Pillen gegessen wurden - denn dann können wir den nächsten Level aktivieren.
+Wenn PacMan seine Position verändert, fragen wir ab ob er eine Pille berührt, und löschen sie vom Bildschirm. Außerdem müssen wir auch den *GridDef*-Eintrag an der entsprechenden Stelle aktualisieren, denn das Feld ist jetzt leer. Und wir stellen hier fest, ob alle Pillen gegessen wurden - denn dann können wir den nächsten Level aktivieren. Achte darauf, dass du *sende nextlevel an alle und warte* nimmst. Sonst werden die neuen Pillen gemalt, bevor die Bühne das Spielfeld zurückgesetzt hat.
 :::
 
 ![Code Pill](img/code-pill-3.png)
