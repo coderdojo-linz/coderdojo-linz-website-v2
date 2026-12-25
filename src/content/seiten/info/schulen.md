@@ -3,7 +3,7 @@ title: Infos für Schulen
 description: Wir kommen gerne zu euch in die Schule.
 weight: 4
 img: ../bilder/info-schule.jpg
-imgposition: 50% 20%
+imgposition: 50% 50%
 heroImage: ../bilder/hero-schule.jpg
 heroPosition: 40% 30%
 heroDescription: Wir kommen auch gerne zu euch in die Schule

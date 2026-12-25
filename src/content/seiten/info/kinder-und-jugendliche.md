@@ -2,10 +2,10 @@
 title: Infos für Kinder und Jugendliche
 description: Wolltest du immer schon wissen, wie Computer, iPad oder Smartphone funktionieren? Möchtest du Computerspiele nicht nur spielen sondern selbst programmieren?
 weight: 1
-img: ../bilder/info-kinder.jpg
-imgposition: 50% 60%
+img: ../bilder/zu-zweit-am-laptop.jpg
+imgposition: 50% 30%
 heroImage: ../bilder/am-loettisch.jpg
-heroPosition: 50% 45%
+heroPosition: 50% 30%
 heroDescription: Gemeinsam löten und basteln
 aliases:
   - /infos/kinder.html

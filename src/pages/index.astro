@@ -6,21 +6,21 @@ import ChevronRight from '@lucide/astro/icons/chevron-right';
 import Info from '@lucide/astro/icons/info';
 import PersonArmsSpread from '@lucide/astro/icons/person-arms-spread';
 import together from '../assets/fotos/gemeinsam-programmieren.jpg';
+import soldering from '../assets/fotos/loeten.jpg';
 import ContactForm from '../components/ContactForm.astro';
 import NextEvents from '../components/NextEvents.astro';
 import festival from '../content/seiten/bilder/ars-electronica-festival.jpg';
-import soldering from '../content/seiten/bilder/loeten.jpg';
 import robots from '../content/seiten/bilder/roboter.jpg';
 import university from '../content/seiten/bilder/uni-linz.jpg';
 import Base from '../layouts/Base.astro';
 import { NEWSLETTER_URL } from '../lib/site';
 
 const pictures = [
-  { image: together, title: 'Gemeinsam programmieren', text: 'Im CoderDojo helfen dir Mentorinnen und Mentoren bei deinen Ideen.', position: '50% 50%' },
-  { image: university, title: 'Zu Gast auf der Uni Linz', text: 'In den Sommerferien durften wir das CoderDojo im Science Park der Uni Linz abhalten.', position: '50% 50%' },
-  { image: soldering, title: 'Löten & Elektronik', text: 'In der Werkstatt des Wissensturms wird gelötet.', position: '50% 100%' },
-  { image: robots, title: 'Robotik-Workshop', text: 'Die HTL Leonding war zu Gast mit ihren programmierbaren Robotern.', position: '50% 50%' },
-  { image: festival, title: 'Ars Electronica Festival', text: 'Beim Ars Electronica Festival wird am CoderDojo Stand im U19 Bereich programmiert und gelötet.', position: '50% 50%' },
+  { image: together, title: 'Gemeinsam programmieren', text: 'Im CoderDojo helfen dir Mentorinnen und Mentoren bei deinen Ideen.' },
+  { image: university, title: 'Zu Gast auf der Uni Linz', text: 'In den Sommerferien durften wir das CoderDojo im Science Park der Uni Linz abhalten.' },
+  { image: soldering, title: 'Löten & Elektronik', text: 'In der Werkstatt des Wissensturms wird gelötet.' },
+  { image: robots, title: 'Robotik-Workshop', text: 'Die HTL Leonding war zu Gast mit ihren programmierbaren Robotern.' },
+  { image: festival, title: 'Ars Electronica Festival', text: 'Beim Ars Electronica Festival wird am CoderDojo Stand im U19 Bereich programmiert und gelötet.' },
 ];
 const dojos = [
   { href: 'https://neusiedl.coderdojo.net/', logo: '/img/logo.png', name: 'Neusiedl am See', state: 'Burgenland', showName: true },
@@ -28,17 +28,19 @@ const dojos = [
   { href: 'https://coderdojo-steyr.at/', logo: '/img/logo-steyr.png', name: 'CoderDojo Steyr', state: 'Oberösterreich' },
   { href: 'https://wien.coderdojo.net/', logo: '/img/logo-wien.png', name: 'CoderDojo Wien', state: 'Wien' },
 ];
-const arrow = 'absolute top-1/3 flex h-12 w-12 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80';
+// In the middle of the photo: phones show it as 3:2, larger screens with the height --h.
+const arrow = 'absolute top-[33vw] sm:top-[calc(var(--h)/2)] -translate-y-1/2 flex h-12 w-12 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80';
 ---
 
 <Base>
-  <section aria-label="Bilder aus dem CoderDojo" class="relative">
-    <ul data-bilder class="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]" tabindex="0" aria-label="Bilder, seitlich verschiebbar">
+  {/* Every photo keeps its own proportions, and wide screens show several of them. One photo across the whole screen would lose its heads. */}
+  <section aria-label="Bilder aus dem CoderDojo" class="relative bg-surface-dark text-white [--h:clamp(16rem,60vh,35rem)]">
+    <ul data-bilder class="flex snap-x snap-mandatory gap-1 overflow-x-auto [scrollbar-width:none]" tabindex="0" aria-label="Bilder, seitlich verschiebbar">
       {
-        pictures.map(({ image, title, text, position }, i) => (
-          <li class="relative h-[60vh] max-h-[560px] min-h-80 w-full shrink-0 snap-center">
-            <Image src={image} alt="" layout="full-width" priority={i === 0} class="absolute inset-0 h-full w-full object-cover" style={`object-position:${position}`} />
-            <div class="absolute inset-x-0 bottom-0 bg-black/60 px-4 py-4 text-center text-white sm:py-6">
+        pictures.map(({ image, title, text }, i) => (
+          <li class="w-full shrink-0 snap-start sm:w-[min(100vw,calc(var(--h)*var(--ratio)))]" style={`--ratio:${image.width / image.height}`}>
+            <Image src={image} alt="" layout="full-width" sizes="(min-width: 40rem) 62rem, 100vw" priority={i === 0} class="aspect-3/2 w-full object-cover sm:aspect-auto sm:h-(--h)" />
+            <div class="px-4 py-4 text-center">
               <p class="m-0 text-lg font-semibold">{title}</p>
               <p class="m-0 mt-1">{text}</p>
             </div>

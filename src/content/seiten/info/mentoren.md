@@ -3,9 +3,9 @@ title: Infos für Mentoren
 description: Du kannst gut programmieren oder bist ein Elektronik-Crack? Dann brauchen wir dich als Mentor.
 weight: 3
 img: ../bilder/info-mentoren.jpg
-imgposition: 50% 50%
+imgposition: 50% 10%
 heroImage: ../bilder/mentor-mit-kindern.jpg
-heroPosition: 50% 45%
+heroPosition: 50% 50%
 heroDescription: CoderDojo Mentoren helfen den Kindern und Jugendlichen
 aliases:
   - /infos/mentoren.html

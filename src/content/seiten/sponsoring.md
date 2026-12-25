@@ -1,7 +1,7 @@
 ---
 title: Sponsoring
 heroImage: ./bilder/hardware.jpg
-heroPosition: 50% 75%
+heroPosition: 50% 45%
 heroDescription: Unser Hardware-Stapel wächst dank der Sponsoren jedes Jahr
 aliases:
   - /sponsoring.html

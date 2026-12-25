@@ -15,7 +15,7 @@ const pages = (await getCollection('seiten', (page) => page.id.startsWith('info/
       {
         pages.map(({ id, data }) => (
           <li class="karte relative transition-transform hover:scale-[1.02] motion-reduce:transform-none">
-            {data.img && <Image src={data.img} alt="" width={600} class="h-[150px] w-full object-cover" style={`object-position:${data.imgposition ?? 'center'}`} />}
+            {data.img && <Image src={data.img} alt="" width={600} class="aspect-2/1 w-full object-cover" style={`object-position:${data.imgposition ?? 'center'}`} />}
             <div class="p-5">
               <h2 class="m-0 text-left text-[1.4rem] after:hidden!">
                 <a href={`/${id}/`} class="no-underline after:absolute after:inset-0">{data.title}</a>

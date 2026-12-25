@@ -10,7 +10,18 @@ interface Props {
 const { image, position = '50% 50%', description } = Astro.props;
 ---
 
-<div class="relative h-[40vh] min-h-60 sm:h-[50vh]">
-  <Image src={image} alt="" layout="full-width" priority class="absolute inset-0 h-full w-full object-cover" style={`object-position:${position}`} />
-  {description && <p class="absolute inset-x-0 bottom-0 m-0 bg-black/60 px-4 py-3 text-center font-semibold text-white">{description}</p>}
+{/* Not wider than 2:1 and with the text below: a strip across the whole screen cuts off the heads in ordinary photos. */}
+<div class="bg-surface-dark text-white">
+  <div class="mx-auto w-full max-w-[max(32rem,min(120vh,var(--container-page)))]">
+    <Image
+      src={image}
+      alt=""
+      layout="full-width"
+      sizes="(min-width: 71.25rem) 71.25rem, 100vw"
+      priority
+      class="aspect-3/2 w-full object-cover sm:aspect-2/1"
+      style={`object-position:${position}`}
+    />
+    {description && <p class="m-0 px-4 py-3 text-center font-semibold">{description}</p>}
+  </div>
 </div>

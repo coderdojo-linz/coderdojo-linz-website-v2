@@ -12,6 +12,7 @@ const PHOTOS = {
   '7618_32.JPG': 'gemeinsam-programmieren.jpg',
   '7618_28.JPG': 'mentor-mit-kindern.jpg',
   '7743_008.JPG': 'am-loettisch.jpg',
+  '7743_011.JPG': 'zu-zweit-am-laptop.jpg',
   '7743_012.JPG': 'geloetetes-polizeiauto.jpg',
 };
 

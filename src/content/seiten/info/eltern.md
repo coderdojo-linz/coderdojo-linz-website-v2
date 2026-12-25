@@ -3,7 +3,7 @@ title: Infos für Eltern
 description: In der weltweiten CoderDojo Gemeinschaft bieten Freiwillige Programmierclubs für Kinder und Jugendliche an. Dort wird spielerisch Technologie entdeckt.
 weight: 2
 img: ../bilder/info-eltern.jpg
-imgposition: 50% 30%
+imgposition: 50% 0%
 heroImage: ../bilder/hero-eltern.jpg
 heroPosition: 50% 50%
 heroDescription: Programmier-Anfänger bei der Arbeit

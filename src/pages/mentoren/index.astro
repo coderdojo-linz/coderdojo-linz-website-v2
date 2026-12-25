@@ -18,10 +18,13 @@ const photo = (name: string) => {
   if (!image) throw new Error(`Das Foto ${name} fehlt.`);
   return image;
 };
+/** Portraits whose upper edge must stay. In the middle of the others, the whole head is visible. */
+const TOP = ['elisabeth-rosemann', 'guenther-ehrenberger', 'matthias-ableidinger'];
+const crop = (file: string) => TOP.some((person) => file.includes(person)) && 'object-top';
 ---
 
 <Base title="Mentoren" description="Die ehrenamtlichen Mentorinnen und Mentoren des CoderDojo Linz.">
-  <Hero image={heroImage} description="Weihnachtsfeier der Mentoren im NIU" />
+  <Hero image={heroImage} position="50% 75%" description="Weihnachtsfeier der Mentoren im NIU" />
   <Breadcrumb items={[{ href: '/', label: 'Home' }]} />
   <div class="container-page pt-6 pb-16">
     <h1>Unsere Mentoren</h1>
@@ -31,7 +34,7 @@ const photo = (name: string) => {
           <li id={entry.id} class="border-b border-line pb-4">
             <details class="group">
               <summary class="flex min-h-11 list-none items-center gap-4 [&::-webkit-details-marker]:hidden">
-                <Image src={entry.data.image} alt="" width={192} height={192} class="h-20 w-20 shrink-0 rounded-full object-cover sm:h-24 sm:w-24" />
+                <Image src={entry.data.image} alt="" width={192} height={192} class:list={['h-20 w-20 shrink-0 rounded-full object-cover sm:h-24 sm:w-24', crop(entry.data.image.src)]} />
                 <span class="grow">
                   <span class="block text-lg font-medium">{entry.data.title}</span>
                   {entry.data.company && <span class="block text-sm text-ink-soft">{entry.data.company}</span>}
@@ -69,7 +72,7 @@ const photo = (name: string) => {
         {
           BOARD.map(({ slug, name, role }) => (
             <li class="karte flex flex-col items-center p-3 text-center sm:p-5">
-              <Image src={photo(slug)} alt="" width={256} height={256} class="mb-4 aspect-square w-4/5 max-w-32 rounded-full object-cover" />
+              <Image src={photo(slug)} alt="" width={256} height={256} class:list={['mb-4 aspect-square w-4/5 max-w-32 rounded-full object-cover', crop(slug)]} />
               <span class="font-medium sm:text-lg">{name}</span>
               <span class="text-sm text-brand-strong">{role}</span>
             </li>

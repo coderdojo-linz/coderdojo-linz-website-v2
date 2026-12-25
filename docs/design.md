@@ -13,6 +13,7 @@
 - The website keeps the look of the old one. Improve details, do not redesign.
 - The original blue has too little contrast for text. Text on or in blue uses `brand-strong`; the same goes for the other darkened tones in `src/styles/global.css`.
 - Global rules for headings center them and draw a line below. Inside cards and dialogs this must be switched off, see existing cards.
+- Never stretch a photo of people across a wide screen, and put no text on it. Such a strip shows only a third of an ordinary photo, so no `object-position` saves all heads. Use 2:1 or higher, put the text below, and look at the result at 360 and 1920 px.
 
 ## Language
 

@@ -73,10 +73,14 @@ if (strip) {
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-bilder-schritt]')) {
     button.hidden = false;
     button.addEventListener('click', () => {
-      const count = strip.children.length;
-      const next = (Math.round(strip.scrollLeft / strip.clientWidth) + Number(button.dataset['bilderSchritt']) + count) % count;
+      // Photos have different widths, and several can be visible. After the last one it starts again.
+      const now = strip.scrollLeft;
+      const end = strip.scrollWidth - strip.clientWidth;
+      const starts = [...strip.children].map((photo) => Math.min((photo as HTMLElement).offsetLeft, end));
+      const left =
+        button.dataset['bilderSchritt'] === '1' ? (starts.find((x) => x > now + 2) ?? 0) : (starts.findLast((x) => x < now - 2) ?? end);
       strip.scrollTo({
-        left: next * strip.clientWidth,
+        left,
         behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
       });
     });

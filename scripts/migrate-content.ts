@@ -80,9 +80,13 @@ const FIXES: Record<string, [string | RegExp, string][]> = {
     ['<a name="Laptop" />', ''],
     ['Termine</a></p></p>', 'Termine</a></p>'],
     [/(href="\/anmeldung\.html">)Zur Anmeldung/g, '$1Zu den Terminen'],
+    ['imgposition: "50% 30%"', 'imgposition: "50% 0%"'],
   ],
   'info/kinder-und-jugendliche.md': [['Termine</a></p></p>', 'Termine</a></p>']],
+  'info/schulen.md': [['imgposition: "50% 20%"', 'imgposition: "50% 50%"']],
+  'sponsoring.md': [['heroImagePosition: "50% 75%"', 'heroImagePosition: "50% 45%"']],
   'linz-codes/_index.md': [
+    ["heroImagePosition: '100% 100%'", "heroImagePosition: '50% 30%'"],
     ['<div id="linz-codes-header"></div>\n\n', ''],
     ['<div id="sponsored-by"></div>\n\n', ''],
     ['<div class="timetable"></div>\n\n', ''],
@@ -458,7 +462,7 @@ function migratePages() {
       convertBody(body, file, folder),
     );
   }
-  for (const name of ['mentoren.jpg', 'uni-linz.jpg', 'loeten.jpg', 'roboter.jpg', 'ars-electronica-festival.jpg']) image(name);
+  for (const name of ['mentoren.jpg', 'uni-linz.jpg', 'roboter.jpg', 'ars-electronica-festival.jpg']) image(name);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -512,7 +516,7 @@ function writeLegacyUrls() {
   count('davon entfernt', removed.length);
 }
 
-/** Rainer's photos from 2025 and 2026 replace three older pictures. scripts/add-photos.ts prepares them. */
+/** Rainer's photos from 2025 and 2026 replace older pictures. scripts/add-photos.ts prepares them. */
 function useNewPhotos() {
   const change = (page: string, photo: string, folder: string, replacements: [RegExp, string][]) => {
     cpSync(join('src/assets/fotos', photo), join(CONTENT, folder, photo));
@@ -527,13 +531,18 @@ function useNewPhotos() {
     [/^img: .*$/m, 'img: ./geloetetes-polizeiauto.jpg\nimgposition: 50% 55%'],
   ]);
   change('seiten/info/mentoren.md', 'mentor-mit-kindern.jpg', 'seiten/bilder', [
+    [/^imgposition: .*$/m, 'imgposition: 50% 10%'],
     [/^heroImage: .*$/m, 'heroImage: ../bilder/mentor-mit-kindern.jpg'],
-    [/^heroPosition: .*$/m, 'heroPosition: 50% 45%'],
+    [/^heroPosition: .*$/m, 'heroPosition: 50% 50%'],
   ]);
   change('seiten/info/kinder-und-jugendliche.md', 'am-loettisch.jpg', 'seiten/bilder', [
     [/^heroImage: .*$/m, 'heroImage: ../bilder/am-loettisch.jpg'],
-    [/^heroPosition: .*$/m, 'heroPosition: 50% 45%'],
+    [/^heroPosition: .*$/m, 'heroPosition: 50% 30%'],
     [/^heroDescription: .*$/m, 'heroDescription: Gemeinsam löten und basteln'],
+  ]);
+  change('seiten/info/kinder-und-jugendliche.md', 'zu-zweit-am-laptop.jpg', 'seiten/bilder', [
+    [/^img: .*$/m, 'img: ../bilder/zu-zweit-am-laptop.jpg'],
+    [/^imgposition: .*$/m, 'imgposition: 50% 30%'],
   ]);
 }
 

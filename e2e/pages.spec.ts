@@ -100,6 +100,27 @@ test('buttons and menu entries are big enough for a finger', async ({ page, sign
   }
 });
 
+test('the home page shows whole photos, and the buttons reach all of them', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const strip = page.locator('[data-bilder]');
+  const photos = await strip.locator('img').evaluateAll((images) =>
+    images.map((i) => ({
+      shown: i.clientWidth / i.clientHeight,
+      real: Number(i.getAttribute('width')) / Number(i.getAttribute('height')),
+    })),
+  );
+  expect(photos.length).toBeGreaterThan(1);
+  // Phones show all of them as 3:2, which cuts off only a bit on the left and right of the wider ones.
+  for (const { shown, real } of photos) expect(shown).toBeCloseTo(isMobile ? 1.5 : real, 1);
+
+  const left = () => strip.evaluate((e) => Math.round(e.scrollLeft));
+  const end = await strip.evaluate((e) => e.scrollWidth - e.clientWidth);
+  await page.getByRole('button', { name: 'Voriges Bild' }).click();
+  await expect.poll(left).toBeGreaterThanOrEqual(end - 2);
+  await page.getByRole('button', { name: 'Nächstes Bild' }).click();
+  await expect.poll(left).toBe(0);
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('dates, tutorials and the menu can be read', async ({ page }) => {
