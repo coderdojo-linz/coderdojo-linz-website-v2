@@ -45,7 +45,7 @@ Für das Level habe ich hier ein [minimales Spielfeld mit 64 Blöcken Länge](as
 Danach könnt ihr das Häkchen neben der `level` - Liste wieder unsichtbar machen.
 :::
 
-Danach werden wir die Vorbereitung des Spiels noch auf der Bühne als Skript abschließen. Dazu einfach die Bühne auswählen und auf die Registrierkarte *Skripte* klicken.
+Danach werden wir die Vorbereitung des Spiels noch auf der Bühne als Skript abschließen. Dazu einfach die Bühne auswählen und auf die Registerkarte *Skripte* klicken.
 
 :::bild{breite=4}
 ![](img/vars_field.png)
@@ -127,7 +127,7 @@ erzeugen einen Klon.
 
 Wir gehen hier einfach davon aus, dass wir von unten nach oben an der aktuellen Position Blöcke zeichnen.
 Dafür werden wir die 12 Blöcke, die das Spielfeld hoch ist, jeweils einen Block zeichnen und dann 32 Punkte nach oben springen.
-Am Ende der Schleife springen wir wider an die Ausgangsposition.
+Am Ende der Schleife springen wir wieder an die Ausgangsposition.
 
 An der X-Position müssen wir jetzt auch die Kameraposition berücksichtigen, da wir u.U. nicht mehr am 0-Punkt sind.
 :::
@@ -149,19 +149,19 @@ Damit die Blöcke auch wissen, was ihre Aufgabe ist, geben wir ihnen einen Block
 :::bild{breite=4}
 ![Block Typ](img/var_blocktype.png)
 
-Damit wir dem Block auch mitteilen können welcher Typ er sein soll, müssen wir noch einen Variable "Nächster Blocktyp" **für alle Figuren sichtbar** anlegen.
+Damit wir dem Block auch mitteilen können welcher Typ er sein soll, müssen wir noch eine Variable "Nächster Blocktyp" **für alle Figuren sichtbar** anlegen.
 :::
 
 ### Erzeugen der Klone für das Spielfeld
 
 :::bild{breite=4}
-![Zeichne Hintergund](img/draw_background.png)
+![Zeichne Hintergrund](img/draw_background.png)
 
 Beim Spielstart müssen als Erstes einmal alle Blöcke angelegt werden, die gerade sichtbar sind. Damit das schnell geht, legen wir uns einen benutzerdefinierten Block "Zeichne Hintergrund" an, der **ohne Bildschirmaktualisierung** läuft.
 
 Damit wir die Blöcke auch aus dem sichtbaren Bereich verschieben können, wählen wir zum Positionieren immer das Kostüm "Huge Block". Außerdem machen wir unsere Vorlage unsichtbar.
 
-Danach stellen wir uns auf die linke untere Position für den ersten Block. Dort setzten wir auch gleich den Spezialblock für den Linken Rand (siehe oben).
+Danach stellen wir uns auf die linke untere Position für den ersten Block. Dort setzen wir auch gleich den Spezialblock für den Linken Rand (siehe oben).
 
 Danach gehen wir in einer Schleife Spalte für Spalte durch und benutzen die zuvor erstellte Funktion, um die Klone für die Blöcke anzulegen. Als Letztes legen wir noch den Spezialblock für den rechten Rand an. Da wir nach jeder Spalte um 32 Pixel nach rechts gerutscht sind, müssen wir das vorher bei der Rechts-Aussen-Spalte rückgängig machen.
 
@@ -212,7 +212,7 @@ Um festzulegen, wie weit sich der Hintergrund bewegt legen wir eine neue Variabl
 :::bild{breite=2}
 ![Variable Kostüm vorher](img/var_costume_backup.png)
 
-Zunächst schreiben wir die Behandlungsroutine für `Hintergrundbewegen`. Außerdem benötigen wir noch einen Variable `Kostüm Vorher` **nur für diese Figur**.
+Zunächst schreiben wir die Behandlungsroutine für `Hintergrundbewegen`. Außerdem benötigen wir noch eine Variable `Kostüm Vorher` **nur für diese Figur**.
 :::
 
 _Hintergrundinfo:_ Diese Behandlungsroutine wird auf jedem Klon separat ausgeführt - das heißt jeder Spielblock ist für sich selbst verantwortlich.
@@ -237,11 +237,11 @@ Eine Sonderbehandlung erhalten die beiden Randblöcke. Damit du das Skript ferti
 :::bild{breite=5}
 ![Überprüfe Randblock - Benutzerdefinierter Block](img/script_blk_background_borders.png)
 
-Zum Überprüfen des Randes bitte einen neuen _Benutzerdefinierten Block_ "`Überprüfe Randblock`" **ohne Bildschirmaktualisierung** erzeugen. Du kannst den Block dann gleich ins obere Skript `Hintegrundbewegen` einfügen.
+Zum Überprüfen des Randes bitte einen neuen _Benutzerdefinierten Block_ "`Überprüfe Randblock`" **ohne Bildschirmaktualisierung** erzeugen. Du kannst den Block dann gleich ins obere Skript `Hintergrundbewegen` einfügen.
 
-In dem Skript überprüfen wir die beiden unsichtbaren Randblöcke (Typ 1 und 2), ob sie bereits so weit verschoben wurden, dass sie wider um eine Spalte zurückspringen müssen, um noch am Rand zu sein. Sollte die Bewegung _nach außen_ sein (also z.B. der rechte Block springt nach rechts), erzeugen wir an der Zielposition eine neue Spalte mit Spielfeld-Blöcken. Dazu können wir wieder den Block `Zeichne Spalte` verwenden.
+In dem Skript überprüfen wir die beiden unsichtbaren Randblöcke (Typ 1 und 2), ob sie bereits so weit verschoben wurden, dass sie wieder um eine Spalte zurückspringen müssen, um noch am Rand zu sein. Sollte die Bewegung _nach außen_ sein (also z.B. der rechte Block springt nach rechts), erzeugen wir an der Zielposition eine neue Spalte mit Spielfeld-Blöcken. Dazu können wir wieder den Block `Zeichne Spalte` verwenden.
 
-Um `Nächster Blocktyp` brauchen wir uns keine Sorgen mehr zu machen, da dieser am Ende des Spielfeld-Erstellens bereit auf 10 (sichtbarer Block) gestellt wurde.
+Um `Nächster Blocktyp` brauchen wir uns keine Sorgen mehr zu machen, da dieser am Ende des Spielfeld-Erstellens bereits auf 10 (sichtbarer Block) gestellt wurde.
 :::
 
 ### Scrolling ausprobieren
@@ -255,14 +255,14 @@ Als Letztes tauschen wir noch die Endlosschleife `Spiel läuft` gegen eine Versi
 
 # Wir wollen springen: Die Spielfigur
 
-Da wir den Hintergrund bereits haben, setzten wir nun unseren Ninja auf die Spielfläche.
+Da wir den Hintergrund bereits haben, setzen wir nun unseren Ninja auf die Spielfläche.
 
 :::bild{breite=2}
 ![Variablen für Ninja](img/var_player_all.png)
 
-Der Ninja benötigt 3 Variablen, die wir später noch brauchen, also legen wir diese **nur für diese Figur** zuerst an:
+Der Ninja benötigt 4 Variablen, die wir später noch brauchen, also legen wir diese **nur für diese Figur** zuerst an:
 
-1. `Ninja Fallgeschwindigkeit` brauchen wir um im Spiel für Sprünge und Schwerkraft
+1. `Ninja Fallgeschwindigkeit` brauchen wir im Spiel für Sprünge und Schwerkraft
 1. `Ninja ist tot` zeigt an, ob der Ninja gestorben ist
 1. `Ninja springt` wird gesetzt um zu zeigen, dass der Ninja gerade springt
 1. `Ninja läuft` wird gesetzt um zu zeigen, dass der Ninja gerade läuft
@@ -284,9 +284,9 @@ Dazu gehört:
 ### Die Spielfigur bewegen
 
 :::bild{breite=4}
-![](img/script_blk_player_movestep.png)
+![Block gehe](img/script_blk_player_movestep.png)
 
-Damit wir unser Skript nicht zu groß werden, lagern wir die Funktion "Gehe" in einen benutzerdefinierten Block aus, den wir **ohne Bildschirmaktualisierung laufen lassen**.
+Damit unser Skript nicht zu groß wird, lagern wir die Funktion "Gehe" in einen benutzerdefinierten Block aus, den wir **ohne Bildschirmaktualisierung laufen lassen**.
 
 Immerhin ist nach rechts oder nach links gehen nahezu das Gleiche.
 
@@ -311,11 +311,11 @@ Am Anfang wird die Variable `Ninja läuft` überdies auf 0 gestellt. So bleibt s
 
 Damit der Ninja auch am Boden bleibt und springen kann, simulieren wir noch ein wenig Schwerkraft. Wie wir wissen, bewirkt die Schwerkraft eine Beschleunigung der Geschwindigkeit, mit der man fällt :).
 
-Natürlich nur, wenn wir nicht schon auf dem Boden stehen. Hier könne wir auch gleich überprüfen, ob wir eventuell auf Lava getreten sind. Das erledigt der benutzerdefinierte Block `Überprüfe ob Ninja lebt` für uns.
+Natürlich nur, wenn wir nicht schon auf dem Boden stehen. Hier können wir auch gleich überprüfen, ob wir eventuell auf Lava getreten sind. Das erledigt der benutzerdefinierte Block `Überprüfe ob Ninja lebt` für uns.
 
 Da dieser Block gleichzeitig auch für das Springen zuständig ist, müssen wir überprüfen, ob wir von unten oder von oben an einen Block gestoßen sind. Falls beim Springen mit dem Kopf angestoßen sind, setzen wir einfach die `Fallgeschwindigkeit` auf 0, sodass wir nicht mehr höher fliegen.
 
-Senn wir von Oben auf einen Block stoßen, setzen wir den Ninja genau über den Block.
+Wenn wir von oben auf einen Block stoßen, setzen wir den Ninja genau über den Block.
 :::
 
 :::bild{breite=6}
@@ -350,8 +350,8 @@ Bei den Diamanten legen wir alle Klone sofort an. So viele Klone werden wir hier
 :::bild{breite=4}
 ![](img/script_dia_init.png)
 
-Die Initialisierung ist relative einfach. Wir setzten allerdings die "X-Position" auf -500, damit dieses Element
-niemals Sichtbar wird. (1. Element)
+Die Initialisierung ist relativ einfach. Wir setzen allerdings die "X-Position" auf -500, damit dieses Element
+niemals sichtbar wird. (1. Element)
 :::
 ![](img/script_blk_dia_creatediamonds.png)
 ![](img/script_dia_new_clone.png)
@@ -359,7 +359,7 @@ niemals Sichtbar wird. (1. Element)
 :::bild{breite=4}
 ![](img/script_evt_dia_background_move.png)
 
-Wir brauchen nichts anders tun als ständig die Sichtbarkeit und Position berechnen.
+Wir müssen nichts anderes tun, als ständig die Sichtbarkeit und Position zu berechnen.
 :::
 ![](img/script_evt_dia_game_loop.png)
 
@@ -369,7 +369,7 @@ Schlangen werden (fast) gleich wie Diamanten behandelt.
 :::bild{breite=4}
 ![](img/script_snake_init.png)
 
-Auch hier setzten die "X-Position" auf -500, damit dieses Element niemals sichtbar wird. (1. Element)
+Auch hier setzen wir die "X-Position" auf -500, damit dieses Element niemals sichtbar wird. (1. Element)
 :::
 ![](img/script_blk_snake_create.png)
 ![](img/script_snake_new_clone.png)
@@ -377,7 +377,7 @@ Auch hier setzten die "X-Position" auf -500, damit dieses Element niemals sichtb
 :::bild{breite=4}
 ![](img/script_evt_snake_background_move.png)
 
-Wir brauchen nichts anders tun als ständig die Sichtbarkeit und Position berechnen.
+Wir müssen nichts anderes tun, als ständig die Sichtbarkeit und Position zu berechnen.
 :::
 :::bild{breite=4}
 ![](img/script_evt_snake_animate.png)
@@ -387,7 +387,7 @@ Eine kleine Animation für die Schlange bauen wir auch gleich ein.
 :::bild{breite=4}
 ![](img/script_evt_snake_loop.png)
 
-Wenn der Spieler berührt wird, senden wir die "Ninja gestorben" - Nachricht und er Ninja muss re-spawnen.
+Wenn der Spieler berührt wird, senden wir die "Ninja gestorben" - Nachricht und der Ninja muss re-spawnen.
 :::
 
 # Ende
