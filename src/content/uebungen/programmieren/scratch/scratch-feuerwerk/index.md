@@ -80,7 +80,7 @@ Das neue Signal legst du ganz einfach an wenn du den "Sende ... an alle" - Block
 
 Um die Rakete vorzubereiten werden wir zuerst sicherstellen, dass wir nicht irgendwelche Klon-Partikel als neue Raketen ansehen. Dazu ist die Überprüfung auf "ist Klon" notwendig.
 
-Für eine Explosion werden einige Partikel benötigt. Da Scratch leider nicht beliebig viele Objekte zulässt, werden wir uns mit 80 Partikeln je Rakete begnügen, die in zufällige Richtungen davonfliegen.
+Für eine Explosion werden einige Partikel benötigt. Da Scratch leider nicht beliebig viele Objekte zulässt, werden wir uns mit 50 Partikeln je Rakete begnügen, die in zufällige Richtungen davonfliegen.
 
 Nachdem alle Partikel erzeugt wurden erzeugen wir noch den Knall und dann lassen wir die Partikel auseinanderfliegen. Dazu legst du wieder ein neues Signal "Feuer" an.
 :::
