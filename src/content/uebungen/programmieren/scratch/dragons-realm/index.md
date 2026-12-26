@@ -39,7 +39,7 @@ Dragons Realm beinhaltet viele Grafiken. Du kannst die vorgefertigten Figuren mi
 :::bild
 ![SpriteUpload](img/sprite-upload.png)
 
-Nun können wir die Figuren in dein neues Projekt importieren. Lege dazu ein Scratch Projekt an. Bewege dann die Maus im Figuren-Panel über das "Figur wählen" Symbol. Klicke dort "Figur hochladen", und wähle "Dragon.sprite3" aus dem lokalen Dateisystemen aus. Wiederhole diesen Schritt für alle weiteren Figuren.
+Nun können wir die Figuren in dein neues Projekt importieren. Lege dazu ein Scratch Projekt an. Bewege dann die Maus im Figuren-Panel über das "Figur wählen" Symbol. Klicke dort "Figur hochladen", und wähle "Dragon.sprite3" aus dem lokalen Dateisystem aus. Wiederhole diesen Schritt für alle weiteren Figuren.
 :::
 
 ## Die Bühne
@@ -47,7 +47,7 @@ Nun können wir die Figuren in dein neues Projekt importieren. Lege dazu ein Scr
 :::bild{breite=3}
 ![StageCreate](img/stage-create.png)
 
-Die Bühne benötigen wir für den Startbildschirm und die Game-Over Anzeige, um die gesammelten Punkte und die verbleibenden Drachenleben darzustellen, und um die Hintergrundmusik abzuspielen. Klicke im Panel "Bühne" auf "Wähle ein Bühnenbild" / "Malen" oder "Bühnenbild hochladen", und erstelle zwei Bühnenbilder - eines namens "StartScreen", und eines namens "GameOver".
+Die Bühne benötigen wir für den Startbildschirm und die Game-Over Anzeige, um die gesammelten Punkte und die verbleibenden Drachenleben darzustellen, und um die Hintergrundmusik abzuspielen. Klicke im Panel "Bühne" auf "Hintergrund wählen" / "Malen" oder "Hintergrund hochladen", und erstelle zwei Bühnenbilder - eines namens "StartScreen", und eines namens "GameOver".
 :::
 
 Lade außerdem unter "Klänge" die Hintergrundmusik "Medieval.wav" hoch. Klicke dazu auf *Klänge* / *Klang wählen* / *Klang hochladen*.
@@ -64,17 +64,21 @@ Bitte achte genau darauf, dass du die richtige Auswahl zwischen *Für alle Figur
 |DeltaX|Dragon|
 |DeltaY|Dragon|
 |FirstSprite|Dragon|
-|FireBallDirX|Fireball|
+|FireballDirX|Fireball|
 |FireBallDirY|Fireball|
 |IsClone|Fireball|
 |IsClone|Tiles|
-|DeltaRandX|Tiles|
 |DeltaRandY|Tiles|
+|NextX|Tiles|
+|NextY|Tiles|
 |Frozen|Knight|
 |KnightX|Knight|
 |KnightY|Knight|
+|IsClone|Knight|
 |IsClone|Spear|
 |ShootSpearStepCount|Spear|
+|SpearDirX|Spear|
+|SpearDirY|Spear|
 |DirectionX|Für alle Figuren|
 |DirectionY|Für alle Figuren|
 |GameOver|Für alle Figuren|
@@ -99,6 +103,12 @@ Bitte achte genau darauf, dass du die richtige Auswahl zwischen *Für alle Figur
 Die Bühne sollte danach folgende Variable beinhalten (das sind jene die "Für alle Figuren" definiert wurden). Du kannst diese Variablen auch direkt in der Bühne anlegen:
 :::
 
+## Code der Bühne
+
+Die Bühne steuert den Ablauf. Beim Klick auf die grüne Flagge zeigt sie kurz den Startbildschirm und schickt danach die Nachricht *startgame* an alle. Erst dann legen die Figuren los. Außerdem spielt sie die Musik ab. Empfängt sie die Nachricht *gameover*, zeigt sie den Game-Over-Bildschirm und stoppt das Spiel.
+
+![Code der Bühne](img/stage-code.png)
+
 ## Code der Figur Dragon
 
 Wir wollen den Drachen steuern und Feuerbälle abfeuern.
@@ -120,7 +130,7 @@ Der Drache sollte sich jetzt eigentlich schon steuern lassen und mit den Flügel
 ![BackgroundCode](img/background-code.png)
 
 Die Figur *Background* enthält das Gras, über das der Drache fliegt.
-Dennoch ist das kein Bühnenbild, denn wir wollen, dass sich die Landschaft bewegt. Wir zeichnen daher die das Kostüm "Grass" mehrmals um ein paar Pixel versetzt, um einen Scrolling-Effekt zu erzielen und den gesamten Bildschirm damit auszufüllen.
+Dennoch ist das kein Bühnenbild, denn wir wollen, dass sich die Landschaft bewegt. Wir zeichnen daher das Kostüm "Grass" mehrmals um ein paar Pixel versetzt, um einen Scrolling-Effekt zu erzielen und den gesamten Bildschirm damit auszufüllen.
 :::
 
 ## Code der Figur Fireball
@@ -134,7 +144,7 @@ Im Hauptskript wird das passende Kostüm gewählt, danach bewegt sich der Feuerb
 ## Code der Figur Tiles
 
 Bäume und Felsen werden zu Spielstart an zufälliger Position angelegt.
-Dabei ist die Reihenfolge der Klone wichtig, damit weiter vorne liegende Objekt vor dahinterliegenden Objekten erscheinen und diese verdecken. Daher starten wir bei einer Y-Position von 180 und arbeiten uns bis -180 durch.
+Dabei ist die Reihenfolge der Klone wichtig, damit weiter vorne liegende Objekte vor dahinterliegenden Objekten erscheinen und diese verdecken. Daher starten wir bei einer Y-Position von 180 und arbeiten uns bis -180 durch.
 
 Ähnlich wie das Gras müssen auch Bäume und Felsen unter dem Drachen durchscrollen.
 
@@ -142,7 +152,10 @@ Dabei ist die Reihenfolge der Klone wichtig, damit weiter vorne liegende Objekt 
 
 ## Code der Figur Spear
 
-![TilesCode](img/spear-code.png)
+Der Speer funktioniert ähnlich wie der Feuerball. Wenn ein Ritter die Nachricht *shootspear* schickt, entsteht ein Klon des Speers und fliegt in einem Bogen los.
+Berührt er den Drachen, verliert dieser ein Leben. Sind alle Leben aufgebraucht, schickt der Speer die Nachricht *gameover*.
+
+![SpearCode](img/spear-code.png)
 
 ## Code der Figur Knight
 
