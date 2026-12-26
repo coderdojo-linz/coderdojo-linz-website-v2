@@ -11,7 +11,7 @@ aliases:
   - /trainingsanleitungen/scratch/scratch-space-shooter-2.html
 ---
 
-Hast du die <a href="/uebungsanleitungen/programmieren/scratch/space-shooter/">Space Shooter Scratch Übung</a> schon geschafft? Dann bist du genau richtig hier. Deine Aufgabe ist es, einen modifizierten Space Shooter zu bauen - diesmal aber ohne kompletter Anleitung.
+Hast du die <a href="/uebungsanleitungen/programmieren/scratch/space-shooter/">Space Shooter Scratch Übung</a> schon geschafft? Dann bist du genau richtig hier. Deine Aufgabe ist es, einen modifizierten Space Shooter zu bauen - diesmal aber ohne komplette Anleitung.
 
 Falls du Hilfe brauchst, kannst du dir Anregungen beim fertigen Spiel unter <a href="https://scratch.mit.edu/projects/236866631/" target="_blank">https://scratch.mit.edu/projects/236866631/</a> holen.
 
@@ -58,7 +58,7 @@ Wenn du nicht sicher bist, wie die Bewegung aussehen soll, probiere das Spiel un
 :::bild
 ![Schießen](img/06-spaceship-shooting.png)
 
-Wenn man auf die Leertaste drückt, soll das Raumschiff einen Schuss abgeben. Verwende den gelben Pfeil als "Laser-Impuls". Man kann durch mehrmaliges Drücken der Leertaste viele Schüsse kurz hintereinander abgeben. Das Bild oben zeigt, wie das dann aussieht.
+Wenn man auf die Leertaste drückt, soll das Raumschiff einen Schuss abgeben. Verwende den gelben Blitz als "Laser-Impuls". Man kann durch mehrmaliges Drücken der Leertaste viele Schüsse kurz hintereinander abgeben. Das Bild oben zeigt, wie das dann aussieht.
 :::
 
 ## Gegner tauchen auf
@@ -72,7 +72,7 @@ Die Gegner fliegen von rechts nach links ins Spielfeld.
 
 1. Der Gegner fliegt eine zufällige Entfernung nach links (maximal bis zur Mitte des Spielfelds). Danach dreht er um und fliegt wieder nach rechts zurück.
 
-1. Bevor der Gegener umdreht, gibt er einen Schuss mit dem roten Laser ab.
+1. Bevor der Gegner umdreht, gibt er einen Schuss mit dem roten Laser ab.
 
 1. Ist er zurück am rechten Rand, taucht der nächste Gegner auf.
 :::
@@ -98,7 +98,7 @@ Hier noch ein paar Ideen für Verbesserungen des Spiels:
 * Füge Klänge für das Abfeuern eines Laserstrahls und für das Treffen eines Gegners hinzu.
 * Gib bei Spielende *Game Over* aus.
 * Mach bei höheren Levels auch das Raumschiff schneller.
-* Lass die Gegner öfter schießen, nicht nur beim Umdrehen. Die Schießfrequenz könnte sich erhöhen je höher das erreichte Level wird.
+* Lass die Gegner öfter schießen, nicht nur beim Umdrehen. Die Schießfrequenz könnte sich erhöhen je höher das erreichte Level ist.
 
 ## Ausprobieren
 
@@ -109,6 +109,10 @@ Du kannst das fertige Projekt unter [https://scratch.mit.edu/projects/236866631/
 Ziel dieser Übung ist es, dass du selbst ohne Schritt-für-Schritt-Anleitung das Spiel zu programmieren versuchst. Das ist nicht einfach. Daher findest du hier die Lösung. Wenn du nicht weiter weißt, kannst du nachsehen. **Gib aber nicht zu schnell auf**. Das Tüfteln an der Lösung ist das Schöne am Programmieren. Das Gefühl, etwas selbst geschafft zu haben, ist super.
 
 **Bleib dran, du schaffst es!**
+
+### Bühne
+
+![Bühne Lösung: alle 30 Sekunden ein Level höher](img/12-level-solution.png)
 
 ### Raumschiff
 
