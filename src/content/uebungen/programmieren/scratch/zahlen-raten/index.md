@@ -1,6 +1,6 @@
 ---
 title: Zahlenraten
-description: In diesem Spiel musst du eine Zahl erraten, die sich der Computer ausgedacht hat. Schaffst du es in weniger als 9 Versuchen?
+description: In diesem Spiel musst du eine Zahl erraten, die sich der Computer ausgedacht hat. Schaffst du es in höchstens 9 Versuchen?
 level: 1
 weight: 3
 img: ./img/10-liste.PNG
@@ -18,7 +18,7 @@ aliases:
    ![Variable anlegen](img/01-variable.PNG)
 
    Wir Menschen merken uns Dinge im Gehirn. Wenn sich der Computer etwas merken soll, dann braucht er dafür Variablen. In unserem Spiel soll sich der Computer eine Zufallszahl ausdenken, sie uns aber nicht verraten.<br/>
-   Wir legen dafür unter "Daten" eine "Neue Variable" an und nennen sie "zufallszahl".
+   Wir legen dafür unter "Variablen" eine "Neue Variable" an und nennen sie "zufallszahl".
    :::
 
 2. :::bild
@@ -31,15 +31,15 @@ aliases:
 3. :::bild{breite=8}
    ![Variablen anzeigen](img/04-versuche-uebrig.PNG)
 
-   Im Punkt "Daten" siehst du alle angelegten Variablen, mit dem Kästchen daneben kannst du einstellen, ob die Variable auf der Bühne zu sehen sein soll. Wir wollen die Anzahl der möglichen Versuche sehen, die Zufallszahl soll natürlich nicht angezeigt werden.
+   Im Punkt "Variablen" siehst du alle angelegten Variablen, mit dem Kästchen daneben kannst du einstellen, ob die Variable auf der Bühne zu sehen sein soll. Wir wollen die Anzahl der möglichen Versuche sehen, die Zufallszahl soll natürlich nicht angezeigt werden.
    :::
 
 ## Zahlen raten und vergleichen
 4. :::bild{breite=8}
    ![Zahlen vergleichen](img/07-falls.PNG)
 
-   Jetzt wirds etwas komplizierter: wir möchten den Spieler um seinen Tipp fragen, dafür wählen wir aus dem Punkt "Fühlen" die Frage aus. An dieser Stelle wartet der Computer dann auf eine Eingabe - und speichert diese in einer... - Variable! Sie heißt "Antwort".<br/>
-   Daher können wir nach der Frage überprüfen, ob die Antwort korrekt war: falls die Antwort gleich unserer Zufallszahl ist, dann hat der Spieler die Zahl erraten!
+   Jetzt wird's etwas komplizierter: wir möchten den Spieler um seinen Tipp fragen, dafür wählen wir aus dem Punkt "Fühlen" die Frage aus. An dieser Stelle wartet der Computer dann auf eine Eingabe - und speichert diese in einer... - Variable! Sie heißt "Antwort".<br/>
+   Daher können wir nach der Frage überprüfen, ob die Antwort korrekt war: falls die Antwort gleich unserer Zufallszahl ist, dann hat der Spieler die Zahl erraten! In den Bildern fragt der Computer nach einer Zahl zwischen 0 und 100. Schreib besser *zwischen 1 und 100*, denn die 0 kommt nie vor.
    :::
 
 5. :::bild{breite=8}
@@ -59,7 +59,7 @@ aliases:
 7. :::bild{breite=8}
    ![Liste hinzufügen](img/10-liste.PNG)
 
-   Damit man sehen kann, welche Tipps bereits abgegeben wurden, fügen wir eine neue Liste zu unserem Programm hinzu. Listen findest du im Menüpunkt "Daten", sie funktionieren so ähnlich wie Variablen.<br/><br/>
+   Damit man sehen kann, welche Tipps bereits abgegeben wurden, fügen wir eine neue Liste zu unserem Programm hinzu. Listen findest du im Menüpunkt "Variablen", sie funktionieren so ähnlich wie Variablen.<br/><br/>
    Durch Anklicken der kleinen Box erscheint die Liste auch auf der Bühne.
    :::
 
@@ -70,9 +70,9 @@ aliases:
    :::
 
 ## Fertig!
-Los geht´s - wie viele Tipps benötigst du?
+Los geht's - wie viele Tipps benötigst du?
 
 ## Weitere Ideen
 * Im Moment bricht das Spiel noch nicht ab, wenn keine Versuche mehr übrig sind - schaffst du das?
-* Statt "größer" und "kleiner" könntest du auch versuchen, andere Angaben zu machen - zB "weit daneben", "nicht schlecht", "ganz knapp"!
+* Statt "größer" und "kleiner" könntest du auch versuchen, andere Angaben zu machen - z.B. "weit daneben", "nicht schlecht", "ganz knapp"!
 * Du könntest am Beginn fragen, wie groß der Zahlenraum sein soll!
