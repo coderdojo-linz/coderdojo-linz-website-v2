@@ -33,7 +33,7 @@ aliases:
    :::
 
 4. :::bild{breite=3}
-   ![Meteroit](img/04-meteorit.png)
+   ![Meteorit](img/04-meteorit.png)
 
    Und als letzte Figur brauchst du noch einen Meteoriten. Diesen kannst du dir selbst malen.
    :::
@@ -43,7 +43,7 @@ aliases:
 1. :::bild
    ![Daten](img/05-data.png)
 
-   Wir brauchen für den Space Shooter einige Daten: die Anzahl der Treffer, die Enstehungszeit von Meteoriten, deren Geschwindigkeit und einen Indikator, ob ein Meteroit getroffen wurde. **Achtung**: die Variable getroffen gilt nur für die Figur "Meteroit", alle anderen Variablen gelten für alle Figuren.
+   Wir brauchen für den Space Shooter einige Daten: die Anzahl der Treffer, die Entstehungszeit von Meteoriten, deren Geschwindigkeit und einen Indikator, ob ein Meteorit getroffen wurde. **Achtung**: die Variable getroffen gilt nur für die Figur "Meteorit", alle anderen Variablen gelten für alle Figuren.
    :::
 
 ## Skripte für das Raumschiff
@@ -54,31 +54,32 @@ Das Raumschiff hat drei Aufgaben:
 * Mit den Pfeiltasten kann es nach links und rechts bewegt werden.
 * Mit den Tasten a und d kann es nach links und rechts gedreht werden.
 
-![Skripte für das Raumschiff](img/06-spaceship.png)
-![](img/07-spaceship.png)
-![](img/08-spaceship.png)
+![Raumschiff: Start und Spielende](img/06-spaceship.png)
+![Raumschiff: mit den Pfeiltasten bewegen](img/07-spaceship.png)
+![Raumschiff: mit a und d drehen](img/08-spaceship.png)
 
 ## Skripte für den Laser
 
 Jedesmal wenn die Leertaste gedrückt wird, muss ein neuer Laserstrahl erzeugt und abgefeuert werden.
 
-![Skripte für den Laser](img/09-laser.png)
-![](img/10-laser.png)
+![Laser: bei der Leertaste einen Klon erzeugen](img/09-laser.png)
+![Laser: Flug bis zum Rand](img/10-laser.png)
 
 
 ## Skripte für den Meteoriten
 
-![Skripte für den Meteoriten](img/11-meteorit.png)
-![](img/12-meteorit.png)
-![](img/13-meteorit.png)
-![](img/14-meteorit.png)
-![](img/15-meteorit.png)
-![](img/16-meteorit.png)
+![Meteorit: laufend neue Klone erzeugen](img/11-meteorit.png)
+![Meteorit: von oben nach unten fallen](img/12-meteorit.png)
+![Meteorit: am unteren Rand löschen](img/13-meteorit.png)
+![Meteorit: vom Laser getroffen](img/14-meteorit.png)
+![Meteorit: alle 5 Sekunden schneller](img/15-meteorit.png)
+![Meteorit: alle 5 Sekunden mehr](img/16-meteorit.png)
 
 ## Weitere Ideen
 
-* Füge Klänge für das Treffen eines Meteoriten und das Zerstören des Raumschiffes hinzu.
-* Verwende Variablen um die Geschwindigkeit der Meteoriten und die Anzahl der erzeugten Meteoriten mit der Zeit zu erhöhen.
+* Gib dem Raumschiff drei Leben.
+* Lass große Meteoriten in zwei kleine zerspringen, wenn sie getroffen werden.
+* Merke dir den Highscore.
 
 ## Herunterladen
 
