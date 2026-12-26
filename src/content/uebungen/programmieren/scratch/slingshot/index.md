@@ -23,7 +23,7 @@ aliases:
 1. :::bild
    ![Bühnenbild anlegen](img/buehne.png)
 
-   Lege oder male ein Bühnenbild und die Figuren für die Steinschleuder, die Bananen, den Affen und das Gummiband an. Lege das Gummiband mit dem Pinsel an. Wir brauchen hier keine Figur auszuwählen, da wir das Gummiband später mit Hilfe eines Codeblockes zeichnen werden.
+   Wähle oder male ein Bühnenbild und die Figuren für die Steinschleuder, die Bananen, den Affen und das Gummiband an. Lege das Gummiband mit dem Pinsel an. Wir brauchen hier keine Figur auszuwählen, da wir das Gummiband später mit Hilfe eines Codeblockes zeichnen werden.
    :::
 
 ## Daten
@@ -37,7 +37,7 @@ aliases:
    |----|----|
    | *Geschwindigkeit* | gibt an, wie schnell die Banane abgeschossen wird und damit auch wie weit sie fliegt |
    | *MaxGeschwindigkeit* | sie gibt an, wie weit die Steinschleuder maximal geladen werden kann |
-   | *Winkel* | der Winkel, in dem die Banane geworfen wird, wird verwenden hier 45° |
+   | *Winkel* | der Winkel, in dem die Banane geworfen wird, wir verwenden hier 45° |
    | *bereit* | gibt an, ob die Steinschleuder gerade bereit für einen Wurf ist |
    | *t* | die vergangene Zeit während des Wurfs |
    | *x0* | die x-Position der Banane am Beginn des Wurfs |
@@ -48,10 +48,14 @@ aliases:
 
 ## Skripte für das Gummiband
 
+:::hinweis
+Die Malstift-Blöcke musst du erst dazuholen: Klicke ganz unten links auf *Erweiterung hinzufügen* und wähle *Malstift*.
+:::
+
 :::bild{breite=8}
 ![Spiel starten](img/code-gummi.png)
 
-Das Gummiband enthält unter Kostüme nur ein leeres Kostüm. Wenn die Steinschleuder geladen ist, malen wir mit dem Stift das Gummiband. Es muss vom linken Rand der Steinschleuder zur Bananen und zurück zum rechten Rand der Steinschleuder gespannt werden.
+Das Gummiband enthält unter Kostüme nur ein leeres Kostüm. Wenn die Steinschleuder geladen ist, malen wir mit dem Stift das Gummiband. Es muss vom linken Rand der Steinschleuder zur Banane und zurück zum rechten Rand der Steinschleuder gespannt werden.
 :::
   
 ## Skripte für die Banane
@@ -59,7 +63,7 @@ Das Gummiband enthält unter Kostüme nur ein leeres Kostüm. Wenn die Steinschl
 :::bild
 ![Code](img/code-banane-1.png)
 
-Die Banane wird beim Drücken der Leertaste in der Steinschleuder eingespannt. Je länger man drückt, desto weiter wird die Banane zurückgezogen. So fliegt sie dann weiter.
+Die Banane wird beim Drücken der Leertaste in der Steinschleuder eingespannt. Je länger man drückt, desto weiter wird die Banane zurückgezogen. So fliegt sie dann weiter. **Tipp:** Im Vergleich *Geschwindigkeit < 100* kannst du statt der Zahl 100 deine Variable *MaxGeschwindigkeit* einsetzen.
 :::
 
 ![Code](img/code-banane-2.png)
@@ -67,7 +71,7 @@ Die Banane wird beim Drücken der Leertaste in der Steinschleuder eingespannt. J
 :::bild{breite=9}
 ![Code](img/code-banane-3.png)
 
-Wenn man die Leertaste loslässt, wird die Banane abgefeuert. Hier kommt jetzt der wirklich spannenden Teil. Du musst die Flugbahn der Banane berechnen.
+Wenn man die Leertaste loslässt, wird die Banane abgefeuert. Hier kommt jetzt der wirklich spannende Teil. Du musst die Flugbahn der Banane berechnen.
 :::
 
 ## Weitere Ideen
