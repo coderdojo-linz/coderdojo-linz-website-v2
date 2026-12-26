@@ -30,15 +30,15 @@ Um deine Projekte in Scratch speichern und teilen zu können, brauchst du ein Ko
 1. :::bild{breite=8}
    ![Scratch Konto anlegen](img/scratcher-werden.png)
 
-   Klicke rechts oben *Scratcher werden* an.
+   Klicke rechts oben auf *Scratcher werden*. Es öffnet sich eine eigene Seite für die Anmeldung.
    :::
 
 2. :::bild{breite=8}
    ![Deine Daten eingeben](img/scratcher-werden-schritt-1.png)
 
-   Beantworte die Fragen über dich, die für das Anlegen des Scratch-Kontos notwendig sind. Sobald du eine Seite ganz ausgefüllt hast, klicke auf *Weiter*, um auf die nächste Seite zu kommen.
+   Denk dir zuerst einen Benutzernamen und ein Passwort aus und gib das Passwort zweimal ein. Verwende einen Benutzernamen, an dem andere dich nicht erkennen. Beantworte danach die Fragen, die für das Anlegen des Scratch-Kontos notwendig sind. Sobald du eine Seite ganz ausgefüllt hast, klicke auf *Weiter*, um auf die nächste Seite zu kommen.
 
-   Falls du dir bei manchen Fragen nicht sicher bist oder du noch keine Emailadresse hast, bitte deine Eltern oder einen CoderDojo-Mentor dir zu helfen. Hast du es bis auf Seite vier geschafft? Gratuliere, du bist jetzt ein Scratcher :-) Klicke auf *Gut - Los geht's*, um zu starten.
+   Falls du dir bei manchen Fragen nicht sicher bist oder du noch keine Emailadresse hast, bitte deine Eltern oder einen CoderDojo-Mentor dir zu helfen. Hast du alle Seiten geschafft? Gratuliere, du bist jetzt ein Scratcher :-)
    :::
 
 3. :::bild{breite=6}
