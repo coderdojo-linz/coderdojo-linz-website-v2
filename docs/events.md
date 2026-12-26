@@ -19,6 +19,8 @@
 - Several events on one day are normal. Never use the date as a key.
 - Anchors such as `/termine/#08.01.2027` and `/termine/#Elektronikbasteln` are in old chat messages and must keep working.
 
+- **Calendar files leave our control.** People share their calendars and copies are never updated, so join links and internal notes must not be in them. The times are wall time with the zone `Europe/Vienna`; do not convert them to UTC.
+
 ## Saving
 
 Two organizers can edit the same event. Forms send the `rev` they started with, and an old one is refused with a message that names the other person. A new kind of editable object needs the same.

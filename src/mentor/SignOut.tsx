@@ -6,7 +6,7 @@ export default function SignOut() {
     location.assign('/anmelden');
   }
   return (
-    <button type="button" className="min-h-11 px-2 text-brand-strong underline" onClick={signOut}>
+    <button type="button" className="min-h-12 w-full px-4 text-left font-medium hover:bg-surface-muted" onClick={signOut}>
       Abmelden
     </button>
   );

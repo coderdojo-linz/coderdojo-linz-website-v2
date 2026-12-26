@@ -10,14 +10,21 @@ test('a mentor answers with one tap', async ({ page, signIn, db }) => {
   await signIn('demo-mia');
   await page.goto('/mentoren-bereich');
   // The next event was already answered. Its buttons are visible without scrolling.
-  const cards = page.locator('main li.karte');
-  await expect(cards.first().getByRole('button', { name: 'Ich komme' })).toBeInViewport({ ratio: 1 });
-  await expect(cards.first().getByRole('button', { name: 'Ich komme' })).toHaveAttribute('aria-pressed', 'true');
+  const rows = page.locator('main li.group');
+  await expect(rows.first().getByRole('button', { name: 'Ich komme' })).toBeInViewport({ ratio: 1 });
+  await expect(rows.first().getByRole('button', { name: 'Ich komme' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('link', { name: 'Bearbeiten' })).toHaveCount(0);
+  const open = page.getByText(/^Bei \d+ Terminen fehlt noch deine Antwort\.$/);
+  const before = Number((await open.textContent())?.match(/\d+/)?.[0]);
 
-  const second = cards.nth(1);
+  const second = rows.nth(1);
+  await second.getByRole('button', { name: 'Ich komme' }).click();
+  await expect(second.getByRole('button', { name: '1 kommt' })).toBeVisible();
   await second.getByRole('button', { name: 'Vielleicht' }).click();
-  await expect(second.getByText('Gespeichert.')).toBeVisible();
+  await expect(second.getByRole('button', { name: 'Vielleicht' })).toHaveAttribute('aria-pressed', 'true');
+  // Changing an answer does not count twice.
+  await expect(open).toHaveText(`Bei ${before - 1} Terminen fehlt noch deine Antwort.`);
+  await second.getByRole('button', { name: 'Noch niemand' }).click();
   await expect(second).toContainText('Vielleicht (1): Du');
   await second.getByRole('button', { name: 'Kommentar hinzufügen' }).click();
   await second.getByLabel('Kommentar für die Organisation').fill('Ich komme später');
@@ -28,6 +35,23 @@ test('a mentor answers with one tap', async ({ page, signIn, db }) => {
   ]);
   await page.reload();
   await expect(second.getByRole('button', { name: 'Vielleicht' })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('every upcoming event has a calendar file, but only for people who are signed in', async ({ page, signIn, db }) => {
+  await signIn('demo-mia');
+  await page.goto('/mentoren-bereich');
+  const links = page.getByRole('link', { name: /^Kalender/ });
+  const { n } = db.prepare("SELECT count(*) AS n FROM events WHERE status = 'published'").get() as { n: number };
+  await expect(links).toHaveCount(n);
+  const path = (await links.first().getAttribute('href')) ?? '';
+  const file = await page.request.get(path);
+  expect(file.headers()['content-type']).toBe('text/calendar; charset=utf-8');
+  expect(await file.text()).toContain('SUMMARY:CoderDojo Linz: Online-CoderDojo\r\n');
+  expect((await page.request.get('/mentoren-bereich/kalender/demo-entwurf.ics')).status()).toBe(404);
+  await page.context().clearCookies();
+  const refused = await page.request.get(path, { maxRedirects: 0 });
+  expect(refused.status()).toBe(302);
+  expect(await refused.text()).not.toContain('VCALENDAR');
 });
 
 test('an organizer creates, publishes and cancels an event, and the public page follows', async ({ page, signIn }) => {
@@ -105,6 +129,7 @@ test('an organizer invites somebody, who sees the invitation page', async ({ pag
 test('signing out ends the session', async ({ page, signIn, db }) => {
   await signIn('demo-mia');
   await page.goto('/mentoren-bereich');
+  await page.getByRole('button', { name: 'Angemeldet als Mia Mentorin' }).click();
   await page.getByRole('button', { name: 'Abmelden' }).click();
   await expect(page).toHaveURL(/\/anmelden$/);
   expect(db.prepare('SELECT count(*) AS n FROM session').get()).toEqual({ n: 0 });

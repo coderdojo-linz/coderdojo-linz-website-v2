@@ -67,12 +67,18 @@ const asDate = (date: string) => new Date(`${date}T12:00:00Z`);
 const long = new Intl.DateTimeFormat('de-AT', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 const weekday = new Intl.DateTimeFormat('de-AT', { timeZone: 'UTC', weekday: 'short' });
 
+const month = new Intl.DateTimeFormat('de-AT', { timeZone: 'UTC', month: 'long', year: 'numeric' });
+
+/** Fr */
+export const formatWeekday = (date: string) => weekday.format(asDate(date)).replace('.', '');
+/** Jänner 2027 */
+export const formatMonth = (date: string) => month.format(asDate(date));
 /** Freitag, 8. Jänner 2027 */
 export const formatLong = (date: string) => long.format(asDate(date));
 /** 08.01.2027, also used in old links such as /termine/#08.01.2027 */
 export const formatDotted = (date: string) => date.split('-').reverse().join('.');
 /** Fr 08.01.2027 */
-export const formatShort = (date: string) => `${weekday.format(asDate(date)).replace('.', '')} ${formatDotted(date)}`;
+export const formatShort = (date: string) => `${formatWeekday(date)} ${formatDotted(date)}`;
 /** Moments such as "last saved" are stored in UTC and shown in Vienna time. */
 export const formatMoment = (iso: string) => {
   const { date, time } = viennaClock(new Date(iso));

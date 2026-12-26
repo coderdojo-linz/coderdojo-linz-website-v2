@@ -65,6 +65,9 @@ for (const path of MENTOR) {
     expect(response?.headers()['cache-control']).toBe('private, no-store');
     expect(response?.headers()['content-security-policy']).toContain("script-src 'self'");
     for (const details of await page.locator('details').all()) await details.evaluate((d) => d.setAttribute('open', ''));
+    await page.locator('main [aria-expanded=false]').evaluateAll((all) => {
+      for (const e of all) (e as HTMLElement).click();
+    });
     await check(page, foreignHosts);
     expect(problems, 'for example something the security policy blocks').toEqual([]);
   });
