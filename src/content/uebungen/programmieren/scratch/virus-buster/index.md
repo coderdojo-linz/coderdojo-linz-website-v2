@@ -35,8 +35,8 @@ herunterladen.
 Um dein Spiel auch optisch ansprechend zu gestalten ist ein passender Hintergrund sehr hilfreich. Such dir einfach ein Bühnenbild aus der Bibliothek aus.
 
 ## Variablen
-In unserem Spiel möchten wir 2 Variablen verwenden. Achte darauf, dass die Variablen mit einem Häckchen bei **"Für alle Figuren"**
-angelegt werden.
+In unserem Spiel möchten wir 2 Variablen verwenden. Achte darauf, dass bei den Variablen die Auswahl **"Für alle Figuren"**
+aktiv ist.
 
 :::bild
 ![Variablen für alle Figuren](img/variables.png)
@@ -69,7 +69,7 @@ Wir müssen noch einen kleinen Farbklecks an die Spitze der Spritze machen. Bitt
 :::
 
 ## Die Viren
-Unsere Viren sollen nach dem Freisetzen von rechts nach links über den Bildschirm fliegen. Wir müssen sie unschädlich machen, bevor sie den rechten Rand erreichen und weitere Menschen infizieren.
+Unsere Viren sollen nach dem Freisetzen von rechts nach links über den Bildschirm fliegen. Wir müssen sie unschädlich machen, bevor sie den linken Rand erreichen und weitere Menschen infizieren.
 
 :::bild
 ![Variablen initialisieren](img/variables_init.png)
@@ -107,7 +107,7 @@ Als Abschluss zerstören wir den Klon.
 :::bild
 ![Virus unschädlich machen](img/virus_script_3.png)
 
-Nun fehlt uns nur noch das eigentliche Impfen. Wir haben bei der Spritze die Nachricht *"impfen"* abgeschickt und wollen nun wissen, ob wir einen Virus erwischt haben oder nicht.
+Nun fehlt uns nur noch das eigentliche Impfen. Wir haben bei der Spritze die Nachricht *"impfen"* abgeschickt und wollen nun wissen, ob wir ein Virus erwischt haben oder nicht.
 
 Dabei wird uns unser Trefferpunkt (siehe Spritze) helfen. Bitte achte darauf, dass du genau die Farbe des Trefferpunktes beim "**Wird Farbe .. berührt**" Block einstellst. Du kannst dazu das Pipetten-Werkzeug verwenden.
 :::
@@ -117,7 +117,7 @@ Wie du sicher bereits bemerkt hast, haben wir Dinge importiert, die wir noch nic
 
 Bei den Hustentönen muss nicht jedesmal der gleiche Ton verwendet werden. Du kannst zufällig entweder *Cough1* oder *Cough2* abspielen.
 
-Ausserdem verwenden wir die Figur *"Vaccines"* noch nicht. Kannst du dein Skript so erweitern, dass nur 3 Spritzen verabreicht werden können bevor du z.B. 2 Sekunden warten musst?
+Außerdem verwenden wir die Figur *"Vaccines"* noch nicht. Kannst du dein Skript so erweitern, dass nur 3 Spritzen verabreicht werden können bevor du z.B. 2 Sekunden warten musst?
 
 ## Ausprobieren
 Wenn du das Spiel ausprobieren möchtest, kannst du es [hier herunterladen](assets/virus_buster_v1.sb3).
