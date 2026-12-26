@@ -42,7 +42,7 @@ Wir benötigen nur zwei Figuren namens „Selection“ und „Grid“. Selection
 :::bild
 ![Kostüme Selection](img/kostueme-selection.png)
 
-Für die Figur Selection benötigen wir sechs Kostüme für die sechs Kommandos, die man via Mausklick ausführen kann. Verwende dazu das Textwerkzeug, und schreibe die Namen der Kommandos wie oben angegeben in das Zeichenfeld. Setze den Drehpunkt der Kostüme jeweils in das linke untere Eck des Textbereichs. Wähle den Textbereich nicht zu groß, damit die Befehle nebeneinander Platz haben. Eine Höhe von etwa 20 Pixeln geht sich gut aus. Alternativ kannst du die Figur ohne Skripte auch hier herunterladen und in dein Projekt importieren:
+Für die Figur Selection benötigen wir sechs Kostüme für die sechs Kommandos, die man via Mausklick ausführen kann. Verwende dazu das Textwerkzeug, und schreibe die Namen der Kommandos wie oben angegeben in das Zeichenfeld. Schiebe jeden Text so, dass seine linke untere Ecke auf dem kleinen Kreuz in der Mitte der Malfläche liegt. Wähle den Textbereich nicht zu groß, damit die Befehle nebeneinander Platz haben. Eine Höhe von etwa 20 Pixeln geht sich gut aus. Alternativ kannst du die Figur ohne Skripte auch hier herunterladen und in dein Projekt importieren:
 
 [Selection.sprite2](Selection.sprite2)
 :::
@@ -55,6 +55,10 @@ Die Skripte von Selection sind relativ einfach. Sie dienen dazu die Menükommand
 
 ## Die Figur Grid
 
+:::hinweis
+Die Malstift-Blöcke musst du erst dazuholen: Klicke ganz unten links auf *Erweiterung hinzufügen* und wähle *Malstift*.
+:::
+
 :::bild{breite=4}
 ![Daten Grid](img/daten-grid.png)
 
@@ -65,7 +69,7 @@ Nun können wir die Variablen anlegen. Bitte erstelle alle Variablen für „Nur
 Jetzt müssen wir das Grid noch programmieren. Wir beginnen mit Funktionsblöcken, die wir später im Hauptprogramm benötigen werden.
 
 :::bild
-![Neue Funktion anelgen](img/neue-funktion.png)
+![Neue Funktion anlegen](img/neue-funktion.png)
 
 InsertPattern dient dem Einfügen von Mustern in das Grid. Wichtig: Selektiere bei allen Blöcken „Ohne Bildschirmaktualisierung laufen lassen“, sonst ist das Programm zu langsam.
 :::
@@ -78,11 +82,11 @@ In CalcNextGeneration wird die nächste Generation von Zellen berechnet:
 Paint dient dem Zeichnen des Grids mit dem Malstift. In InitGrid wird das Grid leer befüllt:
 ![Funktionen Paint und InitGrid](img/funktion-paint-and-init-grid.png)
 
-Nun folgt das Hauptprogramm, das zuerst alle Variablen initialisiert, und dann in einer Hauptschleife die Neuberechnung und das Zeichnen des Grids aufruft. Außerdem wird abgefragt, ob neue Muster einzufügen sind.
+Nun folgt das Hauptprogramm, das zuerst alle Variablen initialisiert, und dann in einer Hauptschleife die Neuberechnung und das Zeichnen des Grids aufruft. Außerdem wird abgefragt, ob neue Muster einzufügen sind. Die kurze Pause vor *InitGrid* ist wichtig: In dieser Zeit bekommen *GliderGun* und *Pulsar* ihre Werte (siehe übernächstes Bild). Sonst bleibt das Feld beim ersten Start leer.
 
 ![Skripte Grid](img/skripte-grid-1.png)
 
-Zuguterletzt benötigen wir noch einige Funktionen zur Nachrichtenbehandlung:
+Zu guter Letzt benötigen wir noch einige Funktionen zur Nachrichtenbehandlung:
 
 ![Skripte Grid](img/skripte-grid-2.png)
 
@@ -118,6 +122,14 @@ Pulsar:
 0000000000000
 0011100011100
 ```
+
+## Das Skript der Bühne
+
+:::bild{breite=4}
+![Skript der Bühne](img/skript-buehne.png)
+
+Damit man mit der Maus Muster einfügen kann, muss das Grid erfahren, dass jemand ins Feld geklickt hat. Das meldet die Bühne. Wähle rechts unten die Bühne aus und lege dort dieses Skript an.
+:::
 
 ## Ausprobieren
 
