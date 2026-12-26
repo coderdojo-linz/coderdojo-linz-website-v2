@@ -17,7 +17,7 @@ aliases:
 1. :::bild
    ![Bühnenbild und Figuren anlegen](img/background.png)
 
-   Als erstes legst du fest, wie dein Spielfeld aussehen soll. Wir brauchen die Bühne, hier der Strand, einen Ball, einen Schläger und einen Bereich, der markiert, wo der Ball im *Out* ist. Wenn du ein neues Projekt startest, siehst du eine weiße Bühne mit Scratchy, der Katze. Wähle als erstes rechts unten ein Bühnenbild aus.
+   Als erstes legst du fest, wie dein Spielfeld aussehen soll. Wir brauchen die Bühne, hier der Strand, einen Ball, einen Schläger und einen Bereich, der markiert, wo der Ball im *Out* ist. Wenn du ein neues Projekt startest, siehst du eine weiße Bühne mit Scratchy, der Katze. Klicke als erstes rechts unten auf *Hintergrund wählen* und suche dir einen Hintergrund aus.
    :::
 
 ![Bühnenbild und Figuren anlegen](img/bühne-wählen.png)
@@ -31,7 +31,7 @@ aliases:
 3. :::bild
    ![Figur hinzufügen](img/neue-figur.png)
 
-   Jetzt brauchen wir einen Ball und einen Schläger. Links neben dem Bühnenbild findest du einen Menüpunkt, mit dem du neue Figuren hinzufügen kannst. Bei Thema *Sport* findest du verschiedene Bälle. Wähle einen davon aus.
+   Jetzt brauchen wir einen Ball und einen Schläger. Rechts unten findest du den Knopf *Figur wählen*, mit dem du neue Figuren hinzufügen kannst. Bei Thema *Sport* findest du verschiedene Bälle. Wähle einen davon aus.
    :::
 
 4. :::bild
@@ -43,7 +43,7 @@ aliases:
 5. :::bild
    ![Schläger zeichnen](img/how-to-draw.png)
 
-   Male ein einfaches Rechteck, dass den Ball daran hindern wird, am Boden aufzuschlagen. Du brauchst dazu das Werkzeug um Rechtecke zu malen. Wenn du das Rechteck gemalt hast, wähle noch eine schöne Füllfarbe aus. Danach kannst du es im rechten Bereich auf der Bühne verschieben. Verschiebe es in den unteren Bereich der Bühne, aber nicht ganz nach unten. Hier brauchen wir noch ein wenig Platz für den Bereich, indem der Ball im *Out* ist.
+   Male ein einfaches Rechteck, das den Ball daran hindern wird, am Boden aufzuschlagen. Du brauchst dazu das Werkzeug um Rechtecke zu malen. Wenn du das Rechteck gemalt hast, wähle noch eine schöne Füllfarbe aus. Danach kannst du es im rechten Bereich auf der Bühne verschieben. Verschiebe es in den unteren Bereich der Bühne, aber nicht ganz nach unten. Hier brauchen wir noch ein wenig Platz für den Bereich, in dem der Ball im *Out* ist.
    :::
 
 6. :::bild
@@ -55,7 +55,7 @@ aliases:
 7. :::bild
    ![Figuren benennen](img/name.png)
 
-   Damit du später die Figuren leichter verwenden kannst, gib ihnen Namen wie *Schläger* und *Out* anstelle von *Sprite 1* und *Sprite 2*. Du kannst den Namen unter der Bühne neben dem Wort Figur im Namensfeld ändern.
+   Damit du später die Figuren leichter verwenden kannst, gib ihnen Namen wie *Schlaeger* und *Out* anstelle von *Sprite 1* und *Sprite 2*. Du kannst den Namen unter der Bühne neben dem Wort Figur im Namensfeld ändern.
    :::
 
 ## Schläger nach links und rechts bewegen
@@ -63,15 +63,17 @@ aliases:
 1. :::bild
    ![Schläger bewegen](img/schläger-code-1.png)
 
-   Damit du den Ball in der Luft halten kannst, musst du den Schläger nach links und rechts bewegen können. Verwende dazu das Ereignis *Wenn Taste ... gedrückt*. Du kannst einmal *Pfeil nach links* und einmal *Pfeil nach rechts* auswählen. Wird der *Pfeil nach links* gedrückt, setze die Richtung auf -90 Grad. Das bedeutet der Schläger bewegt sich nach links. Dann bewege ihn 15 Schritte. Für den *Pfeil nach rechts* setze die Richtung stattdessen auf 90 Grad. Damit der Schläger nicht am linken oder rechten Rand verschwindet, kannst du prüfen, ob die *x-Position* des Schlägers noch nicht zu klein oder groß ist, bevor du den Schläger bewegst. Wenn du jetzt die Pfeiltasten nach links oder rechts drückt, bewegt sich der Schläger. Beim Start des Spiels soll der Schläger in der Mitte sein. Verwende dafür den Block *Wenn Fahne angeklickt* und setze die x-Position des Schlägers auf 0.
+   Damit du den Ball in der Luft halten kannst, musst du den Schläger nach links und rechts bewegen können. Verwende dazu das Ereignis *Wenn Taste ... gedrückt*. Du kannst einmal *Pfeil nach links* und einmal *Pfeil nach rechts* auswählen. Wird der *Pfeil nach links* gedrückt, setze die Richtung auf -90 Grad. Das bedeutet der Schläger bewegt sich nach links. Dann bewege ihn 15 Schritte. Für den *Pfeil nach rechts* setze die Richtung stattdessen auf 90 Grad. Damit der Schläger nicht am linken oder rechten Rand verschwindet, kannst du prüfen, ob die *x-Position* des Schlägers noch nicht zu klein oder groß ist, bevor du den Schläger bewegst. Wenn du jetzt die Pfeiltasten nach links oder rechts drückst, bewegt sich der Schläger. Beim Start des Spiels soll der Schläger in der Mitte sein. Verwende dafür den Block *Wenn Fahne angeklickt* und setze die x-Position des Schlägers auf 0.
    :::
 
 ## Ball herumhüpfen lassen
 
+Lege zuerst unter *Variablen* zwei neue Variablen an, die für alle Figuren gelten: *Tempo* bestimmt, wie schnell der Ball fliegt. *Treffer* zählt, wie oft du den Ball erwischt hast.
+
 1. :::bild{breite=4}
    ![Ball bewegen](img/ball-code-1.png)
 
-   Als nächstes kannst du den Ball bewegen. Wenn das Spiel gestartet wird, soll der Ball in die Mitte des Spielfelds gesetzt werden. Dazu setzt du die x- und y-Position auf 0. Setze außerdem die Richtung auf 0 - das heißt der Ball bewegt sich nach oben. Dann kannst du die Bewegung starten. Wiederhole dazu drei Blöcke: *gehe 10er-Schritt*, *pralle vom Rand ab* - damit wechselt der Ball die Richtung, wenn er den Rand erreicht und *warte 0.05 Sek.* - damit bestimmst du die Gewschwindigkeit des Balls.Wenn du diesen Block ausführst, pendelt der Ball zwischen dem oberen und unteren Rand der Bühne. Den Schläger ignoriert er aber noch.
+   Als nächstes kannst du den Ball bewegen. Wenn das Spiel gestartet wird, soll der Ball in die Mitte des Spielfelds gesetzt werden. Dazu setzt du die x- und y-Position auf 0. Setze außerdem die Richtung auf 0 - das heißt der Ball bewegt sich nach oben. Dann kannst du die Bewegung starten. Wiederhole dazu drei Blöcke: *gehe Tempo er Schritt* (ziehe dafür die Variable *Tempo* in das weiße Feld), *pralle vom Rand ab* - damit wechselt der Ball die Richtung, wenn er den Rand erreicht und *warte 0.05 Sek.* - damit bewegt er sich nicht zu schnell. Damit sich schon jetzt etwas bewegt, hole dir unter *Variablen* den Block *setze Tempo auf*, trage 10 ein und klicke ihn einmal an. Wenn du dann das Skript startest, pendelt der Ball zwischen dem oberen und unteren Rand der Bühne. Den Schläger ignoriert er aber noch.
    :::
 
 2. :::bild
@@ -83,7 +85,7 @@ aliases:
 3. :::bild
    ![Ball startcode](img/ball-code-4.png)
 
-   Damit sich der Ball auch bewegt, muss er natürlich auch eine Geschwindigkeit haben. Die Geschwindigkeit erhöhen wir alle 5 sekunden ein wenig, damit das Spiel interessanter wird.
+   Damit sich der Ball auch bewegt, muss er natürlich auch eine Geschwindigkeit haben. Die Geschwindigkeit erhöhen wir alle 5 Sekunden ein wenig, damit das Spiel interessanter wird.
    :::
 
 4. :::bild
@@ -96,7 +98,6 @@ aliases:
 
 ## Weitere Ideen
 
-* Lass den Ball nicht fix 10 Schritte gehen, sondern erhöhe die Anzahl der Schritte mit der Zeit, so dass das Spiel immer schwieriger wird.
 * Steuere den Schläger mit der Maus statt mit der Tastatur.
 * Bringe nach einiger Zeit einen weiteren Ball ins Spiel.
 
