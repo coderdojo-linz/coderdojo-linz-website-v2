@@ -47,7 +47,7 @@ aliases:
 Die Malstift-Blöcke musst du erst dazuholen: Klicke ganz unten links auf *Erweiterung hinzufügen* und wähle *Malstift*.
 :::
 
-1. :::bild{breite=4}
+1. :::bild{breite=6}
    ![Scratchy malt](img/scratchy-malt.png)
 
    Scratchy kann den Weg, den sie läuft, auch aufmalen. Verwende dazu die grünen Blöcke im Bereich *Malstift*. Schalte den Stift ein, bevor sie losläuft, wähle eine Farbe und schalte den Stift wieder aus, wenn sie angekommen ist. Wenn du dann den ganzen Block anklickst, malt Scratchy ein Quadrat.
