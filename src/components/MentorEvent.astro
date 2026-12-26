@@ -1,11 +1,14 @@
 ---
-// One event in the list of the mentor area. Date, time, place and the answer buttons come first, for small screens.
+// One row in the list of the mentor area. On phones: date, place and the answer buttons, and below who comes and the
+// calendar file. On computers everything is in one line. Details open below.
+import CalendarPlus from '@lucide/astro/icons/calendar-plus';
+import Pencil from '@lucide/astro/icons/pencil';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Answer as AnswerRow, EventView } from '../lib/events';
 import { renderMarkdown } from '../lib/markdown';
 import type { Person } from '../lib/schema';
-import { formatShort, isAnswerOpen } from '../lib/time';
+import { formatLong, formatShort, formatWeekday, isAnswerOpen } from '../lib/time';
 import Answer from '../mentor/Answer';
 import Insel from './Insel.astro';
 
@@ -13,54 +16,75 @@ interface Props {
   event: EventView;
   answers: AnswerRow[];
   person: Person;
+  /** Events of the past need no calendar entry. */
+  past: boolean;
 }
-const { event, answers, person } = Astro.props;
+const { event, answers, person, past } = Astro.props;
 const organizer = person.role === 'organizer';
+const published = event.status === 'published';
 const answerProps = {
   eventId: event.id,
   me: { id: person.id, name: person.displayName },
   answers: answers.map(({ personId, name, fullName, status, comment }) => ({ personId, name: fullName ?? name, status, comment })),
-  open: event.status === 'published' && isAnswerOpen(event, event.workshops),
+  open: published && isAnswerOpen(event, event.workshops),
+  foldable: published,
 };
-const showAnswers = event.status !== 'draft';
+const place = event.isOnline ? 'Online' : (event.location?.name ?? 'Ort noch offen');
+const workshops = event.workshops.length > 0 && `${event.workshops.length}\u00a0${event.workshops.length === 1 ? 'Workshop' : 'Workshops'}`;
+const times = event.times && `${event.times.start} – ${event.times.end}`;
+const more = [event.title && place, event.location?.detail, workshops].filter(Boolean).join(', ');
+const hasDetails = organizer || event.workshops.length > 0 || event.internalNote;
 ---
 
-<li class="karte p-4">
-  <div class="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
-    <h2 class="m-0 text-left text-lg! font-semibold after:hidden!">
-      {formatShort(event.eventDate)}{event.times && `, ${event.times.start} – ${event.times.end}`}
-    </h2>
-    <span class="flex gap-2">
-      {event.status === 'draft' && <span class="marke bg-ink-soft">Entwurf</span>}
-      {event.status === 'cancelled' && <span class="marke bg-danger">Abgesagt</span>}
-    </span>
-  </div>
-  <p class="m-0">
-    {event.isOnline ? 'Online' : event.location ? [event.location.name, event.location.detail].filter(Boolean).join(', ') : 'Ort noch offen'}{event.title && ` · ${event.title}`}
+<li
+  class:list={[
+    'group grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-x-2.5 border-b border-line px-4 py-2.5 sm:gap-x-4 lg:grid-cols-[3rem_minmax(0,1fr)_9rem_auto_20.125rem] lg:gap-x-5',
+    !published && 'bg-surface-muted',
+  ]}
+>
+  <p aria-hidden="true" class:list={['m-0 self-start text-center text-sm leading-tight', !published && 'text-ink-soft']}>
+    {formatWeekday(event.eventDate)}
+    <span class:list={['block text-[1.75rem] leading-none font-bold tracking-normal', event.status === 'cancelled' && 'line-through']}>{Number(event.eventDate.slice(8))}</span>
   </p>
-  {event.cancelReason && <p class="mt-2 mb-0">Grund: {event.cancelReason}</p>}
-  {showAnswers && <Insel name="Answer" data={answerProps}><Fragment set:html={renderToStaticMarkup(createElement(Answer, answerProps))} /></Insel>}
-  {event.internalNote && <div class="text mt-3 border-l-4 border-brand pl-3" set:html={`<p class="mb-0 text-sm font-semibold">Interne Notiz</p>${renderMarkdown(event.internalNote)}`} />}
+  <div class:list={['leading-snug', !published && 'self-start']}>
+    <h3 class="m-0 text-base! font-semibold"><span class="sr-only">{formatLong(event.eventDate)}: </span>{event.title ?? place}</h3>
+    <p class="m-0 text-[0.95rem] text-ink-soft">{times ?? 'Uhrzeit offen'}{more && <span class="block lg:inline"><span class="max-lg:hidden">, </span>{more}</span>}</p>
+  </div>
+  {!published && <span class:list={['marke col-start-3 row-start-1 self-start lg:col-start-5 lg:justify-self-end', event.status === 'draft' ? 'bg-ink-soft' : 'bg-danger']}>{event.status === 'draft' ? 'Entwurf' : 'Abgesagt'}</span>}
+  {event.cancelReason && <p class="col-span-2 col-start-2 mt-1 mb-0">Grund: {event.cancelReason}</p>}
+  {event.status !== 'draft' && <Insel class="contents" name="Answer" data={answerProps}><Fragment set:html={renderToStaticMarkup(createElement(Answer, answerProps))} /></Insel>}
   {
-    event.workshops.length > 0 && (
-      <details class="mt-1">
-        <summary class="min-h-11 py-2.5 font-medium">
-          {event.workshops.length} {event.workshops.length === 1 ? 'Workshop' : 'Workshops'}
-        </summary>
-        <ul class="space-y-3 pb-2">
-          {event.workshops.map((w) => (
-            <li>
-              <strong>{w.title}</strong>
-              {w.cancelled && ' (entfällt)'}
-              <br />
-              {w.startTime} – {w.endTime}
-              {w.mentors.length > 0 && `, mit ${w.mentors.map((m) => m.name).join(', ')}`}
-              {w.mode === 'online' && (w.joinUrl ? <a href={w.joinUrl} target="_blank" rel="noopener noreferrer" class="flex min-h-11 items-center">Am Workshop teilnehmen</a> : <span class="block font-medium text-danger">Teilnahmelink fehlt noch</span>)}
-            </li>
-          ))}
-        </ul>
-      </details>
+    published && !past && (
+      <a href={`/mentoren-bereich/kalender/${event.id}.ics`} class="col-start-3 row-start-2 flex min-h-11 items-center gap-1.5 justify-self-end text-[0.95rem] lg:col-start-4 lg:row-start-1">
+        <CalendarPlus size={18} class="shrink-0" aria-hidden="true" />
+        <span>Kalender<span class="sr-only">: {formatShort(event.eventDate)}</span></span>
+      </a>
     )
   }
-  {organizer && <p class="mt-2 mb-0"><a class="inline-flex min-h-11 items-center" href={`/mentoren-bereich/termine/${event.id}`}>Bearbeiten<span class="sr-only">: {formatShort(event.eventDate)}</span></a></p>}
+  {
+    hasDetails && (
+      <div class:list={['col-span-2 col-start-2 lg:col-span-4 lg:col-start-2', published && 'hidden group-has-aria-expanded:block']}>
+        {event.internalNote && <div class="text mt-2 border-l-4 border-brand pl-3" set:html={`<p class="mb-0 text-sm font-semibold">Interne Notiz</p>${renderMarkdown(event.internalNote)}`} />}
+        {event.workshops.length > 0 && (
+          <ul class="mt-2 space-y-3">
+            {event.workshops.map((w) => (
+              <li>
+                <strong>{w.title}</strong>
+                {w.cancelled && ' (entfällt)'}
+                <br />
+                {`${w.startTime} – ${w.endTime}${w.mentors.length > 0 ? `, mit ${w.mentors.map((m) => m.name).join(', ')}` : ''}`}
+                {w.mode === 'online' && (w.joinUrl ? <a href={w.joinUrl} target="_blank" rel="noopener noreferrer" class="flex min-h-11 items-center">Am Workshop teilnehmen</a> : <span class="block font-medium text-danger">Teilnahmelink fehlt noch</span>)}
+              </li>
+            ))}
+          </ul>
+        )}
+        {organizer && (
+          <a class="inline-flex min-h-11 items-center gap-1.5 underline" href={`/mentoren-bereich/termine/${event.id}`}>
+            <Pencil size={16} aria-hidden="true" />
+            <span>Bearbeiten<span class="sr-only">: {formatShort(event.eventDate)}</span></span>
+          </a>
+        )}
+      </div>
+    )
+  }
 </li>

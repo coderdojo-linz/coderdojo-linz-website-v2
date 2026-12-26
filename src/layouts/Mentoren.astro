@@ -2,6 +2,7 @@
 // Frame of the mentor area. It has its own address later, where the files of the public site do not exist. So the logo
 // comes from src/assets, and links to the public site are complete addresses.
 import '../styles/global.css';
+import ChevronDown from '@lucide/astro/icons/chevron-down';
 import favicon from '../assets/favicon.ico?url';
 import logo from '../assets/logo-linz.png';
 import Insel from '../components/Insel.astro';
@@ -12,9 +13,14 @@ interface Props {
   title: string;
   /** Pages before the sign-in have no menu. */
   menu?: boolean;
+  /** Lists use the whole width on a computer, forms and text do not. */
+  wide?: boolean;
 }
-const { title, menu = true } = Astro.props;
+const { title, menu = true, wide = false } = Astro.props;
 const person = menu ? Astro.locals.person : undefined;
+const name = person && (person.fullName ?? person.displayName);
+// The same width on every page with a menu, so that nothing jumps when you change the page.
+const width = person ? 'max-w-[66rem]' : 'max-w-3xl';
 const path = Astro.url.pathname.replace(/\/$/, '');
 const links = [
   { href: '/mentoren-bereich', label: 'Termine', current: path === '/mentoren-bereich' || path.startsWith('/mentoren-bereich/termine') },
@@ -40,13 +46,34 @@ const links = [
   <body>
     <a href="#inhalt" class="sr-only focus:not-sr-only focus:fixed focus:top-1 focus:left-1 focus:z-50 focus:bg-white focus:p-3">Zum Inhalt springen</a>
     <header class="border-b border-line shadow-card">
-      <div class="container-page flex max-w-3xl items-center justify-between">
-        <a href={person ? '/mentoren-bereich' : PUBLIC_URL} class="flex h-12 items-center"><img src={logo.src} alt="CoderDojo Linz" width="126" height="24" class="h-6 w-auto" /></a>
-        {person && <Insel name="SignOut" data={{}} />}
+      <div class:list={['container-page flex items-center justify-between gap-2', width]}>
+        <a href={person ? '/mentoren-bereich' : PUBLIC_URL} class="flex h-14 shrink-0 items-center"><img src={logo.src} alt="CoderDojo Linz" width="126" height="24" class="h-6 w-auto" /></a>
+        {
+          person && (
+            <button type="button" popovertarget="konto" class="flex min-h-11 min-w-0 items-center gap-1.5 text-[0.95rem] font-semibold tracking-normal sm:gap-2">
+              <span aria-hidden="true" class="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-dark text-sm text-white">{[...person.displayName].slice(0, 2).join('')}</span>
+              <span class="truncate"><span class="sr-only">Angemeldet als </span>{name}</span>
+              <ChevronDown size={16} class="shrink-0" aria-hidden="true" />
+            </button>
+          )
+        }
       </div>
+      {/* A popover opens, closes and handles Escape without JavaScript, like the menu of the public site. */}
       {
         person && (
-          <nav aria-label="Mentorenbereich" class="container-page max-w-3xl">
+          <div id="konto" popover class="absolute inset-auto top-14 right-[max(1rem,calc((100%-66rem)/2+1.5rem))] m-0 w-[calc(100%-2rem)] max-w-80 rounded-card border border-line bg-white text-ink shadow-card">
+            <p class="m-0 px-4 py-3 leading-snug"><span class="text-sm text-ink-soft">Angemeldet als</span><br /><strong class="text-lg">{name}</strong></p>
+            <details class="border-t border-line px-4">
+              <summary class="min-h-12 py-3 font-medium">Öffentlicher Name: {person.displayName}</summary>
+              <Insel name="MyName" data={{ displayName: person.displayName }} />
+            </details>
+            <Insel class="border-t border-line" name="SignOut" data={{}} />
+          </div>
+        )
+      }
+      {
+        person && (
+          <nav aria-label="Mentorenbereich" class:list={['container-page', width]}>
             <ul class="-mx-2 flex">
               {links.map(({ href, label, current }) => (
                 <li>
@@ -64,9 +91,9 @@ const links = [
       }
     </header>
     <Vorschau />
-    <main id="inhalt" class="container-page max-w-3xl grow py-5 sm:py-8">
+    <main id="inhalt" class:list={['container-page grow py-5 sm:py-8', width]}>
       <noscript><p class="border-l-8 border-danger bg-surface-muted px-4 py-3">Zum Antworten und Bearbeiten braucht der Mentorenbereich JavaScript.</p></noscript>
-      <slot />
+      <div class:list={[!wide && 'max-w-3xl']}><slot /></div>
     </main>
     <script>
       import '../mentor/main';

@@ -13,6 +13,7 @@ export const islands = {
   SignIn: () => import('./SignIn'),
   Invitation: () => import('./Invitation'),
   SignOut: () => import('./SignOut'),
+  OpenAnswers: () => import('./OpenAnswers'),
 };
 
 type Module<Name extends keyof typeof islands> = Awaited<ReturnType<(typeof islands)[Name]>>;
