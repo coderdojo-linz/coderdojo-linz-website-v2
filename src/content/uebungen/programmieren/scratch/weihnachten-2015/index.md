@@ -45,7 +45,7 @@ Zeit für einen ersten Versuch: starte das Spiel - die Winterlandschaft sollte s
 :::bild{breite=8}
 ![Script für Häuser](img/haus-script.PNG)
 
-Als nächstes kümmern wir uns um die Häuser. Erstelle eine neue Figur mit mehreren Kostümen, die Bilder dafür kannst du aus der Vorlage nehmen. Diese Figur werden wir nicht anzeigen, aber wir werden regelmäßig Klone erstellen, die dann so wie der Hintergrund von rechts nach links durchs Bild wandern. Verschwindet ein Haus am linken Rand zu früh, nimm im Skript statt -260 eine kleinere Zahl. Für die Häuser in Originalgröße passt -335.
+Als nächstes kümmern wir uns um die Häuser. Erstelle eine neue Figur mit mehreren Kostümen, die Bilder dafür kannst du aus der Vorlage nehmen. Diese Figur werden wir nicht anzeigen, aber wir werden regelmäßig Klone erstellen, die dann so wie der Hintergrund von rechts nach links durchs Bild wandern. Verschwindet ein Haus am linken Rand zu früh, nimm im Skript statt -260 eine kleinere Zahl. Für die Häuser in Originalgröße passt -335. Hast du deine Häuser verkleinert, darf die Zahl nicht so klein sein, sonst bleiben sie am Rand hängen.
 :::
 
 :::bild
