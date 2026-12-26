@@ -11,12 +11,12 @@ aliases:
   - /trainingsanleitungen/scratch/scratch-whack-a-gopher.html
 ---
 
-Die Katze brauchen wir in diesem Spiel nicht. Wir können sie löschen in dem wir die Katze wählen und auf das kleine blaue X drücken.
+Die Katze brauchen wir in diesem Spiel nicht. Wir können sie löschen, indem wir die Katze wählen und auf das Symbol mit dem Mülleimer klicken.
 
 ## Löcher erstellen
 
 Wir beginnen mit der Figur, welche die Löcher im Boden darstellen sollte aus denen unsere Figuren erscheinen können.
-Wir erstellen die Figur mit dem Pinsel und malen einen schwarzes ovales Loch. Wichtig ist dabei, dass die Figur im Kostüm-Tab zentriert ist.
+Wir erstellen die Figur mit dem Pinsel und malen ein schwarzes ovales Loch. Wichtig ist dabei, dass die Figur im Kostüm-Tab zentriert ist.
 Du kannst der Figur und dem Kostüm einen sprechenderen Namen geben und ganz einfach die Größe ändern:
 
 ![Erdloch-figur](img/erdloch-figur.png)
@@ -29,7 +29,7 @@ Die Löcher werden wir in drei Zeilen mit je drei Spalten darstellen, hierfür b
 Vorsicht! - die Variablen Zeile und Spalte gelten *nur für diese Figur*.
 
 Wir wollen drei Spalten und drei Zeilen haben - dafür brauchen wir zwei ineinander geschachtelte Wiederholungsblöcke.
-In der inneren wiederholung erhöhen wir die Spalte,
+In der inneren Wiederholung erhöhen wir die Spalte,
 in der äußeren die Zeile. In der äußeren Wiederholungsschleife müssen wir außerdem die Spalte wieder auf 0 zurücksetzen.
 :::
 
@@ -43,7 +43,7 @@ von Spalte und Zeile platzieren.
 :::bild
 ![Erdloch-platzierung](img/erdloch-platzierung-ergebnis.png)
 
-Wenn ihr nun zum Spiel starten auf die grüne Flagge klickt sollte das Spiel bei euch so ähnlich aussehen:
+Wenn ihr nun zum Spiel starten auf die grüne Flagge klickt sollte das Spiel bei euch so ähnlich aussehen.
 Wenn du mit der Platzierung der Erdlöcher noch nicht zufrieden bist versuche die Zahlen beim Setzen der X und Y Position zu verändern.
 Die X-Position bestimmt die Platzierung links und rechts und die Y-Position die Platzierung unten und oben.
 :::
@@ -56,8 +56,8 @@ Das initiale Erdloch stört allerdings ein bisschen, weswegen wir die Figur sich
 
 ## Gopher programmieren
 
-Jetzt möchten wir das jede Sekunde ein Gopher aus einem anderen Erdloch kuckt. Du kannst statt dem Gopher natürlich andere Kostüme verwenden. Wenn du die Gopher aus
-dem Beispiel verwenden möchtest kannst du sie [hier](img/gopher.sprite3) herunter laden.
+Jetzt möchten wir, dass jede Sekunde ein Gopher aus einem anderen Erdloch guckt. Du kannst statt dem Gopher natürlich andere Kostüme verwenden. Wenn du die Gopher aus
+dem Beispiel verwenden möchtest kannst du sie [hier](img/gopher.sprite3) herunterladen.
 Wenn du die Gopher Figur geladen hast, sollte sie so aussehen:
 
 ![Gopher laden](img/gopher-laden.png)
@@ -83,7 +83,7 @@ Als nächstes lassen wir unsere Figur jede Sekunde das Kostüm wechseln und die 
 :::bild{breite=4}
 ![Besen](img/besen.png)
 
-Den Besen möchten wir mit dem Mauszeiger bewegen. Wir setzen die Richtung des Besens auf 135 Grad damit er leicht schräg
+Füge die Figur *Broom* aus der Bibliothek hinzu. Diesen Besen möchten wir mit dem Mauszeiger bewegen. Wir setzen die Richtung des Besens auf 135 Grad damit er leicht schräg
 steht und lassen ihn in einer Wiederholung immer an die Stelle des Mauszeigers gehen.
 :::
 
