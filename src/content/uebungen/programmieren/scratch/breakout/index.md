@@ -27,7 +27,7 @@ In diesem Spiel pulverisierst du bunte Mauersteine, indem du mit deinem Schläge
 1. :::bild
    ![Bühnenbild auswählen](img/buehne-waehlen.png)
 
-   Zuerst suchen wir uns ein cooles Bühnenbild aus. Klicke auf *Bühnenbild wählen*. Das Bild *Stars* passt recht gut, aber du kannst dir aussuchen, was du möchtest.
+   Zuerst suchen wir uns ein cooles Bühnenbild aus. Klicke rechts unten auf *Hintergrund wählen*. Das Bild *Stars* passt recht gut, aber du kannst dir aussuchen, was du möchtest.
    :::
 
 2. :::bild
@@ -39,7 +39,7 @@ In diesem Spiel pulverisierst du bunte Mauersteine, indem du mit deinem Schläge
 3. :::bild
    ![Figuren hinzufügen](img/hochladen.png)
 
-   Wir brauchen insgesamt drei neue Figuren: Den Schläger, den Ball und einen Block. Lege drei neue Figuren an, indem deine Maus zuerst auf *Figur wählen* führst. Danach klicke auf das gerade erschienene Feld *Herunterladen*. Deine Mentoren haben passende Grafiken auf einem Memorystick dabei, die du in dein Projekt laden kannst. Oder du kannst ähnliche Figuren selbst zeichnen, ganz wie du möchtest! Nenne deine Figuren *Schlaeger*, *Ball* und *Block*. Das funktioniert, indem du die Figur auswählst, und unter der Bühne rechts neben dem Wort Figur in das Namensfeld einen Namen eingibst.
+   Wir brauchen insgesamt drei neue Figuren: Den Schläger, den Ball und einen Block. Lege drei neue Figuren an, indem du deine Maus zuerst auf *Figur wählen* führst. Danach klicke auf das gerade erschienene Feld *Figur hochladen*. Passende Figuren kannst du hier herunterladen: [Schläger](Schlaeger.sprite2), [Ball](Ball.sprite2) und [Block](Block.sprite2). Oder du kannst ähnliche Figuren selbst zeichnen, ganz wie du möchtest! Nenne deine Figuren *Schlaeger*, *Ball* und *Block*. Das funktioniert, indem du die Figur auswählst, und unter der Bühne rechts neben dem Wort Figur in das Namensfeld einen Namen eingibst.
    :::
 
 4. :::bild
@@ -51,26 +51,26 @@ In diesem Spiel pulverisierst du bunte Mauersteine, indem du mit deinem Schläge
 5. :::bild
    ![Ball Kostüme](img/game-over-mitte.png)
 
-   Der Ball braucht ein zweites Kostüm, damit wir bei Spielende *Game Over* anzeigen können. Auch dafür gibt es von den Mentoren eine vorbereitete Grafik, oder du kannst den Text selbst in ein Kostüm schreiben, indem du im Malbereich das *T*-Symbol (für Text) drückst und den Text eingibst. Achte darauf, wie die Kostüme heißen: *Ball* und *GameOver*.
+   Der Ball braucht ein zweites Kostüm, damit wir bei Spielende *Game Over* anzeigen können. In der [vorbereiteten Figur](Ball.sprite2) ist es schon dabei, oder du kannst den Text selbst in ein Kostüm schreiben, indem du im Malbereich das *T*-Symbol (für Text) drückst und den Text eingibst. Achte darauf, wie die Kostüme heißen: *Ball* und *GameOver*.
    :::
 
 6. :::bild
    ![Block Kostüme](img/block-mitte.png)
 
-   Für den Block gibt es gleich fünf Kostüme, damit die Sache etwas bunter wird. Die Kostüme findest du wieder auf den Memorysticks der Mentoren. Achte auch hier auf die Namen der Kostüme.
+   Für den Block gibt es gleich fünf Kostüme, damit die Sache etwas bunter wird. In der [vorbereiteten Figur](Block.sprite2) sind sie schon dabei. Achte auch hier auf die Namen der Kostüme: *Blau*, *Gruen*, *Orange*, *Lila* und *Rot*.
    :::
 
 7. :::bild
    ![Klänge](img/klang-wählen.png)
 
-   Schließlich benötigen wir noch Klänge. Klänge werden ebenfalls Figuren zugeordnet. Selektiere zuerst die Figur Ball, und klicke dort oben auf *Klänge*, und danach unten auf das Symbol *Klang wählen*. Zwei passende Klänge sind *Plopp* und *alien creak2*.
-   Ähnlich funktioniert das beim Block, dort brauchen wir den Klang *laser1*. Unsere Figuren sind fertig, jetzt geht's ans Programmieren der Skripte.
+   Schließlich benötigen wir noch Klänge. Klänge werden ebenfalls Figuren zugeordnet. Selektiere zuerst die Figur Ball, und klicke dort oben auf *Klänge*, und danach unten auf das Symbol *Klang wählen*. Zwei passende Klänge sind *Pop* und *Alien Creak2*.
+   Ähnlich funktioniert das beim Block, dort brauchen wir den Klang *Laser1*. Unsere Figuren sind fertig, jetzt geht's ans Programmieren der Skripte.
    :::
 
 ## Der Schläger
 
 :::bild
-![Schäger Code](img/schläger-code.png)
+![Schläger Code](img/schläger-code.png)
 
 Der Schläger hat nur ein Skript und das ist ganz einfach. Gesteuert wird der Schläger mit der Maus. Du kannst hier auch gleich die vier globalen Variablen des Spiels anlegen. Globale Variable gelten für alle Figuren. Klicke dazu auf den Knopf *Neue Variable*, und lege folgende Variablen an: *BlockAnzahl*, *Leben*, *Level* und *Punkte*. Beachte, dass im Dialog der Auswahlknopf *Für alle Figuren* selektiert sein muss. Alle diese Variablen außer *BlockAnzahl* wollen wir auch am Spielfeld anzeigen. Klicke dazu den Auswahlknopf links vom Variablennamen.
 
@@ -86,12 +86,12 @@ Der Ball ist schon ein bisschen komplizierter. So hat der Ball zusätzliche Vari
 :::
 
 ![Ball Code](img/ball-code.png)
-![](img/ball-code-2.png)
+![Ball Code, zweiter Teil](img/ball-code-2.png)
 
 * Bei Programmstart versteckt sich der Ball. Erst wenn er Nachrichten empfängt, tut er etwas.
-* Wenn die Nachricht *Start* ankommt, zeigt sich der Ball oberhalb des Schlägers, und beginnt nach oben zu fliegen. Seine Geschwindigkeit ergibt sich aus dem Level - je höher der Level, desto schneller. Nach jedem Schritt überprüft der Ball, ob er den Schläger berührt oder unten am Schläger vorbeigefallen ist. Bei Schläger-Berührung ändert er seine Flugbahn abhängig vom Abprall-Punkt (dazu benötigt man die spannende mathematische Funktion *asin*, die einen Wert zwischen -1 und +1 in einen Winkel umwandelt) - das macht das Spiel interessanter, weil die Spieler die Flugbahn beeinflussen kann. Außerdem muss der Ball ständig abfragen, ob er nicht vielleicht vom Rand abprallen muss. Zum Schluss versteckt er sich wieder, und prüft noch ob weitere Bälle (*Leben*) vorhanden sind.
-* Die Kollisionsabfrage mit den Blöcken macht der Ball nicht selbst, weil er nicht alle Blöcke kennt. Stattdessen erhält der von den Blöcken die Nachricht *BlockTreffer*. Dann zählt er einen Punkt dazu und ändert seine Richtung um 180 Grad.
-* Der Ball gehört aber manchmal gestoppt. Erhält er die Nachricht *Stop*, setzt er die Variable *BallAktiv* auf 0 (was so viel wie falsch bedeutet, also der Ball ist dann nicht aktiv). BallAktiv = 0 ist ein Abbruchkriterium für die Hautpschleife, er versteckt sich dann wieder und führt keine Aktionen mehr aus.
+* Wenn die Nachricht *Start* ankommt, zeigt sich der Ball oberhalb des Schlägers, und beginnt nach oben zu fliegen. Seine Geschwindigkeit ergibt sich aus dem Level - je höher der Level, desto schneller. Nach jedem Schritt überprüft der Ball, ob er den Schläger berührt oder unten am Schläger vorbeigefallen ist. Bei Schläger-Berührung ändert er seine Flugbahn abhängig vom Abprall-Punkt (dazu benötigt man die spannende mathematische Funktion *asin*, die einen Wert zwischen -1 und +1 in einen Winkel umwandelt) - das macht das Spiel interessanter, weil du die Flugbahn beeinflussen kannst. Außerdem muss der Ball ständig abfragen, ob er nicht vielleicht vom Rand abprallen muss. Zum Schluss versteckt er sich wieder, und prüft noch ob weitere Bälle (*Leben*) vorhanden sind.
+* Die Kollisionsabfrage mit den Blöcken macht der Ball nicht selbst, weil er nicht alle Blöcke kennt. Stattdessen erhält er von den Blöcken die Nachricht *BlockTreffer*. Dann zählt er einen Punkt dazu und ändert seine Richtung um 180 Grad.
+* Der Ball gehört aber manchmal gestoppt. Erhält er die Nachricht *Stop*, setzt er die Variable *BallAktiv* auf 0 (was so viel wie falsch bedeutet, also der Ball ist dann nicht aktiv). BallAktiv = 0 ist ein Abbruchkriterium für die Hauptschleife, er versteckt sich dann wieder und führt keine Aktionen mehr aus.
 
 ## Der Block
 
@@ -103,7 +103,7 @@ Der Ball ist schon ein bisschen komplizierter. So hat der Ball zusätzliche Vari
 * Interessant ist, wie die Blöcke vervielfältigt werden. Das passiert bei der Nachricht *NeuerLevel*. Da heißt es erstmal *Stop* für alle, v.a. für den Ball, der während des Aufbaus des neuen Levels nicht stören soll. Darauf folgt eine geschachtelte Schleife für 5 Zeilen zu je 8 Blöcken. Jeder Block wird neu geklont, und erbt die Position des Ursprungs-Blocks, den wir jeweils weiterverschieben. Nach jeder Zeile von Blöcken ändern wir außerdem das Kostüm und damit die Farbe. Super, du hast es geschafft. Viel Spaß beim Spielen!
 :::
 
-![](img/block-code-2.png)
+![Block Code: neuer Level](img/block-code-2.png)
 Zum Schluss der Block oder vielmehr die Blöcke, denn wir wollen ja viele Mauersteine abschießen. Die große Zahl unterschiedlicher Blöcke erzeugen wir, indem wir Klone mit verschiedenen Kostümen anlegen. Der Block braucht zwei neue Variablen: *Spalte* und *Zeile*. Bitte beachte: Die Variablen gelten wieder *Nur für diese Figur*.
 
 ## Erweiterungen
