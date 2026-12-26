@@ -19,10 +19,10 @@ Chess programs try to find the optimal move by calculating as many moves in adva
 
 ## Preparation
 
-Log in to Scratch with your Scratch user. If you do not have a Scratch user yet, a mentor will be happy to help creating one. Prerequisite is an existing e-mail address. You need to be logged in to Scratch so you can remix the project template, thus obtain a working copy. Open the project [https://scratch.mit.edu/projects/150304452/](https://scratch.mit.edu/projects/150304452/), and click on "Remix". Now you have a project copy that you can continue working on.
+Log in to Scratch with your Scratch user. If you do not have a Scratch user yet, a mentor will be happy to help you create one. Prerequisite is an existing e-mail address. You need to be logged in to Scratch so you can remix the project template, thus obtain a working copy. Open the project [https://scratch.mit.edu/projects/150304452/](https://scratch.mit.edu/projects/150304452/), and click on "Remix". Now you have a project copy that you can continue working on.
 
 :::bild
-![Stage](img/chess-blocks-en.png)
+![The two empty custom blocks](img/chess-blocks-en.png)
 
 We would like to implement these two missing function blocks. You can find them in the upper left corner of the "Board" sprite's script:
 
@@ -42,7 +42,7 @@ Piece values are stored in variables named "BlackKing", "WhiteKing", etc. Our cu
 
 The second evaluation aspect is piece position. A queen in the middle of the board usually is preferable to a corner placement, because it has a lot more attack options. Similar rules apply to other pieces. However, placing a king in the center is not good, at least not at the beginning of the game. Pawns can be active in the center, or protect the king once it has castled, or advance for pawn promotion later.
 
-In order to automatically evaluate piece positions, there are lists like "KingPieceSquare", "QueenPieceSquare", etc. Those contain 64 entries, representing the additional value a certain piece has on a certain square. Because our program play black, white piece position values must be negated. For the black pieces we have to mirror the position on the board. This is done by accessing list index "65 - Idx". The entire custom block looks like this:
+In order to automatically evaluate piece positions, there are lists like "KingPieceSquare", "QueenPieceSquare", etc. Those contain 64 entries, representing the additional value a certain piece has on a certain square. Because our program plays black, white piece position values must be negated. For the black pieces we have to mirror the position on the board. This is done by accessing list index "65 - Idx". The entire custom block looks like this:
 :::
 
 ## Move Selection - AlphaBetaMinMaxImpl()
@@ -64,7 +64,7 @@ We can apply a better approach, namely the same thing that humans intuitively do
 Our script is a custom block that keeps calling itself. This is known as a recursive function. We apply the current move and invoke AlphaBetaMinMaxImpl() for the next moves to be calculated and applied. Of course we'll have to stop that at some point - and that's when we have reached MaxDepth, our maximum search depth (depending on the level of difficulty, these are two, three or four moves). At this point the board is evaluated, and the function returns;
 
 :::bild{breite=8}
-![Zugauswahl](img/chess-minimax-code-en.png)
+![Script for the move selection](img/chess-minimax-code-en.png)
 
 Our intermediate values (Min, Max, Alpha, Beta, Moves) are all stored in lists. This is necessary for recursions because there are no local variables in Scratch (and function parameters cannot be changed). Scratch variables are not sufficient for this, otherwise we would overwrite them in cascaded AlphaBetaMinMaxImpl() calls. These lists contain an entry for every possible call depth. An alternative would be to label the variables from 1 to N and to duplicate the whole custom block for each draft depth. But we really do not want to go that path (the full project would require 15 duplicate variables and custom blocks). The resulting MiniMax / Alpha-Beta Pruning implementation looks like this
 :::
