@@ -28,7 +28,7 @@ aliases:
    Zusätzlich möchten wir mitzählen, wie viele Versuche noch übrig sind. Dafür erstellen wir eine weitere Variable "versuche übrig" und setzen sie am Beginn auf den Wert 9.
    :::
 
-3. :::bild{breite=8}
+3. :::bild{breite=12}
    ![Variablen anzeigen](img/04-versuche-uebrig.PNG)
 
    Im Punkt "Variablen" siehst du alle angelegten Variablen, mit dem Kästchen daneben kannst du einstellen, ob die Variable auf der Bühne zu sehen sein soll. Wir wollen die Anzahl der möglichen Versuche sehen, die Zufallszahl soll natürlich nicht angezeigt werden.
@@ -39,7 +39,8 @@ aliases:
    ![Zahlen vergleichen](img/07-falls.PNG)
 
    Jetzt wird's etwas komplizierter: wir möchten den Spieler um seinen Tipp fragen, dafür wählen wir aus dem Punkt "Fühlen" die Frage aus. An dieser Stelle wartet der Computer dann auf eine Eingabe - und speichert diese in einer... - Variable! Sie heißt "Antwort".<br/>
-   Daher können wir nach der Frage überprüfen, ob die Antwort korrekt war: falls die Antwort gleich unserer Zufallszahl ist, dann hat der Spieler die Zahl erraten! In den Bildern fragt der Computer nach einer Zahl zwischen 0 und 100. Schreib besser *zwischen 1 und 100*, denn die 0 kommt nie vor.
+   Daher können wir nach der Frage überprüfen, ob die Antwort korrekt war: falls die Antwort gleich unserer Zufallszahl ist, dann hat der Spieler die Zahl erraten!<br/>
+   Der Text im "sage" Block ist im Bild abgeschnitten. Er lautet: "Ich habe mir eine Zahl zwischen 1 und 100 ausgedacht... Kannst du sie erraten?"
    :::
 
 5. :::bild{breite=8}
