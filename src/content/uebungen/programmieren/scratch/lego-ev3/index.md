@@ -9,19 +9,19 @@ scripts: 1
 data: 0
 ---
 
-Hier lernen wir wie du mit Scratch deinen Lego Mindstorms Roboter mit Scratch steuern kannst! Was du dazu brauchst sind:
+Hier lernen wir, wie du deinen Lego Mindstorms Roboter mit Scratch steuern kannst! Dazu brauchst du:
 
 1. Einen [Lego Mindstorms EV3 Controller](https://www.lego.com/en-us/product/ev3-intelligent-brick-45500)
-2. Ein [Lego-Motor](https://www.lego.com/en-us/product/technic-large-motor-88013) der an diesen EV3 Controller angeschlossen ist
+2. Einen [Lego-Motor](https://www.lego.com/en-us/product/technic-large-motor-88013) der an diesen EV3 Controller angeschlossen ist
 3. Einen Laptop oder Computer der Bluetooth unterstützt
 
 ## Scratch Link installieren
-1. Damit Scratch mit dem EV3 Brick reden kann brauchen wir ein kleines Tool das Scratch Link heißt. Du kannst das entweder direkt von der Scratch Homepage herunterladen: [click](https://downloads.scratch.mit.edu/link/windows.zip)
+1. Damit Scratch mit dem EV3 Brick reden kann brauchen wir ein kleines Tool das Scratch Link heißt. Du kannst es direkt von der Scratch Homepage herunterladen: [Scratch Link für Windows](https://downloads.scratch.mit.edu/link/windows.zip). Für macOS findest du es auf der [Scratch-Seite zum EV3](https://scratch.mit.edu/ev3).
 
 2. :::bild{breite=2}
    ![Scratch Link installieren](img/01-scratch-link-icon.png)
 
-   Wenn du die Datei heruntergeladen hast entpacke den Inhalt und führe die Datei ScratchLinkSetup.msi aus um Scratch Link zu installieren. Danach kannst du das Program Scratch Link starten und wenn alles gut geht solltest du das Icon rechts unten in deiner Taskleiste sehen.
+   Wenn du die Datei heruntergeladen hast entpacke den Inhalt und führe die Datei ScratchLinkSetup.msi aus um Scratch Link zu installieren. Danach kannst du das Programm Scratch Link starten und wenn alles gut geht solltest du das Icon rechts unten in deiner Taskleiste sehen.
    :::
 
 ## Den EV3 vorbereiten
