@@ -31,5 +31,5 @@
 
 ## Dependencies
 
-- Versions are exact. Update related packages together (Astro with its adapter, Vitest with the Cloudflare plugin, Playwright with axe). Two versions of `playwright-core` show up as confusing type errors in `e2e`.
+- Versions are exact. Update related packages together (Astro with its adapter, Sätteri with `@astrojs/markdown-satteri`, which decides the version, Vitest with the Cloudflare plugin, Playwright with axe). Two versions of `playwright-core` show up as confusing type errors in `e2e`.
 - After an update of Astro or its adapter, run everything including `check:build` and e2e. Most of the gotchas in these documents were found by them.
