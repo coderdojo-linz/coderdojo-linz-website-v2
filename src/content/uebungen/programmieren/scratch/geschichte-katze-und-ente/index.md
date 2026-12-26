@@ -78,13 +78,13 @@ Mit Scratch kannst du Geschichten erzählen. Du kannst Figuren erscheinen lassen
 9. :::bild
    ![Bühnenbild auswählen](img/strand-buehnenbild.png)
 
-   Wähle ein Bild vom Strand aus und klicke auf "OK".<br/>
+   Klicke rechts unten auf *Hintergrund wählen* und dann auf ein Bild vom Strand, zum Beispiel *Beach Malibu*.
    :::
 
 10. :::bild
     ![Bühnenbild einblenden](img/buehnenbild-wechseln.png)
 
-    Ändere dein Programm so, dass am Beginn das leere Bühnenbild sichtbar ist und am Ende zum Strand gewechselt wird. Probiere dein Programm mit der grünen Flagge aus. Scratchy wünscht sich den Strand, der Stand erscheint und Scratchy freut sich.
+    Ändere dein Programm so, dass am Beginn das leere Bühnenbild sichtbar ist und am Ende zum Strand gewechselt wird. Probiere dein Programm mit der grünen Flagge aus. Scratchy wünscht sich den Strand, der Strand erscheint und Scratchy freut sich.
     :::
 
 ## Eine zweite Figur einblenden
@@ -92,13 +92,13 @@ Mit Scratch kannst du Geschichten erzählen. Du kannst Figuren erscheinen lassen
 11. :::bild
     ![Figur auswählen](img/figur-auswaehlen.png)
 
-    Öffne die Bibliothek, damit du dir eine neue Figur auswählen kannst.
+    Klicke rechts unten auf *Figur wählen*, damit du dir eine neue Figur auswählen kannst.
     :::
 
 12. :::bild
     ![Krabbe auswählen](img/krabbe-auswaehlen.png)
 
-    Wähle die Krabbe aus und klicke auf "OK". Schiebe sie anschließend an den rechten unteren Rand.<br/>
+    Klicke auf die Krabbe (*Crab*). Schiebe sie anschließend an den rechten unteren Rand.<br/>
     :::
 
 13. :::bild
@@ -112,7 +112,3 @@ Mit Scratch kannst du Geschichten erzählen. Du kannst Figuren erscheinen lassen
 
     Die Krabbe soll am Anfang unsichtbar sein. Sie soll erst sichtbar werden, wenn der Strand als Hintergrund erscheint. Das Bild rechts zeigt dir, wie dein Programm dafür aussehen muss. Probiere es mit der grünen Flagge aus. Scratchy wird jetzt von der Krabbe begrüßt, wenn sie an den Strand kommt.
     :::
-
-## Ausprobieren
-
-Du kannst das fertige Projekt unter [https://scratch.mit.edu/projects/69122768/](https://scratch.mit.edu/projects/69122768) ausprobieren.
