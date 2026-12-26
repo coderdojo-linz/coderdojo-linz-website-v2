@@ -26,11 +26,9 @@ Für unser kleines Feuerwerk benötigen wir nur eine ganz einfache Figur, die du
 :::bild{breite=4}
 ![](img/figur_malen.png)
 
-Nun gehen wir in den Kostüm-Editor und werden die Partikel in verschiedenen Farben malen. Bitte achte darauf, dass Feuerwerkspartikel sehr klein sind. Deswegen solltest du auch nur sehr kleine Objekte malen. Ausserdem bitte darauf achten dass du genau in der Mitte malst. Du erkennst den Mittelpunkt an einem grauen Kreuz in der Mitte des Malfelds.
+Nun gehen wir in den Kostüm-Editor und werden die Partikel in verschiedenen Farben malen. Bitte achte darauf, dass Feuerwerkspartikel sehr klein sind. Deswegen solltest du auch nur sehr kleine Objekte malen. Außerdem bitte darauf achten dass du genau in der Mitte malst. Du erkennst den Mittelpunkt an einem grauen Kreuz in der Mitte des Malfelds.
 
 Damit das Feuerwerk nachher gut aussieht mach einfach 5 Kostüme. Wenn du ein Kostüm gemalt hast kannst du einfach mit einem Klick auf die rechte Maustaste die Kostüme kopieren und anders einfärben.
-
-Ich habe einfach ein paar verschieden farbige Kugeln gemalt.
 
 Ich habe in meinem Beispiel einfach ein paar kleine Kugeln gemalt.
 :::
@@ -58,7 +56,7 @@ Als erstes werden wir uns 3 neue Variablen anlegen damit die einzelnen Partikel 
 - ist Klon
 - Distanz
 
-Bitte achte darauf dass beide Variablen "nur für diese Figur" angelegt werden.
+Bitte achte darauf dass alle drei Variablen "nur für diese Figur" angelegt werden.
 :::
 
 #### So ... und nun geht es los:
@@ -82,7 +80,7 @@ Das neue Signal legst du ganz einfach an wenn du den "Sende ... an alle" - Block
 
 Um die Rakete vorzubereiten werden wir zuerst sicherstellen, dass wir nicht irgendwelche Klon-Partikel als neue Raketen ansehen. Dazu ist die Überprüfung auf "ist Klon" notwendig.
 
-Für eine Explosion werden einige Partikel benötigt. Da Scratch leider nicht so viele Objekte zulässt werden wir uns mit 50 Partikel je Rakete begnügen, die in Zufällige Richtungen davonfliegen.
+Für eine Explosion werden einige Partikel benötigt. Da Scratch leider nicht beliebig viele Objekte zulässt, werden wir uns mit 50 Partikeln je Rakete begnügen, die in zufällige Richtungen davonfliegen.
 
 Nachdem alle Partikel erzeugt wurden erzeugen wir noch den Knall und dann lassen wir die Partikel auseinanderfliegen. Dazu legst du wieder ein neues Signal "Feuer" an.
 :::
@@ -92,11 +90,11 @@ Nachdem alle Partikel erzeugt wurden erzeugen wir noch den Knall und dann lassen
 :::bild{breite=4}
 ![](img/script_neuer_klon.png)
 
-Wenn ein neuer Klon entsteht, sollte er auch noch initialisert werden. Zuerst sagen wir ihm, dass er ein Klon ist.
+Wenn ein neuer Klon entsteht, sollte er auch noch initialisiert werden. Zuerst sagen wir ihm, dass er ein Klon ist.
 
 Danach wird noch zufällig eines der Kostüme ausgesucht, die wir am Anfang gemalt haben. (Wenn du mehr als 5 gemalt hast, kannst du hier die Zufallszahlen auch anpassen).
 
-Ausserdem erhält jeder Partikel-Klon noch seine eigene Geschwindigkeit und ihm wird gesagt, wie weit er noch fliegen muss.
+Außerdem erhält jeder Partikel-Klon noch seine eigene Geschwindigkeit und ihm wird gesagt, wie weit er noch fliegen muss.
 :::
 
 **Nun lassen wir aber die Partikel auseinanderfliegen.**
@@ -112,7 +110,7 @@ Damit das ganze halbwegs ruckelfrei geht, liegt der eigentliche Zeichenteil in e
 :::bild{breite=4}
 ![](img/neuer_block.png)
 
-Einen neuen Block legst du einfach im Bereich "Meine Blöcke" mit einem Klick auf "Neuer Block" an. Nenne den Block "Zeichne Partikel". Du kannst den Block dann editieren und in das Skript oben einfügen.
+Einen neuen Block legst du einfach im Bereich "Meine Blöcke" mit einem Klick auf "Neuer Block" an. Nenne den Block "ZeichnePartikel". Du kannst den Block dann editieren und in das Skript oben einfügen.
 :::
 
 :::bild{breite=4}
