@@ -56,7 +56,7 @@ Danach malen wir
 ::::bild{breite=3}
 ![](img/player_controlling.png)
 
-Um die kleine Katze über die Straße zu bringen werden müssen wir sie irgendwie steuern können. Damit das ganze gut aussieht, animieren wir die Kate bei jedem Schritt. Außerdem erlauben wir nur einen Schritt pro Tastendruck, damit das ganze etwas interessanter wird.
+Um die kleine Katze über die Straße zu bringen, müssen wir sie irgendwie steuern können. Damit das ganze gut aussieht, animieren wir die Katze bei jedem Schritt. Außerdem erlauben wir nur einen Schritt pro Tastendruck, damit das ganze etwas interessanter wird.
 :::bild{breite=3}
 ![](img/player_block_init.png)
 
@@ -66,7 +66,7 @@ Am Anfang rufen wir einen kleinen Block auf, der unsere Katze an die Anfangsposi
 :::bild{breite=3}
 ![](img/player_block_animate.png)
 
-Danach bauen wir für die für jede der Pfeiltasten einen Programmteil, der dafür sorgt, dass
+Danach bauen wir für jede der Pfeiltasten einen Programmteil, der dafür sorgt, dass
 - die Katze nicht über den Rand hinauslaufen kann,
 - die Katze animiert und bewegt wird
 - die Taste losgelassen werden muss, bevor die nächste Taste gedrückt werden kann
@@ -91,7 +91,7 @@ Um drei Sachen müssen wir uns allerdings noch kümmern:
 :::bild{breite=3}
 ![](img/player_block_die.png)
 
-Sollten wir eine der beiden letzten Punkte erfüllen, so sind wir "gestorben" und müssen nochmal von vorne anfangen.
+Sollten wir gegen einen der beiden letzten Punkte verstoßen, so sind wir "gestorben" und müssen nochmal von vorne anfangen.
 
 Auch dafür haben wir einen Block.
 :::
@@ -105,7 +105,7 @@ Auch dafür haben wir einen Block.
 
 Lege dir eine Variable "für alle Figuren" namens "treiben" an.
 :::
-Damit wir mitgekommen, dass wir auf einem Treibgut stehen, das sich bewegt, lassen wir uns eine Nachricht schicken.
+Damit wir mitbekommen, dass wir auf einem Treibgut stehen, das sich bewegt, lassen wir uns eine Nachricht schicken.
 ::::
 
 
@@ -121,7 +121,7 @@ Damit wir die Schablonen auch als solche erkennen, merken wir uns in einer Varia
 :::bild{breite=2}
 ![](img/car_variables.png)
 
-Bitte lege also foldende Variablen **nur für diese Figur** an:
+Bitte lege also folgende Variablen **nur für diese Figur** an:
 
 - schablone
 - spur
@@ -148,7 +148,7 @@ Zusätzlich berechnen wir auch die Kostüm-Nummer aus der spur: (`spur` mod 2) +
 :::
 **Anmerkung:** *mod* ist der Divisionsrest. Das +1 am Schluss benötigen wir, da die Kostüme mit Nummer "1" anfangen.
 
-Danach sorgen wir dafür, dass jede 2. Fahrspur von der rechten Bildschirmseite beginnt. Auch dafür können wir "mod 2". Damit erhalten wir "1" für ungerade Fahrspuren und "0" für gerade.
+Danach sorgen wir dafür, dass jede 2. Fahrspur von der rechten Bildschirmseite beginnt. Auch dafür können wir "mod 2" verwenden. Damit erhalten wir "1" für ungerade Fahrspuren und "0" für gerade.
 
 Ganz am Schluss werden wir in einer Schleife noch Klone der Schablone in zufälligen Abständen erzeugen. Das "Warte" vor der Schleife ist nur da, damit Scratch etwas Zeit hat zuerst alle Schablonen zu erzeugen, bevor das Spiel wirklich startet.
 ::::
@@ -163,7 +163,7 @@ Das Erzeugen der Autos ist dann recht einfach. Nicht vergessen, dass wir natürl
 
 Wir machen das Auto sichtbar und fahren so lange, bis wir an der anderen Bildschirmseite angekommen sind. Auch da hilft uns wieder die Überprüfung, ob die Fahrspur gerade ist, oder nicht.
 
-Das Bewegen des Autos ist hier in einem Code-Block ausgeführt, damit die einzelnen Programmteile nicht zu gross werden.
+Das Bewegen des Autos ist hier in einem Code-Block ausgeführt, damit die einzelnen Programmteile nicht zu groß werden.
 :::
 ::::
 
@@ -176,14 +176,14 @@ Die Blöcke des Treibguts sind nahezu die gleichen wie die für die Autos. Du ka
 ::::bild{breite=3}
 ![](img/drifters_start.png)
 
-Wir erzeugen die Schablonen - achte darauf, dass du die Variablen `spur` und `schablone` anlegst. Außerdem müssen wir uns die aktuelle X-Richtung merken, damit wir dem Spieler später sagen können, wohin der treibt.
+Wir erzeugen die Schablonen - achte darauf, dass du die Variablen `spur` und `schablone` anlegst. Außerdem müssen wir uns die aktuelle X-Richtung merken, damit wir dem Spieler später sagen können, wohin er treibt.
 
 Leg also bitte die Variablen **nur für diese Figur** an:
 
 :::bild{breite=2}
 ![](img/drifters_variables.png)
 
-- akutelle richtung
+- aktuelle richtung
 - schablone
 - spur
 :::
@@ -210,7 +210,7 @@ Auch hier haben wir das eigentliche Treiben in einen eigenen Block ausgelagert.
 
 ### Fertig
 
-Viel Spass beim Spielen. Vielleicht kannst du das Spiel noch ein bisschen erweitern. Ein paar Ideen:
+Viel Spaß beim Spielen. Vielleicht kannst du das Spiel noch ein bisschen erweitern. Ein paar Ideen:
 
 - du könntest Punkte sammeln, wenn du die Straße überquert hast.
 - Eventuell gibt es nur eine begrenzte Anzahl von Leben
@@ -218,4 +218,4 @@ Viel Spass beim Spielen. Vielleicht kannst du das Spiel noch ein bisschen erweit
 
 Du kannst das [Spiel auch hier ausprobieren](https://scratch.mit.edu/projects/666569081). Das Spiel funktioniert am besten, wenn du den "Turbo-Modus" aktivierst.
 
-Viel Spass.
+Viel Spaß.
