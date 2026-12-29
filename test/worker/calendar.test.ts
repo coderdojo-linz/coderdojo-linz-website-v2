@@ -56,12 +56,13 @@ it('everybody can download the public events, but nothing else', async () => {
   await addEvent('draft', { status: 'draft', title: 'GEHEIM' });
   await addEvent('cancelled', { status: 'cancelled' });
   await addEvent('past', { eventDate: '2020-01-10' });
+  await addEvent('mentors', { mentorsOnly: true, title: 'GEHEIM' });
   const response = await request('GET', '/termine/kalender/e1.ics', { host: PUBLIC });
   expect(response.headers.get('content-type')).toBe('text/calendar; charset=utf-8');
   const text = await response.text();
   expect(text).not.toContain('GEHEIM');
   expect(lines(text)).toContain('DESCRIPTION:16:00 – 17:00: Scratch\\nhttps://linz.example.org/termine/');
-  for (const id of ['draft', 'cancelled', 'past', 'unknown']) {
+  for (const id of ['draft', 'cancelled', 'past', 'mentors', 'unknown']) {
     const refused = await request('GET', `/termine/kalender/${id}.ics`, { host: PUBLIC });
     expect([refused.status, refused.headers.get('location'), await refused.text()], id).toEqual([302, '/termine/', '']);
   }

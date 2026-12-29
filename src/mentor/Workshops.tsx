@@ -173,7 +173,7 @@ function WorkshopForm({
           label="Teilnahmelink"
           type="url"
           placeholder="https://"
-          hint="Der Link ist ab 24 Stunden vor dem Workshop öffentlich. Schalte in Zoom den Warteraum ein."
+          hint="Bei öffentlichen Terminen steht der Link ab 24 Stunden vor dem Workshop auf der Website. Schalte in Zoom den Warteraum ein."
           {...bind('joinUrl')}
           error={fields['joinUrl']}
         />

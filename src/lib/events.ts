@@ -129,19 +129,22 @@ export function toPublic(event: EventView, now: WallTime = viennaClock()): Publi
   };
 }
 
-export async function listPublic(now = viennaClock()): Promise<PublicEvent[]> {
-  const rows = await load(and(gte(events.eventDate, now.date), ne(events.status, 'draft')));
+/** The only way to events for public pages and files. Meetings of the mentors do not exist here, also not when cancelled. */
+async function loadPublic(where: ReturnType<typeof and>, now: WallTime): Promise<PublicEvent[]> {
+  const rows = await load(and(where, gte(events.eventDate, now.date), ne(events.status, 'draft'), eq(events.mentorsOnly, false)));
   return rows.map((event) => toPublic(event, now));
 }
+
+export const listPublic = (now = viennaClock()) => loadPublic(undefined, now);
 
 /** The event that families can come to next. Nobody can come to one that is cancelled or over. */
 export const nextEvent = (list: PublicEvent[], now = viennaClock()) =>
   list.find((event) => !event.cancelled && !isOver(event.eventDate, event.times, now));
 
-/** One event for its public calendar file. Drafts, cancelled and past events have none. */
+/** One event for its public calendar file. Drafts, cancelled and past events and meetings of the mentors have none. */
 export async function getPublicEvent(id: string, now = viennaClock()): Promise<PublicEvent | undefined> {
-  const [row] = await load(and(eq(events.id, id), gte(events.eventDate, now.date), eq(events.status, 'published')));
-  return row && toPublic(row, now);
+  const [event] = await loadPublic(and(eq(events.id, id), eq(events.status, 'published')), now);
+  return event;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -161,6 +164,7 @@ function columns(input: Omit<UpdateEvent, 'eventDate' | 'rev'>) {
     locationId: input.locationId,
     isOnline: input.isOnline,
     status: input.status,
+    mentorsOnly: input.mentorsOnly,
     signup: input.signupUrl ? ('external' as const) : ('not_needed' as const),
     signupUrl: input.signupUrl,
     publicNote: input.publicNote,

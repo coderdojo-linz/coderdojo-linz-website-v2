@@ -41,6 +41,11 @@ describe('creating events', () => {
     expect(Object.keys((await errorOf(response)).fields ?? {})).toContain(field);
     expect(await count('events')).toBe(0);
   });
+  it('saves meetings that are only for the mentors', async () => {
+    expect((await create({ dates: ['2099-01-01', '2099-01-02'], mentorsOnly: true })).status).toBe(200);
+    expect(await count('events', "status = 'published' AND mentors_only = 1")).toBe(2);
+    expect(await listPublic()).toEqual([]);
+  });
   it('allows drafts without a place', async () => {
     expect((await create({ dates: ['2099-01-01'], locationId: '', status: 'draft' })).status).toBe(200);
   });
@@ -65,6 +70,16 @@ describe('changing events', () => {
     expect((await answer('e1')).status).toBe(409);
     await save('olga', { rev, cancelReason: 'Krank' });
     expect((await listPublic())[0]).toMatchObject({ cancelled: false, cancelReason: null });
+  });
+  it('takes an event off the website when it becomes a meeting of the mentors, and puts it back', async () => {
+    const { rev } = (await (await save('olga', { mentorsOnly: true })).json()) as { rev: string };
+    expect(await listPublic()).toEqual([]);
+    expect((await answer('e1')).status).toBe(200);
+    expect((await save('olga', { rev })).status).toBe(200);
+    expect(await listPublic()).toHaveLength(1);
+  });
+  it('refuses a form that does not say who may see the event', async () => {
+    expect((await save('olga', { mentorsOnly: undefined })).status).toBe(400);
   });
   it('keeps answers when an event moves, and says whom to ask', async () => {
     await answer('e1', 'maybe');
@@ -117,6 +132,13 @@ describe('workshops', () => {
     expect((await add(body)).status).toBeGreaterThanOrEqual(400);
     expect(await count('workshops')).toBe(0);
   });
+});
+
+it('copies of a meeting of the mentors are not public either', async () => {
+  await addEvent('e1', { mentorsOnly: true });
+  await request('POST', '/api/events/e1/duplicate', { as: 'olga', body: { dates: ['2099-03-01'], publish: true } });
+  expect(await count('events', 'mentors_only = 1')).toBe(2);
+  expect(await listPublic()).toEqual([]);
 });
 
 it('duplicates an event with workshops and links, but without answers', async () => {

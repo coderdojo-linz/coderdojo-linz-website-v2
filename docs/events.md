@@ -13,6 +13,8 @@
 - Join links lead minors into a video call. They are public only from 24 hours before, and until then they must not be in the HTML at all. Hiding with CSS or in a data attribute is not enough.
 - "24 hours before" is the same clock time on the previous day, also when daylight saving changes in between.
 - An online event may have no times of its own. Always use `eventTimes`, also for "has it started?".
+- **Events with `mentorsOnly` do not exist for the public**, also not as cancelled ones. Public pages and files get their events only through `loadPublic`. Every new public output must do the same.
+- Going back to a version from before `mentors_only` (2026-12-29), by rollback or revert, would publish these meetings. Set `status = 'draft'` for them in the database first.
 - Cancelled events stay visible with a public reason, because families may already have planned to come. `/termine` shows the next event that takes place on top, so a cancelled one before it must be mentioned there too. Only drafts can be deleted.
 - Answers survive when an event is moved. The organizer sees whom to ask. Do not reset them silently.
 - **Nobody is notified automatically**, and the dialogs say so. If you add notifications, change those texts.

@@ -1,3 +1,4 @@
+import { viennaClock } from '../src/lib/time.ts';
 import { expect, test } from './fixtures';
 
 test('nobody gets in without signing in', async ({ page }) => {
@@ -86,6 +87,36 @@ test('an organizer creates, publishes and cancels an event, and the public page 
   );
   await page.goto('/termine/');
   await expect(card).toContainText('Dieser Termin ist abgesagt: Alle sind krank.');
+});
+
+test('a meeting of the mentors is visible only in the mentor area', async ({ page, signIn, db }) => {
+  await signIn('demo-olga');
+  await page.goto('/mentoren-bereich/termine/neu');
+  // The earliest date, so that a mistake would put it on top of the public pages.
+  await page.getByLabel('Datum 1').fill(viennaClock().date);
+  await page.getByLabel('Ort', { exact: true }).selectOption('Wissensturm Linz');
+  await page.getByLabel('Titel').fill('Treffen Test');
+  await page.getByLabel('Nur für Mentorinnen und Mentoren').check();
+  await expect(page.getByLabel('Öffentlicher Hinweis')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Veröffentlichen' }).click();
+  await expect(page.getByText('Workshops (0)')).toBeVisible();
+  await expect(page.getByLabel('Nur für Mentorinnen und Mentoren')).toBeChecked();
+  const id = page.url().split('/').at(-1);
+
+  await signIn('demo-mia');
+  await page.goto('/mentoren-bereich');
+  const row = page.locator('main li.group', { hasText: 'Treffen Test' });
+  await expect(row).toContainText('Nur fürs Team');
+  expect((await page.request.get(`/mentoren-bereich/kalender/${id}.ics`)).status()).toBe(200);
+
+  await page.goto('/termine/');
+  await expect(page.getByText('Nächster Termin')).toBeVisible();
+  await expect(page.getByText('Treffen Test')).toHaveCount(0);
+  await page.goto('/');
+  await expect(page.getByText('Nächster Termin')).toBeVisible();
+  await expect(page.getByText('Treffen Test')).toHaveCount(0);
+  expect((await page.request.get(`/termine/kalender/${id}.ics`, { maxRedirects: 0 })).status()).toBe(302);
+  expect(db.prepare('SELECT mentors_only FROM events WHERE id = ?').get(id ?? '')).toEqual({ mentors_only: 1 });
 });
 
 test('an organizer adds a workshop and copies the event', async ({ page, signIn, db }) => {

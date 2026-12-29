@@ -2,6 +2,7 @@
 // One row in the list of the mentor area. On phones: date, place and the answer buttons, and below who comes and the
 // calendar file. On computers everything is in one line. Details open below.
 import CalendarPlus from '@lucide/astro/icons/calendar-plus';
+import Lock from '@lucide/astro/icons/lock';
 import Pencil from '@lucide/astro/icons/pencil';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -49,6 +50,7 @@ const hasDetails = organizer || event.workshops.length > 0 || event.internalNote
   <div class:list={['leading-snug', !published && 'self-start']}>
     <h3 class="m-0 text-base! font-semibold"><span class="sr-only">{formatLong(event.eventDate)}: </span>{event.title ?? place}</h3>
     <p class="m-0 text-[0.95rem] text-ink-soft">{times ?? 'Uhrzeit offen'}{more && <span class="block lg:inline"><span class="max-lg:hidden">, </span>{more}</span>}</p>
+    {event.mentorsOnly && <p class="m-0 flex items-start gap-1.5 text-[0.95rem] font-medium"><Lock size={16} class="mt-1 shrink-0" aria-hidden="true" />Nur fürs Team</p>}
   </div>
   {!published && <span class:list={['marke col-start-3 row-start-1 self-start lg:col-start-5 lg:justify-self-end', event.status === 'draft' ? 'bg-ink-soft' : 'bg-danger']}>{event.status === 'draft' ? 'Entwurf' : 'Abgesagt'}</span>}
   {event.cancelReason && <p class="col-span-2 col-start-2 mt-1 mb-0">Grund: {event.cancelReason}</p>}
