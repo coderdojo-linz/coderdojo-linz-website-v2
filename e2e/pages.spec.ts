@@ -121,6 +121,21 @@ test('photos fill the width without becoming a thin strip, and the buttons reach
   await expect.poll(left).toBe(0);
 });
 
+test('the next event is on top of the first screen, with a calendar file', async ({ page, db }) => {
+  db.exec("UPDATE events SET status = 'cancelled', cancel_reason = 'Zoom geht nicht.' WHERE id = 'demo-online'");
+  await page.goto('/termine/');
+  const next = page.getByRole('region', { name: 'Nächster Termin' });
+  // Date, time and place, also on the smallest phone and below the note about the cancelled event.
+  await expect(next.getByRole('link', { name: 'Peter-Behrens-Platz 6, 4020 Linz' })).toBeInViewport({ ratio: 1 });
+  const link = next.getByRole('link', { name: 'In den Kalender eintragen' });
+  const file = await page.request.get((await link.getAttribute('href')) ?? '');
+  expect(file.headers()['content-type']).toBe('text/calendar; charset=utf-8');
+  expect(await file.text()).toContain('LOCATION:Grand Garage');
+  // Families who planned to come to the cancelled one must not overlook it.
+  await page.locator('p', { hasText: 'Abgesagt:' }).getByRole('link').click();
+  await expect(page.getByText('Dieser Termin ist abgesagt: Zoom geht nicht.')).toBeInViewport();
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('dates, tutorials and the menu can be read', async ({ page }) => {

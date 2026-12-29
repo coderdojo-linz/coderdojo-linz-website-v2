@@ -98,7 +98,7 @@
   .band-dark :where(h2)::after {
     @apply border-white;
   }
-  .band-dark :where(a:not(.knopf)) {
+  .band-dark :where(a:not(.knopf, .karte *)) {
     @apply text-white underline;
   }
   .knopf {

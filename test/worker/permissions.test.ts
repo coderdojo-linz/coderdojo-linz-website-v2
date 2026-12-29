@@ -32,8 +32,8 @@ const TABLE: [method: Method, route: string, path: string, body: object | undefi
   ['DELETE', '/api/invitations/[id]', '/api/invitations/i1', undefined, 'organizer'],
   ['PATCH', '/api/me', '/api/me', { displayName: 'Ich' }, 'mentor'],
 ];
-/** Better Auth protects its own endpoints, and the contact form is public. */
-const OTHERS = ['/api/auth/[...all]', '/api/contact'];
+/** Better Auth protects its own endpoints. The contact form and the calendar files are public. */
+const OTHERS = ['/api/auth/[...all]', '/api/contact', '/termine/kalender/[id].ics'];
 
 beforeEach(async () => {
   await addPerson('mentor');

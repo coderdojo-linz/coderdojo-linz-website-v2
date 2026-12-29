@@ -13,13 +13,13 @@
 - Join links lead minors into a video call. They are public only from 24 hours before, and until then they must not be in the HTML at all. Hiding with CSS or in a data attribute is not enough.
 - "24 hours before" is the same clock time on the previous day, also when daylight saving changes in between.
 - An online event may have no times of its own. Always use `eventTimes`, also for "has it started?".
-- Cancelled events stay visible with a public reason, because families may already have planned to come. Only drafts can be deleted.
+- Cancelled events stay visible with a public reason, because families may already have planned to come. `/termine` shows the next event that takes place on top, so a cancelled one before it must be mentioned there too. Only drafts can be deleted.
 - Answers survive when an event is moved. The organizer sees whom to ask. Do not reset them silently.
 - **Nobody is notified automatically**, and the dialogs say so. If you add notifications, change those texts.
 - Several events on one day are normal. Never use the date as a key.
 - Anchors such as `/termine/#08.01.2027` and `/termine/#Elektronikbasteln` are in old chat messages and must keep working.
 
-- **Calendar files leave our control.** People share their calendars and copies are never updated, so join links and internal notes must not be in them. The times are wall time with the zone `Europe/Vienna`; do not convert them to UTC.
+- **Calendar files leave our control.** People share their calendars and copies are never updated, so join links and internal notes must not be in them. The times are wall time with the zone `Europe/Vienna`; do not convert them to UTC. The public file is made from `toPublic`, so it cannot show more than the page.
 
 ## Saving
 
