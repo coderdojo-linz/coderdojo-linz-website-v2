@@ -136,6 +136,20 @@ test('the next event is on top of the first screen, with a calendar file', async
   await expect(page.getByText('Dieser Termin ist abgesagt: Zoom geht nicht.')).toBeInViewport();
 });
 
+test('the home page highlights the next event and lists the following ones once', async ({ page, foreignHosts }) => {
+  await page.goto('/');
+  const next = page.getByRole('region', { name: 'Nächster Termin' });
+  await expect(next).toContainText('Online-CoderDojo');
+  // Workshops are on the page "Termine" only.
+  await expect(next).not.toContainText('Scratch');
+  const href = (await next.getByRole('link', { name: 'In den Kalender eintragen' }).getAttribute('href')) ?? '';
+  expect((await page.request.get(href)).headers()['content-type']).toBe('text/calendar; charset=utf-8');
+  const later = page.locator('main a[href^="/termine/#"]');
+  await expect(later).toHaveCount(4);
+  await expect(later.first()).toContainText('Grand Garage');
+  await check(page, foreignHosts);
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('dates, tutorials and the menu can be read', async ({ page }) => {
