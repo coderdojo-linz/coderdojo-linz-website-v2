@@ -2,23 +2,26 @@
 // The next dates on the home page. The page itself is static; this part comes from the Worker (server:defer).
 import { logError } from '../lib/errors';
 import { formatDotted, formatLong } from '../lib/time';
+import NextEvent from './NextEvent.astro';
 
 // Not a normal import: the home page is rendered in Node, where the database does not exist.
-const { listPublic } = await import('../lib/events');
-const events = await listPublic()
-  .then((all) => all.slice(0, 5))
-  .catch((error: unknown) => {
-    logError('Termine auf der Startseite', error);
-    return undefined;
-  });
+const { listPublic, nextEvent } = await import('../lib/events');
+const events = await listPublic().catch((error: unknown) => {
+  logError('Termine auf der Startseite', error);
+  return undefined;
+});
+const next = nextEvent(events ?? []);
+// A cancelled event before the next one stays in the list below, where it is marked.
+const others = (events ?? []).filter((event) => event !== next).slice(0, 4);
 ---
 
 {!events && <p class="text-center">Die Termine können gerade nicht geladen werden. Versuche es bitte auf der Seite <a href="/termine/">Termine</a>.</p>}
 {events?.length === 0 && <p class="text-center">Zurzeit sind keine Termine geplant. Schau bald wieder vorbei!</p>}
+{next && <div class="mx-auto max-w-2xl"><NextEvent event={next} brief /></div>}
 {
-  events && events.length > 0 && (
-    <ul class="mx-auto max-w-2xl divide-y divide-white/30 border-y border-white/30">
-      {events.map((event) => (
+  others.length > 0 && (
+    <ul class:list={['mx-auto max-w-2xl divide-y divide-white/30 border-y border-white/30', next && 'mt-8']}>
+      {others.map((event) => (
         <li>
           <a href={`/termine/#${formatDotted(event.eventDate)}`} class="flex min-h-11 flex-col gap-x-4 py-3 no-underline! hover:underline! sm:flex-row sm:justify-between">
             <span class="font-semibold">

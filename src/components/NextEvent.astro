@@ -1,5 +1,5 @@
 ---
-// The next event, large and at the top of the page. All other dates are rows (EventRow.astro).
+// The next event as a large card, on the page "Termine" with all details and on the home page without them.
 import CalendarPlus from '@lucide/astro/icons/calendar-plus';
 import Clock from '@lucide/astro/icons/clock';
 import MapPin from '@lucide/astro/icons/map-pin';
@@ -10,21 +10,24 @@ import EventDetails from './EventDetails.astro';
 
 interface Props {
   event: PublicEvent;
-  id: string;
+  id?: string;
   /** Short code of a workshop to its anchor. */
-  anchors: string[];
+  anchors?: string[];
+  /** For the home page: no details, and one heading level lower, because the section has its own heading. */
+  brief?: boolean;
 }
-const { event, id, anchors } = Astro.props;
+const { event, id, anchors = [], brief = false } = Astro.props;
+const [Label, Day] = brief ? (['h3', 'h4'] as const) : (['h2', 'h3'] as const);
 const { location } = event;
 const icon = 'mt-1 shrink-0 text-brand';
 ---
 
 <section id={id} aria-labelledby="next-event" class="karte overflow-hidden text-left text-ink">
-  <h2 id="next-event" class="m-0 flex flex-wrap justify-between gap-x-4 bg-brand-strong px-5 py-2.5 text-left text-[1.05rem]! font-semibold text-white after:hidden! sm:px-8">
+  <Label id="next-event" class="m-0 flex flex-wrap justify-between gap-x-4 bg-brand-strong px-5 py-2.5 text-left text-[1.05rem]! font-semibold text-white after:hidden! sm:px-8">
     <span>Nächster Termin</span> <span>{formatDistance(event.eventDate)}</span>
-  </h2>
+  </Label>
   <div class="p-5 sm:p-8">
-    <h3 class="m-0 text-[1.6rem] leading-tight font-bold text-balance sm:text-[2.2rem]">{formatLong(event.eventDate)}</h3>
+    <Day class="m-0 text-[1.6rem] leading-tight font-bold text-balance sm:text-[2.2rem]">{formatLong(event.eventDate)}</Day>
     {event.title && <p class="mt-1 mb-0 text-lg font-medium text-ink-soft sm:text-xl">{event.title}</p>}
     <ul class="mt-4 space-y-2.5 text-lg">
       <li class="flex items-start gap-3">
@@ -59,6 +62,6 @@ const icon = 'mt-1 shrink-0 text-brand';
       </a>
       {!event.signupUrl && <span>Keine Anmeldung erforderlich.</span>}
     </div>
-    <EventDetails event={event} anchors={anchors} />
+    {!brief && <EventDetails event={event} anchors={anchors} />}
   </div>
 </section>
