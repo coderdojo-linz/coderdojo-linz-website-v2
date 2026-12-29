@@ -4,7 +4,7 @@
 
 - Design for 360 px and extend from there. Many kids and mentors use the website on nothing else.
 - The page never scrolls sideways. Wide things (code, tables) scroll inside their own box.
-- The most frequent action comes first: on the mentors' start page, the next event and its three answers are visible without scrolling.
+- The most frequent action comes first: on the mentors' start page, the next event and its three answers are visible without scrolling, on `/termine` the next event with its calendar file.
 - Lists become cards, not wide tables. Nothing depends on hovering.
 - The e2e tests check width, target size (44 px), font size of inputs (16 px, otherwise iPhones zoom in) and contrast. If one fails, fix the page and not the limit.
 

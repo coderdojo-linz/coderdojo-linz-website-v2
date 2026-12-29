@@ -59,9 +59,19 @@ export function isAnswerOpen(event: Times, workshops: WorkshopTimes[], now = vie
   return times ? !isReached(now, event.eventDate, times.start) : now.date <= event.eventDate;
 }
 
+/** An event without a time lasts until the end of the day. */
+export const isOver = (eventDate: string, times: { end: string } | undefined, now = viennaClock()) =>
+  times ? isReached(now, eventDate, times.end) : now.date > eventDate;
+
 /** Join links are public from the same clock time on the previous day. */
 export const isJoinLinkPublic = (eventDate: string, startTime: string, now = viennaClock()) =>
   isReached(now, addDays(eventDate, -1), startTime);
+
+/** heute, morgen, in 10 Tagen */
+export function formatDistance(date: string, today = viennaClock().date): string {
+  const days = (Date.parse(date) - Date.parse(today)) / 86_400_000;
+  return days === 0 ? 'heute' : days === 1 ? 'morgen' : `in ${days} Tagen`;
+}
 
 const asDate = (date: string) => new Date(`${date}T12:00:00Z`);
 const long = new Intl.DateTimeFormat('de-AT', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });

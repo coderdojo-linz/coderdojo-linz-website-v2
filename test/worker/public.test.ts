@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { assignAnchors } from '../../src/lib/anchors';
 import { cleanUp } from '../../src/lib/clean-up';
 import { env } from '../../src/lib/config';
-import { listPast, listPublic, listUpcoming } from '../../src/lib/events';
+import { listPast, listPublic, listUpcoming, nextEvent } from '../../src/lib/events';
 import { renderMarkdown } from '../../src/lib/markdown';
-import { formatLong, formatShort, viennaClock } from '../../src/lib/time';
+import { formatDistance, formatLong, formatShort, viennaClock } from '../../src/lib/time';
 import { addEvent, addPerson, addWorkshop, count } from './helpers';
 
 const at = (iso: string) => viennaClock(new Date(iso));
@@ -22,12 +22,30 @@ describe('dates', () => {
     expect(formatLong('2027-01-08')).toBe('Freitag, 8. Jänner 2027');
     expect(formatShort('2027-01-08')).toBe('Fr 08.01.2027');
   });
+  it('say how far away an event is, also across a clock change', () => {
+    expect(formatDistance('2027-01-08', '2027-01-08')).toBe('heute');
+    expect(formatDistance('2027-01-08', '2027-01-07')).toBe('morgen');
+    expect(formatDistance('2027-04-02', '2027-03-26')).toBe('in 7 Tagen');
+  });
   it('a clock change does not move anything', () => {
     expect(at('2027-03-28T00:59:00Z')).toEqual({ date: '2027-03-28', time: '01:59' });
     expect(at('2027-03-28T01:00:00Z')).toEqual({ date: '2027-03-28', time: '03:00' });
     expect(at('2027-10-31T00:59:00Z')).toEqual({ date: '2027-10-31', time: '02:59' });
     expect(at('2027-10-31T01:00:00Z')).toEqual({ date: '2027-10-31', time: '02:00' });
   });
+});
+
+it('the next event is one that is neither cancelled nor over', async () => {
+  const times = { startTime: '16:00', endTime: '18:00' };
+  await addEvent('cancelled', { eventDate: '2027-01-08', ...times, status: 'cancelled' });
+  await addEvent('today', { eventDate: '2027-01-22', ...times });
+  await addEvent('no-time', { eventDate: '2027-02-05' });
+  const next = async (iso: string) => nextEvent(await listPublic(at(iso)), at(iso))?.id;
+  expect(await next('2027-01-08T09:00:00Z')).toBe('today');
+  expect(await next('2027-01-22T16:59:59Z')).toBe('today');
+  expect(await next('2027-01-22T17:00:00Z')).toBe('no-time');
+  expect(await next('2027-02-05T22:59:59Z')).toBe('no-time');
+  expect(await next('2027-02-05T23:00:00Z')).toBeUndefined();
 });
 
 it('drafts and internal notes never appear in public', async () => {

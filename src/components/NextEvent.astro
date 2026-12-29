@@ -1,0 +1,64 @@
+---
+// The next event, large and at the top of the page. All other dates are rows (EventRow.astro).
+import CalendarPlus from '@lucide/astro/icons/calendar-plus';
+import Clock from '@lucide/astro/icons/clock';
+import MapPin from '@lucide/astro/icons/map-pin';
+import Monitor from '@lucide/astro/icons/monitor';
+import type { PublicEvent } from '../lib/events';
+import { formatDistance, formatLong } from '../lib/time';
+import EventDetails from './EventDetails.astro';
+
+interface Props {
+  event: PublicEvent;
+  id: string;
+  /** Short code of a workshop to its anchor. */
+  anchors: string[];
+}
+const { event, id, anchors } = Astro.props;
+const { location } = event;
+const icon = 'mt-1 shrink-0 text-brand';
+---
+
+<section id={id} aria-labelledby="next-event" class="karte overflow-hidden text-left text-ink">
+  <h2 id="next-event" class="m-0 flex flex-wrap justify-between gap-x-4 bg-brand-strong px-5 py-2.5 text-left text-[1.05rem]! font-semibold text-white after:hidden! sm:px-8">
+    <span>Nächster Termin</span> <span>{formatDistance(event.eventDate)}</span>
+  </h2>
+  <div class="p-5 sm:p-8">
+    <h3 class="m-0 text-[1.6rem] leading-tight font-bold text-balance sm:text-[2.2rem]">{formatLong(event.eventDate)}</h3>
+    {event.title && <p class="mt-1 mb-0 text-lg font-medium text-ink-soft sm:text-xl">{event.title}</p>}
+    <ul class="mt-4 space-y-2.5 text-lg">
+      <li class="flex items-start gap-3">
+        <Clock size={22} class={icon} aria-hidden="true" />
+        <strong>{event.times ? `${event.times.start} – ${event.times.end} Uhr` : 'Die Uhrzeit folgt.'}</strong>
+      </li>
+      {
+        location && (
+          <li class="flex items-start gap-3">
+            <MapPin size={22} class={icon} aria-hidden="true" />
+            <span>
+              {location.websiteUrl ? <a href={location.websiteUrl} target="_blank" rel="noopener" class="font-bold">{location.name}</a> : <strong>{location.name}</strong>}{location.detail && `, ${location.detail}`}
+              <br />
+              {location.mapsUrl ? <a href={location.mapsUrl} target="_blank" rel="noopener" class="inline-block py-1 text-base">{location.address}</a> : <span class="text-base">{location.address}</span>}
+            </span>
+          </li>
+        )
+      }
+      {
+        event.isOnline && (
+          <li class="flex items-start gap-3">
+            <Monitor size={22} class={icon} aria-hidden="true" />
+            <span><strong>Online</strong>, zu Hause am Computer via Zoom</span>
+          </li>
+        )
+      }
+    </ul>
+    <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+      {event.signupUrl && <a class="knopf max-sm:w-full" href={event.signupUrl} target="_blank" rel="noopener">Zur Anmeldung</a>}
+      <a class:list={['knopf max-sm:w-full', event.signupUrl && 'knopf-hell']} href={`/termine/kalender/${event.id}.ics`}>
+        <CalendarPlus size={20} class="shrink-0" aria-hidden="true" />In den Kalender eintragen
+      </a>
+      {!event.signupUrl && <span>Keine Anmeldung erforderlich.</span>}
+    </div>
+    <EventDetails event={event} anchors={anchors} />
+  </div>
+</section>

@@ -74,7 +74,7 @@ test('an organizer creates, publishes and cancels an event, and the public page 
   await page.getByRole('button', { name: 'Speichern und veröffentlichen' }).click();
   await expect(page.getByText('Veröffentlicht.')).toBeVisible();
   await page.goto('/termine/#09.01.2099');
-  const card = page.locator('main li.karte', { hasText: 'CoderDojo Test' });
+  const card = page.locator('main li', { hasText: 'CoderDojo Test' });
   await expect(card).toContainText('16:00 – 18:00 Uhr');
 
   await page.goto(editor);

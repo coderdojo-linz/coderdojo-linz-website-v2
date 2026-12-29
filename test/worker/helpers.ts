@@ -7,7 +7,9 @@ export const INTERN = 'https://intern.example.org';
 export const PUBLIC = 'https://linz.example.org';
 
 type Methods = Partial<Record<'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', APIRoute>>;
-export const routes = Object.entries(import.meta.glob<Methods>('/src/pages/api/**/*.ts', { eager: true })).map(([file, module]) => {
+export const routes = Object.entries(
+  import.meta.glob<Methods>(['/src/pages/api/**/*.ts', '/src/pages/termine/**/*.ts'], { eager: true }),
+).map(([file, module]) => {
   const route = file.replace('/src/pages', '').replace(/(\/index)?\.ts$/, '');
   const names = [...route.matchAll(/\[(?:\.\.\.)?(\w+)\]/g)].map((m) => m[1] ?? '');
   const pattern = new RegExp(`^${route.replace(/\[\.\.\.\w+\]/g, '(.+)').replace(/\[\w+\]/g, '([^/]+)')}$`);

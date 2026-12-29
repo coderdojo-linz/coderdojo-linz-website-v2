@@ -1,4 +1,4 @@
-import type { EventView } from './events';
+import type { PublicEvent, PublicWorkshop } from './events';
 import { SITE_NAME } from './site';
 import { addDays } from './time';
 
@@ -41,11 +41,17 @@ function fold(line: string): string {
   return result;
 }
 
+/** What a calendar entry shows. The mentor area and the public page both have it, so a mentor who uses both gets one entry. */
+type CalendarEvent = Pick<PublicEvent, 'id' | 'eventDate' | 'title' | 'isOnline' | 'times'> & {
+  location: Pick<NonNullable<PublicEvent['location']>, 'name' | 'detail' | 'address'> | null;
+  workshops: Pick<PublicWorkshop, 'title' | 'startTime' | 'endTime' | 'cancelled'>[];
+};
+
 /**
  * One event as an iCalendar file (RFC 5545). People share their calendars, so join links and internal notes stay out.
  * The id never changes, so that calendar apps can replace an older copy when the file is downloaded again.
  */
-export function toCalendar(event: EventView, url: string, now = new Date()): string {
+export function toCalendar(event: CalendarEvent, url: string, now = new Date()): string {
   const { eventDate, times, location } = event;
   const day = compact(eventDate);
   const at = (time: string) => `;TZID=Europe/Vienna:${day}T${compact(time)}00`;
@@ -71,3 +77,12 @@ export function toCalendar(event: EventView, url: string, now = new Date()): str
   ];
   return `${lines.map(fold).join('\r\n')}\r\n`;
 }
+
+export const calendarResponse = (event: CalendarEvent, url: string) =>
+  new Response(toCalendar(event, url), {
+    headers: {
+      'content-type': 'text/calendar; charset=utf-8',
+      // "inline", because iPhones then offer to add the event. With "attachment" they only save a file.
+      'content-disposition': `inline; filename="coderdojo-${event.eventDate}.ics"`,
+    },
+  });

@@ -1,0 +1,43 @@
+---
+// One of the later dates in the public list. The next one is in NextEvent.astro.
+import CalendarPlus from '@lucide/astro/icons/calendar-plus';
+import type { PublicEvent } from '../lib/events';
+import { formatLong, formatShort, formatWeekday } from '../lib/time';
+import EventDetails from './EventDetails.astro';
+
+interface Props {
+  event: PublicEvent;
+  id: string;
+  /** Short code of a workshop to its anchor. */
+  anchors: string[];
+}
+const { event, id, anchors } = Astro.props;
+const { location } = event;
+const place = event.isOnline ? 'Online' : (location?.name ?? 'Ort noch offen');
+const times = event.times ? `${event.times.start} – ${event.times.end} Uhr` : 'Die Uhrzeit folgt.';
+const more = [event.title && place, location?.detail].filter(Boolean).join(', ');
+---
+
+<li id={id} class="grid grid-cols-[2.75rem_minmax(0,1fr)_auto] gap-x-3 border-b border-line px-4 py-3 sm:gap-x-5 sm:px-5">
+  <p aria-hidden="true" class:list={['row-span-2 m-0 text-center text-sm leading-tight', event.cancelled && 'text-ink-soft']}>
+    {formatWeekday(event.eventDate)}
+    <span class:list={['block text-[1.75rem] leading-none font-bold tracking-normal', event.cancelled && 'line-through']}>{Number(event.eventDate.slice(8))}</span>
+  </p>
+  <h4 class="m-0 text-lg leading-snug font-semibold"><span class="sr-only">{formatLong(event.eventDate)}: </span>{event.title ?? place}</h4>
+  {
+    event.cancelled ? (
+      <span class="marke self-start bg-danger">Abgesagt</span>
+    ) : (
+      <a href={`/termine/kalender/${event.id}.ics`} class="-my-2.5 flex min-h-11 items-center gap-1.5 self-start text-[0.95rem]">
+        <CalendarPlus size={18} class="shrink-0" aria-hidden="true" />
+        <span>Kalender<span class="sr-only">: {formatShort(event.eventDate)}</span></span>
+      </a>
+    )
+  }
+  <div class="col-span-2 col-start-2 leading-snug">
+    <p class="m-0 text-ink-soft">{times}{more && `, ${more}`}</p>
+    {location && <p class="m-0">{location.mapsUrl ? <a href={location.mapsUrl} target="_blank" rel="noopener" class="inline-block py-1">{location.address}</a> : location.address}</p>}
+    {event.signupUrl && <p class="mt-2 mb-0"><a class="knopf px-4" href={event.signupUrl} target="_blank" rel="noopener">Zur Anmeldung</a></p>}
+  </div>
+  <div class="col-span-full sm:col-span-2 sm:col-start-2"><EventDetails event={event} anchors={anchors} /></div>
+</li>

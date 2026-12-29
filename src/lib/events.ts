@@ -2,7 +2,7 @@ import { and, asc, desc, eq, gte, inArray, lt, ne, sql } from 'drizzle-orm';
 import { db, newId, nowIso, schema } from './db';
 import { ApiError } from './errors';
 import type { EventRow, LocationRow, RegistrationRow, WorkshopRow } from './schema';
-import { addMonths, eventTimes, isAnswerOpen, isJoinLinkPublic, viennaClock, type WallTime } from './time';
+import { addMonths, eventTimes, isAnswerOpen, isJoinLinkPublic, isOver, viennaClock, type WallTime } from './time';
 import type { CreateEvents, RegistrationInput, UpdateEvent } from './validation';
 
 const { events, locations, people, registrations, workshopMentors, workshops } = schema;
@@ -80,7 +80,7 @@ export type PublicWorkshop = Pick<
   /** The link exists, but is not public yet. */
   joinLater: boolean;
 };
-export type PublicEvent = Pick<EventRow, 'eventDate' | 'title' | 'isOnline' | 'signupUrl' | 'publicNote' | 'cancelReason'> & {
+export type PublicEvent = Pick<EventRow, 'id' | 'eventDate' | 'title' | 'isOnline' | 'signupUrl' | 'publicNote' | 'cancelReason'> & {
   cancelled: boolean;
   times: EventView['times'];
   location: Pick<LocationRow, 'name' | 'detail' | 'address' | 'websiteUrl' | 'mapsUrl'> | null;
@@ -89,9 +89,10 @@ export type PublicEvent = Pick<EventRow, 'eventDate' | 'title' | 'isOnline' | 's
 
 /** Everything that is not meant for the public stays behind here: drafts, internal notes, early join links. */
 export function toPublic(event: EventView, now: WallTime = viennaClock()): PublicEvent {
-  const { eventDate, title, isOnline, signupUrl, publicNote, times, location } = event;
+  const { id, eventDate, title, isOnline, signupUrl, publicNote, times, location } = event;
   const cancelled = event.status === 'cancelled';
   return {
+    id,
     eventDate,
     title,
     isOnline,
@@ -131,6 +132,16 @@ export function toPublic(event: EventView, now: WallTime = viennaClock()): Publi
 export async function listPublic(now = viennaClock()): Promise<PublicEvent[]> {
   const rows = await load(and(gte(events.eventDate, now.date), ne(events.status, 'draft')));
   return rows.map((event) => toPublic(event, now));
+}
+
+/** The event that families can come to next. Nobody can come to one that is cancelled or over. */
+export const nextEvent = (list: PublicEvent[], now = viennaClock()) =>
+  list.find((event) => !event.cancelled && !isOver(event.eventDate, event.times, now));
+
+/** One event for its public calendar file. Drafts, cancelled and past events have none. */
+export async function getPublicEvent(id: string, now = viennaClock()): Promise<PublicEvent | undefined> {
+  const [row] = await load(and(eq(events.id, id), gte(events.eventDate, now.date), eq(events.status, 'published')));
+  return row && toPublic(row, now);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
