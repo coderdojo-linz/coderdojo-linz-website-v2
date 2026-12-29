@@ -38,6 +38,8 @@ const eventFields = z.object({
   locationId: optional(60, 'Ort'),
   isOnline: z.boolean(),
   status: z.enum(['draft', 'published', 'cancelled']),
+  // No default: a form that forgets it must fail and not make a meeting of the mentors public.
+  mentorsOnly: z.boolean(),
   signupUrl: optionalUrl,
   publicNote: optional(4000, 'Öffentlicher Hinweis'),
   cancelReason: optional(500, 'Grund der Absage'),
@@ -54,7 +56,8 @@ function checkEvent(event: EventFields, ctx: z.RefinementCtx<EventFields>) {
   if (event.isOnline && event.locationId) problem('locationId', 'Ein Online-Termin hat keinen Ort.');
   if (event.status !== 'draft' && !event.isOnline && !event.locationId)
     problem('locationId', 'Wähle einen Ort, bevor du den Termin veröffentlichst.');
-  if (event.status === 'cancelled' && !event.cancelReason) problem('cancelReason', 'Gib einen Grund an. Er ist öffentlich zu sehen.');
+  if (event.status === 'cancelled' && !event.cancelReason)
+    problem('cancelReason', event.mentorsOnly ? 'Gib einen Grund an.' : 'Gib einen Grund an. Er ist öffentlich zu sehen.');
 }
 
 export const createEventsSchema = eventFields

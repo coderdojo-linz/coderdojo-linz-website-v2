@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { expect, it } from 'vitest';
 import { importEvents, type LegacyEvent } from '../../scripts/lib/legacy-events.ts';
@@ -10,7 +10,7 @@ const context = { now: '2026-12-25T00:00:00.000Z', id: () => `id-${++n}` };
 
 function database() {
   const db = new DatabaseSync(':memory:');
-  db.exec(readFileSync('migrations/0000_anfang.sql', 'utf8'));
+  for (const file of globSync('migrations/*.sql').sort()) db.exec(readFileSync(file, 'utf8'));
   return db;
 }
 

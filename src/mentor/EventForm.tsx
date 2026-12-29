@@ -30,6 +30,7 @@ export interface EventValues {
   locationId: string | null;
   isOnline: boolean;
   status: 'draft' | 'published' | 'cancelled';
+  mentorsOnly: boolean;
   signupUrl: string | null;
   publicNote: string | null;
   cancelReason: string | null;
@@ -58,6 +59,7 @@ const EMPTY: EventValues = {
   locationId: null,
   isOnline: false,
   status: 'draft',
+  mentorsOnly: false,
   signupUrl: null,
   publicNote: null,
   cancelReason: null,
@@ -112,8 +114,12 @@ export default function EventForm({ event, locations, coming = [], missingLink =
     if (!(await save('cancelled', 'Der Termin ist abgesagt.'))) return;
     const place = values.isOnline ? 'online' : locations.find((l) => l.id === values.locationId)?.name;
     const details = [values.startTime && `${values.startTime} – ${values.endTime}`, place].filter(Boolean).join(', ');
+    const what = values.mentorsOnly ? 'Treffen für Mentorinnen und Mentoren' : 'CoderDojo';
+    const more = values.mentorsOnly
+      ? `Alle Termine: ${location.origin}/mentoren-bereich`
+      : `Bitte sagt es weiter. Alle Termine: ${publicUrl}/termine/`;
     setMessage(
-      `Hallo! Unser CoderDojo am ${formatLong(values.eventDate)}${details && ` (${details})`} muss leider entfallen.\n\nGrund: ${values.cancelReason}\n\nBitte sagt es weiter. Alle Termine: ${publicUrl}/termine/`,
+      `Hallo! Unser ${what} am ${formatLong(values.eventDate)}${details && ` (${details})`} muss leider entfallen.\n\nGrund: ${values.cancelReason}\n\n${more}`,
     );
   }
 
@@ -142,6 +148,12 @@ export default function EventForm({ event, locations, coming = [], missingLink =
         />
       )}
       <Checkbox
+        label="Nur für Mentorinnen und Mentoren"
+        hint="Der Termin steht nur hier im Mentorenbereich und nie auf der öffentlichen Website."
+        checked={values.mentorsOnly}
+        onValue={(mentorsOnly) => change({ mentorsOnly })}
+      />
+      <Checkbox
         label="Findet online statt"
         checked={values.isOnline}
         onValue={(isOnline) => change({ isOnline, ...(isOnline ? { locationId: null } : {}) })}
@@ -159,14 +171,19 @@ export default function EventForm({ event, locations, coming = [], missingLink =
       </div>
       {values.isOnline && <p className="text-sm text-ink-soft">Ohne eigene Zeiten gilt die Zeit vom ersten bis zum letzten Workshop.</p>}
       <TextField label="Titel (nur bei besonderen Terminen)" maxLength={120} {...bind('title')} error={fields['title']} />
-      <TextArea label="Öffentlicher Hinweis" hint={MarkdownHint} maxLength={4000} {...bind('publicNote')} error={fields['publicNote']} />
-      <TextField
-        label="Link zur Anmeldung (nur wenn nötig)"
-        type="url"
-        placeholder="https://"
-        {...bind('signupUrl')}
-        error={fields['signupUrl']}
-      />
+      {/* Both are for families. The texts are kept, in case somebody ticked the box by mistake, and errors stay visible. */}
+      {(!values.mentorsOnly || fields['publicNote']) && (
+        <TextArea label="Öffentlicher Hinweis" hint={MarkdownHint} maxLength={4000} {...bind('publicNote')} error={fields['publicNote']} />
+      )}
+      {(!values.mentorsOnly || fields['signupUrl']) && (
+        <TextField
+          label="Link zur Anmeldung (nur wenn nötig)"
+          type="url"
+          placeholder="https://"
+          {...bind('signupUrl')}
+          error={fields['signupUrl']}
+        />
+      )}
       <TextArea
         label="Interne Notiz"
         hint="Nur für angemeldete Mentorinnen und Mentoren."
@@ -175,7 +192,12 @@ export default function EventForm({ event, locations, coming = [], missingLink =
         error={fields['internalNote']}
       />
       {status === 'cancelled' && (
-        <TextField label="Grund der Absage (öffentlich)" maxLength={500} {...bind('cancelReason')} error={fields['cancelReason']} />
+        <TextField
+          label={values.mentorsOnly ? 'Grund der Absage' : 'Grund der Absage (öffentlich)'}
+          maxLength={500}
+          {...bind('cancelReason')}
+          error={fields['cancelReason']}
+        />
       )}
       {missingLink && status !== 'cancelled' && (
         <p className="border-l-8 border-[#f8b732] bg-surface-muted px-4 py-3">
@@ -249,7 +271,10 @@ export default function EventForm({ event, locations, coming = [], missingLink =
         <Dialog title={message ? 'Termin abgesagt' : 'Termin absagen'} onClose={() => setCancelling(false)}>
           {message ? (
             <div className="space-y-4">
-              <p>Der Termin bleibt mit dem Hinweis „Abgesagt“ auf der Website. Verständige bitte jetzt die anderen:</p>
+              <p>
+                Der Termin bleibt mit dem Hinweis „Abgesagt“ {values.mentorsOnly ? 'im Mentorenbereich' : 'auf der Website'}. Verständige
+                bitte jetzt die anderen:
+              </p>
               <ShareText label="Nachricht für den Chat" title="CoderDojo abgesagt" text={message} />
               <button type="button" className="knopf knopf-hell" onClick={() => setCancelling(false)}>
                 Fertig
@@ -261,7 +286,12 @@ export default function EventForm({ event, locations, coming = [], missingLink =
                 Niemand wird automatisch verständigt. Du bekommst nach dem Absagen eine fertige Nachricht für den Chat.
               </p>
               <p>{coming.length > 0 ? `Zugesagt haben: ${names(coming)}` : 'Bisher hat niemand zugesagt.'}</p>
-              <TextField label="Grund (öffentlich zu sehen)" maxLength={500} {...bind('cancelReason')} error={fields['cancelReason']} />
+              <TextField
+                label={values.mentorsOnly ? 'Grund' : 'Grund (öffentlich zu sehen)'}
+                maxLength={500}
+                {...bind('cancelReason')}
+                error={fields['cancelReason']}
+              />
               <div className="flex flex-wrap gap-3">
                 <button type="button" className="knopf knopf-gefahr" disabled={request.busy} onClick={cancel}>
                   Termin absagen

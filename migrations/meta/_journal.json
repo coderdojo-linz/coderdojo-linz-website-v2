@@ -8,6 +8,13 @@
       "when": 1798194620201,
       "tag": "0000_anfang",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1798548170771,
+      "tag": "0001_mentors_only",
+      "breakpoints": true
     }
   ]
 }

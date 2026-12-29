@@ -175,6 +175,8 @@ export const events = sqliteTable(
     status: text('status', { enum: ['draft', 'published', 'cancelled'] })
       .notNull()
       .default('draft'),
+    /** Only for the mentor area, never on the public website. No check, because adding one would rebuild the table. */
+    mentorsOnly: integer('mentors_only', { mode: 'boolean' }).notNull().default(false),
     signup: text('signup', { enum: ['not_needed', 'external'] })
       .notNull()
       .default('not_needed'),

@@ -113,6 +113,7 @@ export const EVENT = {
   locationId: 'garage',
   isOnline: false,
   status: 'published',
+  mentorsOnly: false,
   signupUrl: '',
   publicNote: '',
   cancelReason: '',

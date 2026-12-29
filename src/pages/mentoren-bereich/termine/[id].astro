@@ -43,7 +43,7 @@ const boxTitle = 'min-h-11 py-2.5 text-lg font-medium';
           data={{
             event: {
               id: event.id, rev: event.rev, eventDate: event.eventDate, startTime: event.startTime, endTime: event.endTime, title: event.title, locationId: event.locationId, isOnline: event.isOnline,
-              status: event.status, signupUrl: event.signupUrl, publicNote: event.publicNote, cancelReason: event.cancelReason, internalNote: event.internalNote,
+              status: event.status, mentorsOnly: event.mentorsOnly, signupUrl: event.signupUrl, publicNote: event.publicNote, cancelReason: event.cancelReason, internalNote: event.internalNote,
             },
             locations: locations.filter((l) => l.active || l.id === event.locationId).map(({ id, name, defaultStart, defaultEnd }) => ({ id, name, defaultStart, defaultEnd })),
             coming: answers.filter((a) => a.status !== 'no').map(({ name, status }) => ({ name, status })),

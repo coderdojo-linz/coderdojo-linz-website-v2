@@ -110,6 +110,18 @@ export function seed(legacy: LegacyEvent[], today: string): string[] {
       internal_note: 'Ort noch offen, wir warten auf eine Zusage.',
       ...stamp,
     }),
+    insert('events', {
+      id: 'demo-intern',
+      event_date: addDays(friday, 21),
+      start_time: '18:00',
+      end_time: '20:00',
+      title: 'Planung für das nächste Halbjahr',
+      location_id: 'wissensturm',
+      status: 'published',
+      mentors_only: 1,
+      internal_note: 'Bring deine Ideen für neue Workshops mit.',
+      ...stamp,
+    }),
     insert('registrations', { event_id: 'demo-online', person_id: 'demo-mia', status: 'yes', updated_at: now, updated_by: 'demo-mia' }),
     insert('registrations', {
       event_id: 'demo-online',

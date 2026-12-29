@@ -58,6 +58,17 @@ it('drafts and internal notes never appear in public', async () => {
   expect(await listUpcoming()).toHaveLength(2);
 });
 
+it('meetings of the mentors never appear in public, not even when they are cancelled', async () => {
+  const row = { mentorsOnly: true, title: 'GEHEIM', eventDate: '2027-01-08' };
+  await addEvent('meeting', row);
+  await addEvent('cancelled', { ...row, status: 'cancelled', cancelReason: 'GEHEIM' });
+  await addEvent('e1', { eventDate: '2027-01-22' });
+  const events = await listPublic(at('2027-01-02T12:00:00Z'));
+  expect(events.map((event) => event.id)).toEqual(['e1']);
+  expect(nextEvent(events, at('2027-01-02T12:00:00Z'))?.id).toBe('e1');
+  expect(await listUpcoming(at('2027-01-02T12:00:00Z'))).toHaveLength(3);
+});
+
 describe('join links', () => {
   // [day of the workshop, last moment without the link, first moment with the link]
   it.each([
