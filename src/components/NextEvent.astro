@@ -47,6 +47,14 @@ const icon = 'mt-1 shrink-0 text-brand';
         )
       }
       {
+        event.otherLocation && (
+          <li class="flex items-start gap-3">
+            <MapPin size={22} class={icon} aria-hidden="true" />
+            <strong class="min-w-0 wrap-anywhere">{event.otherLocation}</strong>
+          </li>
+        )
+      }
+      {
         event.isOnline && (
           <li class="flex items-start gap-3">
             <Monitor size={22} class={icon} aria-hidden="true" />

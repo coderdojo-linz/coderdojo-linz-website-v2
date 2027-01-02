@@ -171,11 +171,13 @@ export const events = sqliteTable(
     /** Empty for a regular CoderDojo. */
     title: text('title'),
     locationId: text('location_id').references(() => locations.id, { onDelete: 'restrict' }),
+    /** A place that is used once and therefore not in the list: free text, written by an organizer. */
+    otherLocation: text('other_location'),
     isOnline: integer('is_online', { mode: 'boolean' }).notNull().default(false),
     status: text('status', { enum: ['draft', 'published', 'cancelled'] })
       .notNull()
       .default('draft'),
-    /** Only for the mentor area, never on the public website. No check, because adding one would rebuild the table. */
+    /** Only for the mentor area, never on the public website. */
     mentorsOnly: integer('mentors_only', { mode: 'boolean' }).notNull().default(false),
     signup: text('signup', { enum: ['not_needed', 'external'] })
       .notNull()
@@ -205,8 +207,15 @@ export const events = sqliteTable(
     check('events_time_order', sql`${t.startTime} IS NULL OR ${t.startTime} < ${t.endTime}`),
     check('events_signup_link', sql`(${t.signup} = 'external') = (${t.signupUrl} IS NOT NULL)`),
     check('events_cancel_reason', sql`${t.cancelReason} IS NULL OR ${t.status} = 'cancelled'`),
-    check('events_online_location', sql`${t.isOnline} = 0 OR ${t.locationId} IS NULL`),
-    check('events_place', sql`${t.status} = 'draft' OR ${t.isOnline} = 1 OR ${t.locationId} IS NOT NULL`),
+    check('events_mentors_only', sql`${t.mentorsOnly} IN (0,1)`),
+    check('events_other_location', sql`length(${t.otherLocation}) BETWEEN 1 AND 200`),
+    check('events_online_location', sql`${t.isOnline} = 0 OR (${t.locationId} IS NULL AND ${t.otherLocation} IS NULL)`),
+    check('events_one_location', sql`${t.locationId} IS NULL OR ${t.otherLocation} IS NULL`),
+    // Only the mentors can be told about a meeting whose place is still open.
+    check(
+      'events_place',
+      sql`${t.status} = 'draft' OR ${t.isOnline} = 1 OR ${t.mentorsOnly} = 1 OR ${t.locationId} IS NOT NULL OR ${t.otherLocation} IS NOT NULL`,
+    ),
   ],
 );
 

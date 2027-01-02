@@ -116,7 +116,7 @@ export function seed(legacy: LegacyEvent[], today: string): string[] {
       start_time: '18:00',
       end_time: '20:00',
       title: 'Planung für das nächste Halbjahr',
-      location_id: 'wissensturm',
+      other_location: 'Gasthaus Beispiel, Musterstraße 1, 4020 Linz',
       status: 'published',
       mentors_only: 1,
       internal_note: 'Bring deine Ideen für neue Workshops mit.',

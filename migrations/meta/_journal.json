@@ -15,6 +15,13 @@
       "when": 1798548170771,
       "tag": "0001_mentors_only",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798899369903,
+      "tag": "0002_other_location",
+      "breakpoints": true
     }
   ]
 }

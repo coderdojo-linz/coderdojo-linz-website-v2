@@ -36,6 +36,11 @@ const eventFields = z.object({
   endTime: optionalTime,
   title: optional(120, 'Titel'),
   locationId: optional(60, 'Ort'),
+  /** NULL: not used. Empty: somebody chose "Anderer Ort" and forgot to write it down. */
+  otherLocation: trimmed(200, 'Ort')
+    .nullish()
+    .transform((v) => v ?? null)
+    .refine((v) => v !== '', 'Schreib den Ort hierher oder wähle „Noch offen“.'),
   isOnline: z.boolean(),
   status: z.enum(['draft', 'published', 'cancelled']),
   // No default: a form that forgets it must fail and not make a meeting of the mentors public.
@@ -53,8 +58,12 @@ function checkEvent(event: EventFields, ctx: z.RefinementCtx<EventFields>) {
     problem(event.startTime ? 'endTime' : 'startTime', 'Gib Beginn und Ende an oder keines von beiden.');
   else if (event.startTime && event.endTime && event.startTime >= event.endTime)
     problem('endTime', 'Das Ende muss nach dem Beginn liegen.');
-  if (event.isOnline && event.locationId) problem('locationId', 'Ein Online-Termin hat keinen Ort.');
-  if (event.status !== 'draft' && !event.isOnline && !event.locationId)
+  const hasPlace = !!event.locationId || !!event.otherLocation;
+  if (event.isOnline && hasPlace) problem('locationId', 'Ein Online-Termin hat keinen Ort.');
+  if (event.locationId && event.otherLocation)
+    problem('locationId', 'Wähle einen Ort aus der Liste oder gib einen anderen an, nicht beides.');
+  // Families have to know where to go. The mentors can agree on a place later.
+  if (event.status !== 'draft' && !event.mentorsOnly && !event.isOnline && !hasPlace)
     problem('locationId', 'Wähle einen Ort, bevor du den Termin veröffentlichst.');
   if (event.status === 'cancelled' && !event.cancelReason)
     problem('cancelReason', event.mentorsOnly ? 'Gib einen Grund an.' : 'Gib einen Grund an. Er ist öffentlich zu sehen.');

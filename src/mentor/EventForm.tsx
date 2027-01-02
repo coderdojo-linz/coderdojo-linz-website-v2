@@ -28,6 +28,7 @@ export interface EventValues {
   endTime: string | null;
   title: string | null;
   locationId: string | null;
+  otherLocation: string | null;
   isOnline: boolean;
   status: 'draft' | 'published' | 'cancelled';
   mentorsOnly: boolean;
@@ -51,12 +52,15 @@ interface Props {
   publicUrl: string;
 }
 
+/** The usual times of the club, for new events. */
+const USUAL = { startTime: '16:00', endTime: '18:00' };
+const NO_TIMES = { startTime: null, endTime: null };
 const EMPTY: EventValues = {
   eventDate: '',
-  startTime: null,
-  endTime: null,
+  ...USUAL,
   title: null,
   locationId: null,
+  otherLocation: null,
   isOnline: false,
   status: 'draft',
   mentorsOnly: false,
@@ -66,14 +70,20 @@ const EMPTY: EventValues = {
   internalNote: null,
 };
 
+/** In the list of places. Not a possible id, see slug in locations.ts. */
+const OTHER = '*';
+
 export const names = (people: Affected[]) => people.map((p) => (p.status === 'maybe' ? `${p.name} (vielleicht)` : p.name)).join(', ');
 
 export default function EventForm({ event, locations, coming = [], missingLink = false, publicUrl }: Props) {
   const { values, change, bind } = useValues<EventValues>(event ?? EMPTY);
+  // Separate from the text, so that it is still there when somebody looks at the other places and comes back.
+  const [other, setOther] = useState(!!event?.otherLocation);
   const [dates, setDates] = useState(['']);
   const [rev, setRev] = useState(event?.rev ?? '');
   // The status in the database. The buttons depend on it, not on what somebody just tried.
   const [status, setStatus] = useState(event?.status ?? 'draft');
+  const [wasPublic, setWasPublic] = useState(!event?.mentorsOnly);
   const [moved, setMoved] = useState<Affected[]>();
   const [cancelling, setCancelling] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -81,38 +91,61 @@ export default function EventForm({ event, locations, coming = [], missingLink =
   const request = useRequest();
   const { fields } = request;
 
-  function selectLocation(locationId: string) {
+  /** Suggested times only fill in; times typed by hand stay. */
+  function suggest(times: Pick<EventValues, 'startTime' | 'endTime'> | undefined) {
+    const isNow = (start: string | null, end: string | null) => (values.startTime || null) === start && (values.endTime || null) === end;
     const before = locations.find((l) => l.id === values.locationId);
-    const after = locations.find((l) => l.id === locationId);
-    // The default times of a place only fill in; times typed by hand stay.
     const untouched =
-      (!values.startTime && !values.endTime) ||
-      (before && values.startTime === before.defaultStart && values.endTime === before.defaultEnd);
-    change({ locationId, ...(after?.defaultStart && untouched ? { startTime: after.defaultStart, endTime: after.defaultEnd } : {}) });
+      isNow(null, null) || (!event && isNow(USUAL.startTime, USUAL.endTime)) || (before && isNow(before.defaultStart, before.defaultEnd));
+    return times && untouched ? times : {};
   }
 
+  function selectLocation(selected: string) {
+    setOther(selected === OTHER);
+    const after = locations.find((l) => l.id === selected);
+    const noTimes = !values.startTime && !values.endTime;
+    const times = after?.defaultStart
+      ? { startTime: after.defaultStart, endTime: after.defaultEnd }
+      : event || noTimes // Somebody emptied the fields, because the time is open too.
+        ? undefined
+        : USUAL;
+    change({ locationId: after?.id ?? null, ...suggest(times) });
+  }
+
+  function selectOnline(isOnline: boolean) {
+    setOther(false);
+    // An online event without times follows its workshops, so a suggestion would only be in the way.
+    change({ isOnline, locationId: null, ...suggest(event ? undefined : isOnline ? NO_TIMES : USUAL) });
+  }
+
+  const input = (next: EventValues['status']) => ({ ...values, otherLocation: other ? (values.otherLocation ?? '') : null, status: next });
+
   async function create(next: 'draft' | 'published') {
-    const result = await request.run(() => send<{ ids: string[] }>('POST', '/api/events', { ...values, dates, status: next }));
+    const result = await request.run(() => send<{ ids: string[] }>('POST', '/api/events', { ...input(next), dates }));
     if (result) location.assign(result.ids.length === 1 ? `/mentoren-bereich/termine/${result.ids[0]}` : '/mentoren-bereich');
   }
 
   async function save(next: EventValues['status'], done: string) {
     setMoved(undefined);
     const result = await request.run(
-      () =>
-        send<{ rev: string; moved: boolean; affected: Affected[] }>('PUT', `/api/events/${event?.id}`, { ...values, status: next, rev }),
+      () => send<{ rev: string; moved: boolean; affected: Affected[] }>('PUT', `/api/events/${event?.id}`, { ...input(next), rev }),
       done,
     );
     if (!result) return false;
     setRev(result.rev);
     setStatus(next);
+    setWasPublic(!values.mentorsOnly);
     if (result.moved && next !== 'cancelled') setMoved(result.affected);
     return true;
   }
 
   async function cancel() {
     if (!(await save('cancelled', 'Der Termin ist abgesagt.'))) return;
-    const place = values.isOnline ? 'online' : locations.find((l) => l.id === values.locationId)?.name;
+    const place = values.isOnline
+      ? 'online'
+      : other
+        ? values.otherLocation?.trim()
+        : locations.find((l) => l.id === values.locationId)?.name;
     const details = [values.startTime && `${values.startTime} – ${values.endTime}`, place].filter(Boolean).join(', ');
     const what = values.mentorsOnly ? 'Treffen für Mentorinnen und Mentoren' : 'CoderDojo';
     const more = values.mentorsOnly
@@ -153,17 +186,25 @@ export default function EventForm({ event, locations, coming = [], missingLink =
         checked={values.mentorsOnly}
         onValue={(mentorsOnly) => change({ mentorsOnly })}
       />
-      <Checkbox
-        label="Findet online statt"
-        checked={values.isOnline}
-        onValue={(isOnline) => change({ isOnline, ...(isOnline ? { locationId: null } : {}) })}
-      />
+      <Checkbox label="Findet online statt" checked={values.isOnline} onValue={selectOnline} />
       {fields['isOnline'] && <p className="font-medium text-danger">{fields['isOnline']}</p>}
       {!values.isOnline && (
-        <Select label="Ort" value={values.locationId ?? ''} onValue={selectLocation} error={fields['locationId']}>
+        <Select label="Ort" value={other ? OTHER : (values.locationId ?? '')} onValue={selectLocation} error={fields['locationId']}>
           <option value="">Noch offen</option>
           {locationOptions}
+          <option value={OTHER}>Anderer Ort …</option>
         </Select>
+      )}
+      {!values.isOnline && other && (
+        <TextField
+          label="Name und Adresse"
+          hint={
+            values.mentorsOnly ? 'Nur für angemeldete Mentorinnen und Mentoren zu sehen.' : 'Steht genau so auf der öffentlichen Website.'
+          }
+          maxLength={200}
+          {...bind('otherLocation')}
+          error={fields['otherLocation']}
+        />
       )}
       <div className="grid grid-cols-2 gap-4">
         <TextField label="Beginn" type="time" {...bind('startTime')} error={fields['startTime']} />
@@ -246,6 +287,11 @@ export default function EventForm({ event, locations, coming = [], missingLink =
             Entwurf löschen …
           </button>
         )}
+        {event && status === 'cancelled' && (
+          <button type="button" className="knopf knopf-gefahr" onClick={() => setDeleting(true)}>
+            Termin löschen …
+          </button>
+        )}
       </div>
       {!cancelling && <Status message={request.message} />}
       {moved && (
@@ -259,12 +305,24 @@ export default function EventForm({ event, locations, coming = [], missingLink =
 
       {event && deleting && (
         <Confirm
-          title="Entwurf löschen?"
+          title={status === 'draft' ? 'Entwurf löschen?' : 'Abgesagten Termin löschen?'}
           action="Löschen"
           onClose={() => setDeleting(false)}
           onConfirm={() => send('DELETE', `/api/events/${event.id}`, { rev }).then(() => location.assign('/mentoren-bereich'))}
         >
-          <p>Der Entwurf wird mit allen Workshops gelöscht. Das lässt sich nicht rückgängig machen.</p>
+          {status === 'draft' ? (
+            <p>Der Entwurf wird mit allen Workshops gelöscht. Das lässt sich nicht rückgängig machen.</p>
+          ) : (
+            <>
+              {wasPublic && (
+                <p className="font-semibold">
+                  Familien sehen auf der Website dann nicht mehr, dass der Termin abgesagt ist. Lösche ihn nur, wenn niemand mehr damit
+                  rechnet, zum Beispiel nach einem Test.
+                </p>
+              )}
+              <p>Der Termin wird mit allen Workshops und Antworten gelöscht. Das lässt sich nicht rückgängig machen.</p>
+            </>
+          )}
         </Confirm>
       )}
       {cancelling && (

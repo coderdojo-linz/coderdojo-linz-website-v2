@@ -2,6 +2,7 @@
 // One of the later dates in the public list. The next one is in NextEvent.astro.
 import CalendarPlus from '@lucide/astro/icons/calendar-plus';
 import type { PublicEvent } from '../lib/events';
+import { placeName } from '../lib/place';
 import { formatLong, formatShort, formatWeekday } from '../lib/time';
 import EventDetails from './EventDetails.astro';
 
@@ -13,7 +14,7 @@ interface Props {
 }
 const { event, id, anchors } = Astro.props;
 const { location } = event;
-const place = event.isOnline ? 'Online' : (location?.name ?? 'Ort noch offen');
+const place = placeName(event) ?? 'Ort noch offen';
 const times = event.times ? `${event.times.start} – ${event.times.end} Uhr` : 'Die Uhrzeit folgt.';
 const more = [event.title && place, location?.detail].filter(Boolean).join(', ');
 ---

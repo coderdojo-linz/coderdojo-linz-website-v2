@@ -1,6 +1,7 @@
 ---
 // The next dates on the home page. The page itself is static; this part comes from the Worker (server:defer).
 import { logError } from '../lib/errors';
+import { placeName } from '../lib/place';
 import { formatDotted, formatLong } from '../lib/time';
 import NextEvent from './NextEvent.astro';
 
@@ -27,7 +28,7 @@ const others = (events ?? []).filter((event) => event !== next).slice(0, 4);
             <span class="font-semibold">
               {formatLong(event.eventDate)}{event.times && <span class="font-normal whitespace-nowrap">, {event.times.start} – {event.times.end}</span>}
             </span>
-            <span>{event.cancelled ? <strong>Abgesagt</strong> : event.isOnline ? 'Online' : event.location?.name}</span>
+            <span>{event.cancelled ? <strong>Abgesagt</strong> : placeName(event)}</span>
           </a>
         </li>
       ))}

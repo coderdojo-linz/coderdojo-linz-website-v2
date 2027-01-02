@@ -111,6 +111,7 @@ export const EVENT = {
   endTime: '18:00',
   title: '',
   locationId: 'garage',
+  otherLocation: null,
   isOnline: false,
   status: 'published',
   mentorsOnly: false,
