@@ -36,4 +36,4 @@ Cloudflare counts every rule after the first one with `*` as dynamic, allows 100
 
 - One file above 25 MiB stops the whole deployment.
 - Parts of a file cannot be requested, which Safari needs for videos. Put videos on a video platform.
-- File types that Cloudflare does not know get no content type. Add a rule in `public/_headers`, as for Scratch and Python files.
+- File types that Cloudflare does not know get no content type. Add a rule in `public/_headers`, as for Scratch and Python files. Text files need one too: production leaves out `charset=utf-8`, which the local server adds, so no test notices broken umlauts.
