@@ -60,10 +60,13 @@ test('an organizer creates, publishes and cancels an event, and the public page 
   await page.goto('/mentoren-bereich');
   await page.getByRole('link', { name: '+ Termin' }).click();
   await page.getByLabel('Datum 1').fill('2099-01-09');
+  // The browser may show another format, so the form repeats the date in German.
+  await expect(page.getByText('Freitag, 9. Jänner 2099')).toBeVisible();
+  await expect(page.getByLabel('Beginn')).toHaveValue('16:00');
+  await expect(page.getByLabel('Ende', { exact: true })).toHaveValue('18:00');
   await page.getByRole('button', { name: 'Veröffentlichen' }).click();
   await expect(page.getByText('Wähle einen Ort')).toBeVisible();
   await page.getByLabel('Ort', { exact: true }).selectOption('Grand Garage');
-  await expect(page.getByLabel('Beginn')).toHaveValue('16:00');
   await page.getByLabel('Titel').fill('CoderDojo Test');
   await page.getByRole('button', { name: 'Als Entwurf speichern' }).click();
   await expect(page.getByRole('heading', { name: 'Freitag, 9. Jänner 2099' })).toBeVisible();
@@ -87,6 +90,65 @@ test('an organizer creates, publishes and cancels an event, and the public page 
   );
   await page.goto('/termine/');
   await expect(card).toContainText('Dieser Termin ist abgesagt: Alle sind krank.');
+
+  await page.goto(editor);
+  await page.getByRole('button', { name: 'Termin löschen …' }).click();
+  await expect(page.getByText('Familien sehen auf der Website dann nicht mehr, dass der Termin abgesagt ist.')).toBeVisible();
+  await page.getByRole('button', { name: 'Löschen', exact: true }).click();
+  await expect(page).toHaveURL(/mentoren-bereich$/);
+  await page.goto('/termine/');
+  await expect(card).toHaveCount(0);
+});
+
+test('suggested times follow the place, but times typed by hand stay', async ({ page, signIn, db }) => {
+  db.exec("UPDATE locations SET default_start = '15:00', default_end = '17:00' WHERE id = 'wissensturm'");
+  await signIn('demo-olga');
+  await page.goto('/mentoren-bereich/termine/neu');
+  const times = async () => [await page.getByLabel('Beginn').inputValue(), await page.getByLabel('Ende', { exact: true }).inputValue()];
+  const place = page.getByLabel('Ort', { exact: true });
+  await place.selectOption('Wissensturm Linz');
+  expect(await times()).toEqual(['15:00', '17:00']);
+  await place.selectOption('Anderer Ort …');
+  expect(await times()).toEqual(['16:00', '18:00']);
+  // An online event gets its times from its workshops.
+  await page.getByLabel('Findet online statt').check();
+  expect(await times()).toEqual(['', '']);
+  await page.getByLabel('Findet online statt').uncheck();
+  expect(await times()).toEqual(['16:00', '18:00']);
+  await page.getByLabel('Ende', { exact: true }).fill('19:30');
+  await expect(page.getByText('19:30 Uhr')).toBeVisible();
+  await place.selectOption('Wissensturm Linz');
+  expect(await times()).toEqual(['16:00', '19:30']);
+});
+
+test('an event can be at a place that is not in the list', async ({ page, signIn }) => {
+  await signIn('demo-olga');
+  await page.goto('/mentoren-bereich/termine/neu');
+  // The earliest date, so that the public pages show it as the next event.
+  await page.getByLabel('Datum 1').fill(viennaClock().date);
+  await page.getByLabel('Beginn').fill('');
+  await page.getByLabel('Ende', { exact: true }).fill('');
+  const place = page.getByLabel('Ort', { exact: true });
+  await place.selectOption('Anderer Ort …');
+  await page.getByRole('button', { name: 'Veröffentlichen' }).click();
+  await expect(page.getByText('Schreib den Ort hierher')).toBeVisible();
+  await page.getByLabel('Name und Adresse').fill('Café Muster, Weg 2, Linz');
+  // Looking at the other places does not lose the text.
+  await place.selectOption('Noch offen');
+  await place.selectOption('Anderer Ort …');
+  await page.getByRole('button', { name: 'Veröffentlichen' }).click();
+  await expect(page.getByText('Workshops (0)')).toBeVisible();
+  await expect(page.getByLabel('Name und Adresse')).toHaveValue('Café Muster, Weg 2, Linz');
+  const editor = page.url();
+  for (const path of ['/', '/termine/']) {
+    await page.goto(path);
+    await expect(page.locator('section', { hasText: 'Nächster Termin' }).last()).toContainText('Café Muster, Weg 2, Linz');
+  }
+  await page.goto(editor);
+  await page.getByRole('button', { name: 'Termin absagen …' }).click();
+  await page.getByLabel('Grund (öffentlich zu sehen)').fill('Zu.');
+  await page.getByRole('button', { name: 'Termin absagen', exact: true }).click();
+  await expect(page.getByLabel('Nachricht für den Chat')).toHaveValue(/\(Café Muster, Weg 2, Linz\)/);
 });
 
 test('a meeting of the mentors is visible only in the mentor area', async ({ page, signIn, db }) => {
@@ -94,7 +156,7 @@ test('a meeting of the mentors is visible only in the mentor area', async ({ pag
   await page.goto('/mentoren-bereich/termine/neu');
   // The earliest date, so that a mistake would put it on top of the public pages.
   await page.getByLabel('Datum 1').fill(viennaClock().date);
-  await page.getByLabel('Ort', { exact: true }).selectOption('Wissensturm Linz');
+  // No place yet, which only meetings of the mentors may have.
   await page.getByLabel('Titel').fill('Treffen Test');
   await page.getByLabel('Nur für Mentorinnen und Mentoren').check();
   await expect(page.getByLabel('Öffentlicher Hinweis')).toHaveCount(0);
@@ -107,6 +169,7 @@ test('a meeting of the mentors is visible only in the mentor area', async ({ pag
   await page.goto('/mentoren-bereich');
   const row = page.locator('main li.group', { hasText: 'Treffen Test' });
   await expect(row).toContainText('Nur fürs Team');
+  await expect(row).toContainText('Ort noch offen');
   expect((await page.request.get(`/mentoren-bereich/kalender/${id}.ics`)).status()).toBe(200);
 
   await page.goto('/termine/');

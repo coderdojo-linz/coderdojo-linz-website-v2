@@ -14,6 +14,7 @@
 - Messages of `ApiError` and Zod are shown to people as they are: German, friendly, and with a way out.
 - Never lose typed text. After an error the form stays as it is.
 - Build fields from `src/mentor/parts.tsx`. They connect label, hint and error for screen readers and have the right size for fingers.
+- Date and time fields follow the language of the browser (`mm/dd/yyyy`, AM/PM), and a page cannot change that. `TextField` and `Dates` therefore repeat the value in German below. We keep the built-in fields, because they work well on phones.
 - Things that cannot be undone need `Confirm`, with the consequence in words.
 - After a change that other parts of the page show, reload or navigate. There is no shared state between two `<Insel>`. The two exceptions, where a reload would lose the place in the list, are the DOM event in `OpenAnswers.tsx` and the CSS in `MentorEvent.astro` that follows `aria-expanded` of `Answer.tsx`.
 

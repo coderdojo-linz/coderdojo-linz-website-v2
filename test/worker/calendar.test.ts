@@ -33,6 +33,13 @@ it('an event without a time fills the whole day', async () => {
   expect(text).toEqual(expect.arrayContaining(['DTSTART;VALUE=DATE:20270131', 'DTEND;VALUE=DATE:20270201', 'LOCATION:Online']));
 });
 
+it('a place that is not in the list is in the file, and an open one is not', async () => {
+  await addEvent('other', { isOnline: false, otherLocation: 'Café, Weg 2' });
+  await addEvent('open', { isOnline: false, mentorsOnly: true });
+  expect(lines(await file('other'))).toContain('LOCATION:Café\\, Weg 2');
+  expect(await file('open')).not.toContain('LOCATION');
+});
+
 it('join links and internal notes stay out, because people share their calendars', async () => {
   await addEvent('e1', { internalNote: 'GEHEIM' });
   await addWorkshop('w1', 'e1', { title: 'Scratch; für alle', joinUrl: 'https://example.org/GEHEIM' });

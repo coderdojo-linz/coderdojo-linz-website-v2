@@ -1,6 +1,7 @@
 import { and, asc, desc, eq, gte, inArray, lt, ne, sql } from 'drizzle-orm';
 import { db, newId, nowIso, schema } from './db';
 import { ApiError } from './errors';
+import { placeName } from './place';
 import type { EventRow, LocationRow, RegistrationRow, WorkshopRow } from './schema';
 import { addMonths, eventTimes, isAnswerOpen, isJoinLinkPublic, isOver, viennaClock, type WallTime } from './time';
 import type { CreateEvents, RegistrationInput, UpdateEvent } from './validation';
@@ -80,7 +81,10 @@ export type PublicWorkshop = Pick<
   /** The link exists, but is not public yet. */
   joinLater: boolean;
 };
-export type PublicEvent = Pick<EventRow, 'id' | 'eventDate' | 'title' | 'isOnline' | 'signupUrl' | 'publicNote' | 'cancelReason'> & {
+export type PublicEvent = Pick<
+  EventRow,
+  'id' | 'eventDate' | 'title' | 'otherLocation' | 'isOnline' | 'signupUrl' | 'publicNote' | 'cancelReason'
+> & {
   cancelled: boolean;
   times: EventView['times'];
   location: Pick<LocationRow, 'name' | 'detail' | 'address' | 'websiteUrl' | 'mapsUrl'> | null;
@@ -89,12 +93,13 @@ export type PublicEvent = Pick<EventRow, 'id' | 'eventDate' | 'title' | 'isOnlin
 
 /** Everything that is not meant for the public stays behind here: drafts, internal notes, early join links. */
 export function toPublic(event: EventView, now: WallTime = viennaClock()): PublicEvent {
-  const { id, eventDate, title, isOnline, signupUrl, publicNote, times, location } = event;
+  const { id, eventDate, title, otherLocation, isOnline, signupUrl, publicNote, times, location } = event;
   const cancelled = event.status === 'cancelled';
   return {
     id,
     eventDate,
     title,
+    otherLocation,
     isOnline,
     signupUrl: cancelled ? null : signupUrl,
     publicNote,
@@ -162,6 +167,7 @@ function columns(input: Omit<UpdateEvent, 'eventDate' | 'rev'>) {
     endTime: input.endTime,
     title: input.title,
     locationId: input.locationId,
+    otherLocation: input.otherLocation,
     isOnline: input.isOnline,
     status: input.status,
     mentorsOnly: input.mentorsOnly,
@@ -222,6 +228,7 @@ export async function updateEvent(id: string, input: UpdateEvent, personId: stri
   const moved =
     before.eventDate !== after.eventDate ||
     before.locationId !== after.locationId ||
+    before.otherLocation !== after.otherLocation ||
     before.isOnline !== after.isOnline ||
     JSON.stringify(before.times) !== JSON.stringify(after.times);
   // Answers stay valid when an event is moved. The form lists whom to ask.
@@ -229,12 +236,14 @@ export async function updateEvent(id: string, input: UpdateEvent, personId: stri
   return { rev, moved, affected };
 }
 
+/** Something that people can still see as taking place must be cancelled first, so that somebody thinks of telling them. */
 export async function deleteEvent(id: string, rev: string) {
   const event = await getEvent(id);
-  if (event.status !== 'draft') throw new ApiError('conflict', 'Nur Entwürfe können gelöscht werden. Sage den Termin stattdessen ab.');
+  if (event.status === 'published')
+    throw new ApiError('conflict', 'Dieser Termin ist veröffentlicht. Sage ihn zuerst ab, dann kannst du ihn löschen.');
   const deleted = await db
     .delete(events)
-    .where(and(eq(events.id, id), eq(events.rev, rev), eq(events.status, 'draft')))
+    .where(and(eq(events.id, id), eq(events.rev, rev), ne(events.status, 'published')))
     .returning({ id: events.id });
   if (deleted.length === 0) throw await conflict(events, id);
 }
@@ -242,7 +251,7 @@ export async function deleteEvent(id: string, rev: string) {
 /** Copies an event with its workshops to other dates. Answers, cancellations and the import id are not copied. */
 export async function duplicateEvent(id: string, dates: string[], publish: boolean, personId: string) {
   const source = await getEvent(id);
-  if (publish && !source.isOnline && !source.locationId)
+  if (publish && !source.mentorsOnly && !placeName(source))
     throw new ApiError('invalid', 'Der Termin hat noch keinen Ort und kann nur als Entwurf kopiert werden.');
   const now = nowIso();
   const stamp = () => ({ id: newId(), rev: newId(), createdAt: now, updatedAt: now, updatedBy: personId });

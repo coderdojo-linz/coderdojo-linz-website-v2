@@ -1,6 +1,6 @@
 import { type ComponentProps, type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import type { FieldErrors } from '../lib/errors';
-import { addDays } from '../lib/time';
+import { addDays, formatLong } from '../lib/time';
 import { RequestError } from './api';
 
 type Message = { kind: 'ok' | 'error'; text: string };
@@ -86,12 +86,22 @@ export function useValues<T extends object>(initial: T) {
   return { values, change, bind };
 }
 
+/**
+ * What a date or time field contains, the way we write it. The field itself follows the language of the browser, for
+ * example 01/04/2027 and 04:00 PM, and a website cannot change that.
+ */
+function inWords(type: string | undefined, value: string): string | undefined {
+  // While somebody types a year, browsers also report years with six digits.
+  if (type === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(value)) return formatLong(value);
+  return type === 'time' && value ? `${value} Uhr` : undefined;
+}
+
 type InputProps = FieldProps & { value: string; onValue: (value: string) => void } & Omit<
     ComponentProps<'input'>,
     'value' | 'onChange' | 'id'
   >;
 export const TextField = ({ label, hint, error, onValue, ...input }: InputProps) => (
-  <Field label={label} hint={hint} error={error}>
+  <Field label={label} hint={hint ?? inWords(input.type, input.value)} error={error}>
     {(attributes) => <input {...input} {...attributes} onChange={(e) => onValue(e.target.value)} />}
   </Field>
 );
@@ -139,32 +149,39 @@ export const MarkdownHint = 'Formatierung: **fett**, *kursiv*, - Aufzählung, [T
 /** 1 to 30 dates. The next one is suggested two weeks later, because that is the usual rhythm. */
 export function Dates({ dates, onChange, error }: { dates: string[]; onChange: (dates: string[]) => void; error?: string | undefined }) {
   const last = dates.at(-1);
+  const id = useId();
   return (
     <fieldset>
       <legend className="mb-1 font-medium">{dates.length > 1 ? `${dates.length} Termine am` : 'Datum'}</legend>
       <ul className="space-y-2">
         {dates.map((date, i) => (
           // The position is the identity here: a date can be empty or occur twice while typing.
-          <li key={i} className="flex gap-2">
-            <input
-              type="date"
-              required
-              aria-label={`Datum ${i + 1}`}
-              aria-invalid={!!error}
-              className="feld"
-              value={date}
-              onChange={(e) => onChange(dates.with(i, e.target.value))}
-            />
-            {dates.length > 1 && (
-              <button
-                type="button"
-                className="knopf knopf-hell shrink-0 px-4"
-                aria-label={`Datum ${i + 1} entfernen`}
-                onClick={() => onChange(dates.toSpliced(i, 1))}
-              >
-                ✕
-              </button>
-            )}
+          <li key={i}>
+            <div className="flex gap-2">
+              <input
+                type="date"
+                required
+                aria-label={`Datum ${i + 1}`}
+                aria-invalid={!!error}
+                aria-describedby={`${id}-${i}`}
+                className="feld"
+                value={date}
+                onChange={(e) => onChange(dates.with(i, e.target.value))}
+              />
+              {dates.length > 1 && (
+                <button
+                  type="button"
+                  className="knopf knopf-hell shrink-0 px-4"
+                  aria-label={`Datum ${i + 1} entfernen`}
+                  onClick={() => onChange(dates.toSpliced(i, 1))}
+                >
+                  ✕
+                </button>
+              )}
+            </div>
+            <p id={`${id}-${i}`} className="mt-1 mb-0 text-sm text-ink-soft">
+              {inWords('date', date)}
+            </p>
           </li>
         ))}
       </ul>

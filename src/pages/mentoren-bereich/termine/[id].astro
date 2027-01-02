@@ -42,7 +42,7 @@ const boxTitle = 'min-h-11 py-2.5 text-lg font-medium';
           name="EventForm"
           data={{
             event: {
-              id: event.id, rev: event.rev, eventDate: event.eventDate, startTime: event.startTime, endTime: event.endTime, title: event.title, locationId: event.locationId, isOnline: event.isOnline,
+              id: event.id, rev: event.rev, eventDate: event.eventDate, startTime: event.startTime, endTime: event.endTime, title: event.title, locationId: event.locationId, otherLocation: event.otherLocation, isOnline: event.isOnline,
               status: event.status, mentorsOnly: event.mentorsOnly, signupUrl: event.signupUrl, publicNote: event.publicNote, cancelReason: event.cancelReason, internalNote: event.internalNote,
             },
             locations: locations.filter((l) => l.active || l.id === event.locationId).map(({ id, name, defaultStart, defaultEnd }) => ({ id, name, defaultStart, defaultEnd })),

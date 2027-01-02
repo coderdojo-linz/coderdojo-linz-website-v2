@@ -1,4 +1,5 @@
 import type { PublicEvent, PublicWorkshop } from './events';
+import { placeName } from './place';
 import { SITE_NAME } from './site';
 import { addDays } from './time';
 
@@ -42,7 +43,7 @@ function fold(line: string): string {
 }
 
 /** What a calendar entry shows. The mentor area and the public page both have it, so a mentor who uses both gets one entry. */
-type CalendarEvent = Pick<PublicEvent, 'id' | 'eventDate' | 'title' | 'isOnline' | 'times'> & {
+type CalendarEvent = Pick<PublicEvent, 'id' | 'eventDate' | 'title' | 'otherLocation' | 'isOnline' | 'times'> & {
   location: Pick<NonNullable<PublicEvent['location']>, 'name' | 'detail' | 'address'> | null;
   workshops: Pick<PublicWorkshop, 'title' | 'startTime' | 'endTime' | 'cancelled'>[];
 };
@@ -56,7 +57,7 @@ export function toCalendar(event: CalendarEvent, url: string, now = new Date()):
   const day = compact(eventDate);
   const at = (time: string) => `;TZID=Europe/Vienna:${day}T${compact(time)}00`;
   const running = event.workshops.filter((w) => !w.cancelled);
-  const place = event.isOnline ? 'Online' : location && [location.name, location.detail, location.address].filter(Boolean).join(', ');
+  const place = [placeName(event), location?.detail, location?.address].filter(Boolean).join(', ');
   const description = [...running.map((w) => `${w.startTime} – ${w.endTime}: ${w.title}`), url].join('\n');
   const lines = [
     'BEGIN:VCALENDAR',

@@ -19,7 +19,8 @@ D1 is SQLite behind an API. Most surprises come from that API.
 
 1. Change `src/lib/schema.ts`, run `npx drizzle-kit generate`, read the SQL.
 2. Add `STRICT` to new tables by hand. Drizzle cannot write it, and without it SQLite accepts any type in any column.
-3. **`DROP TABLE` deletes data in other tables.** SQLite cannot change a rule of an existing table, so Drizzle rebuilds the table. It switches foreign keys off for that, but D1 ignores this, and every row that belongs to the old table disappears with it. Rebuilding `events` would delete all answers. Prefer new columns, or check the rule in Zod only. If a rebuild is unavoidable, save and restore the child rows in the same migration and try it on a filled database.
+3. **`DROP TABLE` deletes data in other tables.** SQLite cannot change a rule of an existing table, so Drizzle rebuilds the table. It switches foreign keys off for that, but D1 ignores this, and every row that belongs to the old table disappears with it. Rebuilding `events` would delete all answers. Prefer new columns, or check the rule in Zod only. If a rebuild is unavoidable, save and restore the child rows in the same migration and try it on a filled database; `0002_other_location.sql` and its test show how. D1 runs one migration file as one transaction. Newer SQLite has `ALTER TABLE … DROP CONSTRAINT`, but D1 refuses it (December 2026).
+   Read the `INSERT … SELECT` that Drizzle writes for a rebuild: it also selects the new columns from the old table, and SQLite takes an unknown name in double quotes as a text. Every row would then contain the name of the column. Write `NULL` there.
 4. `npm run setup` applies migrations locally. The Worker tests and the e2e tests apply them on their own.
 
 `test/unit/migrations.test.ts` refuses steps 2 and 3 when they are forgotten. The migration that is already committed must not be edited, because databases remember it by name.

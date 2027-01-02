@@ -32,6 +32,10 @@ describe('creating events', () => {
     [{ locationId: '' }, 'locationId'],
     [{ locationId: 'unknown' }, 'locationId'],
     [{ isOnline: true }, 'locationId'],
+    [{ isOnline: true, locationId: '', otherLocation: 'Café' }, 'locationId'],
+    [{ otherLocation: 'Café' }, 'locationId'],
+    [{ locationId: '', otherLocation: ' ' }, 'otherLocation'],
+    [{ locationId: '', otherLocation: 'x'.repeat(201) }, 'otherLocation'],
     [{ signupUrl: 'http://example.org' }, 'signupUrl'],
     [{ signupUrl: 'javascript:alert(1)' }, 'signupUrl'],
     [{ title: 'x'.repeat(121) }, 'title'],
@@ -46,8 +50,14 @@ describe('creating events', () => {
     expect(await count('events', "status = 'published' AND mentors_only = 1")).toBe(2);
     expect(await listPublic()).toEqual([]);
   });
-  it('allows drafts without a place', async () => {
+  it('allows drafts and meetings of the mentors without a place', async () => {
     expect((await create({ dates: ['2099-01-01'], locationId: '', status: 'draft' })).status).toBe(200);
+    expect((await create({ dates: ['2099-01-01'], locationId: '', mentorsOnly: true })).status).toBe(200);
+    expect(await count('events', "status = 'published'")).toBe(1);
+  });
+  it('shows a place that is not in the list', async () => {
+    expect((await create({ dates: ['2099-01-01'], locationId: '', otherLocation: ' Café, Weg 2 ' })).status).toBe(200);
+    expect((await listPublic())[0]).toMatchObject({ otherLocation: 'Café, Weg 2', location: null });
   });
 });
 
@@ -91,9 +101,29 @@ describe('changing events', () => {
     await answer('e1');
     expect(await (await save('olga', { title: 'Neu' })).json()).toMatchObject({ moved: false, affected: [] });
   });
-  it('deletes only drafts', async () => {
-    expect((await request('DELETE', '/api/events/e1', { as: 'olga', body: { rev: 'rev-1' } })).status).toBe(409);
-    expect(await count('events')).toBe(1);
+  it('asks whom to tell when a free text place changes', async () => {
+    const { rev } = (await (await save('olga', { locationId: '', otherLocation: 'Café' })).json()) as { rev: string };
+    expect(await (await save('olga', { rev, locationId: '', otherLocation: 'Park' })).json()).toMatchObject({ moved: true });
+  });
+  it('a meeting of the mentors needs a place before it becomes public', async () => {
+    const { rev } = (await (await save('olga', { mentorsOnly: true, locationId: '' })).json()) as { rev: string };
+    expect((await errorOf(await save('olga', { rev, locationId: '' }))).fields).toHaveProperty('locationId');
+    expect(await listPublic()).toEqual([]);
+  });
+  it('deletes drafts and cancelled events with everything that belongs to them, but no published ones', async () => {
+    const remove = (id: string, rev = 'rev-1') => request('DELETE', `/api/events/${id}`, { as: 'olga', body: { rev } });
+    await addWorkshop('w1', 'e1');
+    await answer('e1');
+    expect((await remove('e1')).status).toBe(409);
+    await save('olga', { status: 'cancelled', cancelReason: 'Test' });
+    // Somebody changed it in the meantime.
+    expect((await remove('e1')).status).toBe(409);
+    expect([await count('events'), await count('registrations'), await count('workshops')]).toEqual([1, 1, 1]);
+    const rev = await env.DB.prepare('SELECT rev FROM events').first<string>('rev');
+    expect((await remove('e1', rev ?? '')).status).toBe(200);
+    await addEvent('draft', { status: 'draft' });
+    expect((await remove('draft')).status).toBe(200);
+    expect([await count('events'), await count('registrations'), await count('workshops')]).toEqual([0, 0, 0]);
   });
   it('an event with workshops on site cannot become an online event', async () => {
     await addWorkshop('w1', 'e1', { mode: 'in_person' });
@@ -139,6 +169,16 @@ it('copies of a meeting of the mentors are not public either', async () => {
   await request('POST', '/api/events/e1/duplicate', { as: 'olga', body: { dates: ['2099-03-01'], publish: true } });
   expect(await count('events', 'mentors_only = 1')).toBe(2);
   expect(await listPublic()).toEqual([]);
+});
+
+it('copies are published without a place only for the mentors', async () => {
+  await addEvent('open', { isOnline: false, status: 'draft' });
+  await addEvent('team', { isOnline: false, mentorsOnly: true });
+  await addEvent('other', { isOnline: false, otherLocation: 'Café' });
+  const copy = async (id: string) =>
+    (await request('POST', `/api/events/${id}/duplicate`, { as: 'olga', body: { dates: ['2099-03-01'], publish: true } })).status;
+  expect([await copy('open'), await copy('team'), await copy('other')]).toEqual([400, 200, 200]);
+  expect(await count('events', "event_date = '2099-03-01' AND other_location = 'Café'")).toBe(1);
 });
 
 it('duplicates an event with workshops and links, but without answers', async () => {

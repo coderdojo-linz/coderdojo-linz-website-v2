@@ -8,6 +8,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Answer as AnswerRow, EventView } from '../lib/events';
 import { renderMarkdown } from '../lib/markdown';
+import { placeName } from '../lib/place';
 import type { Person } from '../lib/schema';
 import { formatLong, formatShort, formatWeekday, isAnswerOpen } from '../lib/time';
 import Answer from '../mentor/Answer';
@@ -30,7 +31,7 @@ const answerProps = {
   open: published && isAnswerOpen(event, event.workshops),
   foldable: published,
 };
-const place = event.isOnline ? 'Online' : (event.location?.name ?? 'Ort noch offen');
+const place = placeName(event) ?? 'Ort noch offen';
 const workshops = event.workshops.length > 0 && `${event.workshops.length}\u00a0${event.workshops.length === 1 ? 'Workshop' : 'Workshops'}`;
 const times = event.times && `${event.times.start} – ${event.times.end}`;
 const more = [event.title && place, event.location?.detail, workshops].filter(Boolean).join(', ');
