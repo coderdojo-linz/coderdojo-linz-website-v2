@@ -31,6 +31,15 @@ it("SQLite's clock is not used, because it does not know Vienna", () => {
   expect(files.filter((file) => clock.test(read(file)))).toEqual([]);
 });
 
+it('nothing depends on the time zone of the browser or the server', () => {
+  // These answer in the time zone of the device. Everything here is Vienna wall time, see src/lib/time.ts.
+  const local =
+    /\.[gs]et(FullYear|Month|Date|Day|Hours|Minutes|Seconds)\(|\.toLocale(Date|Time)?String\(|\.to(Date|Time)String\(|getTimezoneOffset/;
+  const withoutZone = /DateTimeFormat\((?![^)]*timeZone)/;
+  const files = globSync('{src,scripts}/**/*.{ts,tsx,astro}').filter((file) => local.test(read(file)) || withoutZone.test(read(file)));
+  expect(files).toEqual([]);
+});
+
 it('no page uses client:*, which the security policy of the mentor area blocks', () => {
   const files = globSync('src/**/*.astro').filter((file) => /\sclient:(load|idle|visible|media|only)\b/.test(read(file)));
   expect(files, 'Use <Insel>, see docs/mentor-area.md').toEqual([]);
