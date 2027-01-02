@@ -74,3 +74,37 @@ it('everybody can download the public events, but nothing else', async () => {
     expect([refused.status, refused.headers.get('location'), await refused.text()], id).toEqual([302, '/termine/', '']);
   }
 });
+
+it('the feed contains what the page shows, and a cancelled event until it is over', async () => {
+  await addLocation();
+  await addEvent('e1', { internalNote: 'GEHEIM', isOnline: false, locationId: 'garage', startTime: '16:00', endTime: '18:00' });
+  await addEvent('e2', { eventDate: '2099-01-10', status: 'cancelled', cancelReason: 'Zoom geht nicht.', title: 'Löten' });
+  await addWorkshop('w1', 'e1', { title: 'Scratch', joinUrl: 'https://example.org/GEHEIM' });
+  await addWorkshop('w2', 'e2', { title: 'Entfällt' });
+  await addEvent('draft', { status: 'draft', title: 'GEHEIM' });
+  await addEvent('past', { eventDate: '2020-01-10', title: 'GEHEIM' });
+  await addEvent('mentors', { mentorsOnly: true, title: 'GEHEIM' });
+  await addEvent('mentors-cancelled', { mentorsOnly: true, title: 'GEHEIM', status: 'cancelled' });
+  const response = await request('GET', '/termine.ics', { host: PUBLIC });
+  expect(response.headers.get('content-type')).toBe('text/calendar; charset=utf-8');
+  const text = await response.text();
+  expect(text).not.toContain('GEHEIM');
+  const all = lines(text);
+  expect(all.filter((line) => /^(UID|STATUS|SUMMARY|DESCRIPTION|DTSTART;TZID)/.test(line))).toEqual([
+    'UID:e1@linz.coderdojo.net', // the same as in the file for one event
+    'DTSTART;TZID=Europe/Vienna:20990109T160000',
+    'SUMMARY:CoderDojo Linz',
+    'DESCRIPTION:16:00 – 17:00: Scratch\\nhttps://linz.example.org/termine/',
+    'UID:e2@linz.coderdojo.net',
+    'DTSTART;TZID=Europe/Vienna:20990110T160000',
+    'STATUS:CANCELLED',
+    'SUMMARY:Abgesagt: CoderDojo Linz: Löten',
+    'DESCRIPTION:Zoom geht nicht.\\nhttps://linz.example.org/termine/',
+  ]);
+  expect(all.filter((line) => line === 'BEGIN:VCALENDAR' || line === 'BEGIN:VTIMEZONE')).toHaveLength(2);
+});
+
+it('a feed without events is still a valid calendar', async () => {
+  const text = await (await request('GET', '/termine.ics', { host: PUBLIC })).text();
+  expect(lines(text)).toEqual(expect.arrayContaining(['BEGIN:VTIMEZONE', 'X-WR-CALNAME:CoderDojo Linz', 'END:VCALENDAR']));
+});

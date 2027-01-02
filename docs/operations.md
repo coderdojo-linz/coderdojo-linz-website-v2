@@ -54,6 +54,7 @@ The procedure is in section 11 of the [spec](../specs/2026-12-25-tech-redesign.m
 1. **Add** the redirect address of the mentor area at Entra, Google and GitHub, next to the existing one. All three allow several, so no new registrations are needed. People and roles are kept.
 2. Change `SITE_URL` and `BETTER_AUTH_URL` of the Worker. Everybody has to sign in again afterwards.
 3. Change `BEFORE_LAUNCH` in both places and `PRODUCTION_URL` in `scripts/lib/production.ts`.
+4. Offer the calendar feed `/termine.ics` on the page "Termine". Until then it is only mentioned in `llms.txt`, because subscriptions to the temporary address would stop working after the move.
 
 ## Setting up the real sign-in
 

@@ -28,7 +28,7 @@ const facts = [
 ].filter((fact) => fact.value !== undefined);
 ---
 
-<Base title={data.title} description={data.description} lang={data.lang} image={data.img?.src}>
+<Base title={data.title} description={data.description} lang={data.lang} image={data.img?.src} markdown>
   <article>
     <header class:list={['pb-10', scratch && 'bg-surface-muted']}>
       <Breadcrumb items={breadcrumb(entry)} />

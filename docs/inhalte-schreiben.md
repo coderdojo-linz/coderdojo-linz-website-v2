@@ -22,7 +22,7 @@ Termine stehen nicht hier. Die trägt die Organisation im Mentorenbereich ein.
 | Angabe                       | Bedeutung                                                                                   |
 | ---------------------------- | ------------------------------------------------------------------------------------------- |
 | `title`                      | Titel. Muss sein                                                                            |
-| `description`                | Ein bis zwei Sätze für die Karte in der Übersicht                                           |
+| `description`                | Ein bis zwei Sätze für die Karte in der Übersicht und für KI-Assistenten (`llms.txt`)       |
 | `level`                      | Schwierigkeit: 0 (ganz leicht) bis 3 (schwer). Danach wird sortiert                         |
 | `weight`                     | Reihenfolge innerhalb eines Levels, kleine Zahlen zuerst                                    |
 | `img`                        | Bild für die Karte, zum Beispiel `./img/titelbild.png`                                      |
@@ -33,6 +33,8 @@ Termine stehen nicht hier. Die trägt die Organisation im Mentorenbereich ein.
 | `aliases`                    | Frühere Adressen dieser Seite. Sie werden weitergeleitet. Bitte nie löschen                 |
 
 Der Titel steht automatisch über dem Text. Beginne die Überschriften im Text mit `##`.
+
+Jeder Text ist auch im Original abrufbar: Hänge `.md` an die Adresse der Seite an. So kann man eine Übung zum Beispiel einem KI-Assistenten geben. Dafür musst du nichts tun, aber alles in der Datei ist öffentlich, auch Kommentare wie `<!-- … -->`.
 
 ## Besondere Blöcke
 

@@ -2,6 +2,7 @@
 //  1. Every address of the old website still works, unless test/urls/legacy-removed.txt lists it.
 //  2. The local "sign in as" page is not part of the build.
 //  3. No published picture contains a GPS position.
+//  4. Every text is published unchanged, its address works with ".md", and the links in the llms.txt files lead somewhere.
 import { existsSync, globSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { inspectPicture } from './lib/metadata.ts';
@@ -9,7 +10,7 @@ import { inspectPicture } from './lib/metadata.ts';
 const OUTPUT = '.cloudflare/output/v1/workers/default';
 const ASSETS = join(OUTPUT, 'assets');
 /** Pages rendered by the Worker. */
-const WORKER = new Set(['/termine/']);
+const WORKER = new Set(['/termine/', '/termine.ics']);
 const problems: string[] = [];
 
 const lines = (file: string) =>
@@ -50,6 +51,24 @@ for (const address of legacy) {
 }
 for (const rule of rules) if (!works(rule.to, 1)) problems.push(`Weiterleitung ins Leere oder doppelt: ${rule.from} -> ${rule.to}`);
 
+const texts = globSync(['src/content/uebungen/**/*.md', 'src/content/seiten/**/*.md']).filter(
+  (file) => !/^---\n(?:(?!---).*\n)*file:/.test(readFileSync(file, 'utf8')), // a card for a PDF or a link has no page
+);
+for (const file of texts) {
+  const page = `/${file
+    .replaceAll('\\', '/')
+    .replace(/^src\/content\/(seiten\/)?/, '')
+    .replace(/^uebungen\//, 'uebungsanleitungen/')
+    .replace(/(\/index)?\.md$/, '')}`;
+  const copy = join(ASSETS, page, 'index.md');
+  if (!existsSync(copy) || !readFileSync(copy).equals(readFileSync(file))) problems.push(`Originaltext fehlt oder ist verändert: ${copy}`);
+  for (const address of [`${page}.md`, `${page}/.md`])
+    if (fixed.get(encodeURI(address)) !== encodeURI(`${page}/index.md`)) problems.push(`Weiterleitung fehlt: ${address}`);
+}
+for (const file of globSync(`${ASSETS}/**/llms.txt`))
+  for (const [, link = ''] of readFileSync(file, 'utf8').matchAll(/\]\((.+?)\)/g))
+    if (!works(link)) problems.push(`${file}: Link ins Leere: ${link}`);
+
 const pictures = globSync(`${ASSETS}/**/*.{jpg,jpeg,png,webp,JPG,PNG}`);
 for (const file of pictures) {
   const data = readFileSync(file);
@@ -60,6 +79,6 @@ for (const file of pictures) {
 
 for (const problem of problems) console.error(`✗ ${problem}`);
 console.log(
-  `${legacy.length} alte Adressen, ${rules.length} Weiterleitungen, ${pictures.length} Bilder geprüft: ${problems.length} Probleme`,
+  `${legacy.length} alte Adressen, ${rules.length} Weiterleitungen, ${texts.length} Texte, ${pictures.length} Bilder geprüft: ${problems.length} Probleme`,
 );
 process.exit(problems.length > 0 ? 1 : 0);

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
@@ -197,4 +198,31 @@ test('old addresses, downloads and headers', async ({ request }) => {
   const picture = await request.get('/uebungsanleitungen/programmieren/scratch/fang-mich/endgame.png');
   expect(picture.headers()['access-control-allow-origin']).toBe('*');
   expect((await request.get('/api/me')).status()).toBe(404);
+});
+
+test('".md" after the address of an article leads to the original text', async ({ page, request }) => {
+  for (const [address, source] of [
+    ['/uebungsanleitungen/programmieren/scratch/fang-mich', 'uebungen/programmieren/scratch/fang-mich/index.md'],
+    ['/info/eltern', 'seiten/info/eltern.md'],
+  ]) {
+    for (const ending of ['.md', '/.md']) {
+      const response = await request.get(`${address}${ending}`);
+      expect(new URL(response.url()).pathname).toBe(`${address}/index.md`);
+      expect(response.headers()['content-type']).toBe('text/markdown; charset=utf-8');
+      expect(await response.text()).toBe(readFileSync(`src/content/${source}`, 'utf8'));
+    }
+    await page.goto(`${address}/`);
+    await expect(page.locator('link[type="text/markdown"]')).toHaveAttribute('href', `${address}/index.md`);
+  }
+});
+
+test('llms.txt leads to the areas, and the calendar feed can be loaded', async ({ request }) => {
+  const site = await request.get('/llms.txt');
+  expect(site.headers()['content-type']).toBe('text/plain; charset=utf-8');
+  expect(await site.text()).toContain('](/uebungsanleitungen/programmieren/scratch/llms.txt)');
+  const area = await (await request.get('/uebungsanleitungen/programmieren/scratch/llms.txt')).text();
+  expect(area).toContain('](/uebungsanleitungen/programmieren/scratch/fang-mich/index.md)');
+  const feed = await request.get('/termine.ics');
+  expect(feed.headers()['content-type']).toBe('text/calendar; charset=utf-8');
+  expect(await feed.text()).toContain('LOCATION:Grand Garage');
 });

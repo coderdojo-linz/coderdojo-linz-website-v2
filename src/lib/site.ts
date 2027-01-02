@@ -3,6 +3,7 @@
  */
 export const BEFORE_LAUNCH: boolean = true;
 export const SITE_NAME = 'CoderDojo Linz';
+export const SITE_DESCRIPTION = 'Kostenloser Programmierclub für Kinder und Jugendliche in Linz.';
 export const CONTACT_EMAIL = 'info@linz.coderdojo.net';
 /** Impressum, privacy page and footer. The bank details are in the block `::bankverbindung` on the sponsoring page. */
 export const CLUB = {
