@@ -15,6 +15,10 @@ https://:worker.:account.workers.dev/*
   Content-Type: text/markdown; charset=utf-8
   X-Robots-Tag: noindex
 
+# In production, Workers does not name the encoding of text files, and browsers then show wrong umlauts. Locally it does.
+/*llms.txt
+  Content-Type: text/plain; charset=utf-8
+
 # Workers sends no content type for these files.
 /uebungsanleitungen/*.sb2
   Content-Type: application/octet-stream
