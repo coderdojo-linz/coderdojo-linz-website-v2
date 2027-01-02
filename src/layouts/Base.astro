@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Navigation from '../components/Navigation.astro';
 import Vorschau from '../components/Vorschau.astro';
-import { SITE_NAME } from '../lib/site';
+import { SITE_DESCRIPTION, SITE_NAME } from '../lib/site';
 
 interface Props {
   title?: string | undefined;
@@ -11,8 +11,10 @@ interface Props {
   lang?: 'de' | 'en' | undefined;
   image?: string | undefined;
   noindex?: boolean | undefined;
+  /** The page is made from a text, which is published next to it as index.md. */
+  markdown?: boolean | undefined;
 }
-const { title, description = 'Kostenloser Programmierclub für Kinder und Jugendliche in Linz.', lang = 'de', image, noindex } = Astro.props;
+const { title, description = SITE_DESCRIPTION, lang = 'de', image, noindex, markdown } = Astro.props;
 const fullTitle = title && title !== SITE_NAME ? `${title} | ${SITE_NAME}` : SITE_NAME;
 const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
 ---
@@ -25,6 +27,7 @@ const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {markdown && <link rel="alternate" type="text/markdown" href={`${canonical.pathname}index.md`} />}
     <meta property="og:title" content={title ?? SITE_NAME} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />

@@ -15,9 +15,15 @@
 - Astro removes spaces at line breaks between text and tags by default. We switched to the older behavior. The price: in `.astro` files, a line break before a comma or period becomes a visible space.
 - Texts from the database (events, workshops) use a different and much stricter renderer, `src/lib/markdown.ts`. Organizers are trusted, but no text may load a picture from another host.
 
+## Markdown addresses and llms.txt
+
+- Every page made from a text is also published as that text: `/a/b.md` and `/a/b/.md` lead to `/a/b/index.md`. It is a redirect and not the text itself, so that relative links and pictures keep working. The file must stay identical to the source, so do not convert anything there.
+- `llms.txt` and one file per topic (`src/lib/llms.ts`) are built from the titles and descriptions of the texts. To change what they say about a tutorial, change its `description`. Their links have no host: until the launch, `site` in `astro.config.ts` is still the old website.
+- Pages whose text is in the code (home, Impressum, Datenschutz, Mentoren) have no Markdown address.
+
 ## Redirects
 
-Cloudflare counts every rule after the first one with `*` as dynamic, allows 100 of them and ignores the rest without a message. `integrations/content-files.ts` sorts the rules, so add yours to `public/_redirects` or to `aliases` and do not write the final file yourself.
+Cloudflare counts every rule after the first one with `*` as dynamic, allows 100 of them and ignores the rest without a message. `integrations/content-files.ts` sorts the rules, so add yours to `public/_redirects` or to `aliases` and do not write the final file yourself. Of the other rules, 2000 are allowed, and every page with a text needs two for its Markdown address. A rule applies even if the file exists, so a rule with `*` that leads to an address of the same form never ends.
 
 ## Pictures
 

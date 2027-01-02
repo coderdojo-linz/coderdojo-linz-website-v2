@@ -24,6 +24,7 @@
 - Anchors such as `/termine/#08.01.2027` and `/termine/#Elektronikbasteln` are in old chat messages and must keep working.
 
 - **Calendar files leave our control.** People share their calendars and copies are never updated, so join links and internal notes must not be in them. The times are wall time with the zone `Europe/Vienna`; do not convert them to UTC. The public file is made from `toPublic`, so it cannot show more than the page.
+- **The feed `/termine.ics` is for subscribers**, families as well as websites of partners. An entry is replaced by its `UID` and disappears when it is no longer in the feed, so the id must never change, and a cancelled event stays in the feed as cancelled until it is over. Calendar apps decide how often they load it, some only once a day. Do not promise that a cancellation arrives in time.
 
 ## Saving
 

@@ -46,44 +46,67 @@ function fold(line: string): string {
 type CalendarEvent = Pick<PublicEvent, 'id' | 'eventDate' | 'title' | 'otherLocation' | 'isOnline' | 'times'> & {
   location: Pick<NonNullable<PublicEvent['location']>, 'name' | 'detail' | 'address'> | null;
   workshops: Pick<PublicWorkshop, 'title' | 'startTime' | 'endTime' | 'cancelled'>[];
+  /** Only the feed contains cancelled events. */
+  cancelled?: boolean;
+  cancelReason?: string | null;
 };
 
 /**
- * One event as an iCalendar file (RFC 5545). People share their calendars, so join links and internal notes stay out.
- * The id never changes, so that calendar apps can replace an older copy when the file is downloaded again.
+ * People share their calendars, so join links and internal notes stay out. The id never changes, so that calendar apps
+ * can replace an older copy.
  */
-export function toCalendar(event: CalendarEvent, url: string, now = new Date()): string {
+function toEntry(event: CalendarEvent, url: string, now: Date): string[] {
   const { eventDate, times, location } = event;
   const day = compact(eventDate);
   const at = (time: string) => `;TZID=Europe/Vienna:${day}T${compact(time)}00`;
   const running = event.workshops.filter((w) => !w.cancelled);
   const place = [placeName(event), location?.detail, location?.address].filter(Boolean).join(', ');
-  const description = [...running.map((w) => `${w.startTime} – ${w.endTime}: ${w.title}`), url].join('\n');
-  const lines = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//CoderDojo Linz//Website//DE',
-    ...(times ? VIENNA.split('\n') : []),
+  const title = event.title ? `${SITE_NAME}: ${event.title}` : SITE_NAME;
+  const details = event.cancelled ? [event.cancelReason] : running.map((w) => `${w.startTime} – ${w.endTime}: ${w.title}`);
+  const description = [...details, url].filter(Boolean).join('\n');
+  return [
     'BEGIN:VEVENT',
     `UID:${event.id}@linz.coderdojo.net`,
     `DTSTAMP:${compact(now.toISOString()).replace(/\.\d+/, '')}`,
     ...(times
       ? [`DTSTART${at(times.start)}`, `DTEND${at(times.end)}`]
       : [`DTSTART;VALUE=DATE:${day}`, `DTEND;VALUE=DATE:${compact(addDays(eventDate, 1))}`]),
-    `SUMMARY:${quote(event.title ? `${SITE_NAME}: ${event.title}` : SITE_NAME)}`,
+    // Not every calendar app shows the status, so the title says it too.
+    ...(event.cancelled ? ['STATUS:CANCELLED'] : []),
+    `SUMMARY:${quote(event.cancelled ? `Abgesagt: ${title}` : title)}`,
     ...(place ? [`LOCATION:${quote(place)}`] : []),
     `DESCRIPTION:${quote(description)}`,
     'END:VEVENT',
-    'END:VCALENDAR',
   ];
-  return `${lines.map(fold).join('\r\n')}\r\n`;
 }
 
-export const calendarResponse = (event: CalendarEvent, url: string) =>
-  new Response(toCalendar(event, url), {
+const toFile = (lines: string[]) =>
+  `${['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CoderDojo Linz//Website//DE', ...lines, 'END:VCALENDAR'].map(fold).join('\r\n')}\r\n`;
+
+/** One event as an iCalendar file (RFC 5545). */
+export const toCalendar = (event: CalendarEvent, url: string, now = new Date()) =>
+  toFile([...(event.times ? VIENNA.split('\n') : []), ...toEntry(event, url, now)]);
+
+/** All events for people who subscribe. Their calendar app copies every change, also when an event disappears. */
+export const toFeed = (events: PublicEvent[], url: string, now = new Date()) =>
+  toFile([
+    // The old and the new name of the same two properties. Not every app respects the wish for an hourly update.
+    `NAME:${SITE_NAME}`,
+    `X-WR-CALNAME:${SITE_NAME}`,
+    'REFRESH-INTERVAL;VALUE=DURATION:PT1H',
+    'X-PUBLISHED-TTL:PT1H',
+    ...VIENNA.split('\n'), // always, because a calendar without any component is not valid
+    ...events.flatMap((event) => toEntry(event, url, now)),
+  ]);
+
+const response = (text: string, filename: string) =>
+  new Response(text, {
     headers: {
       'content-type': 'text/calendar; charset=utf-8',
       // "inline", because iPhones then offer to add the event. With "attachment" they only save a file.
-      'content-disposition': `inline; filename="coderdojo-${event.eventDate}.ics"`,
+      'content-disposition': `inline; filename="${filename}"`,
     },
   });
+
+export const calendarResponse = (event: CalendarEvent, url: string) => response(toCalendar(event, url), `coderdojo-${event.eventDate}.ics`);
+export const feedResponse = (events: PublicEvent[], url: string) => response(toFeed(events, url), 'coderdojo-linz.ics');

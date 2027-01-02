@@ -17,7 +17,7 @@ const { entry, heading, headings, parents } = Astro.props;
 const { data } = entry;
 ---
 
-<Base title={data.title} description={data.description} image={data.ogImage ?? data.heroImage?.src}>
+<Base title={data.title} description={data.description} image={data.ogImage ?? data.heroImage?.src} markdown>
   {data.heroImage && <Hero image={data.heroImage} position={data.heroPosition} description={data.heroDescription} />}
   <Breadcrumb items={parents} />
   <article class="container-page pt-6 pb-16">

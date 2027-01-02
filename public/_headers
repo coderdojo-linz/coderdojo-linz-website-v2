@@ -10,6 +10,11 @@ https://:worker.:account.workers.dev/*
 /uebungsanleitungen/*
   Access-Control-Allow-Origin: *
 
+# The original texts. Search engines should list the pages instead.
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+
 # Workers sends no content type for these files.
 /uebungsanleitungen/*.sb2
   Content-Type: application/octet-stream

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import type { AstroIntegration } from 'astro';
 import { parse } from 'yaml';
 
-/** Folders whose files (pictures, downloads, demos) are published next to the page they belong to. */
+/** Folders whose files (texts, pictures, downloads, demos) are published next to the page they belong to. */
 const FOLDERS = [
   { url: '/uebungsanleitungen/', dir: 'src/content/uebungen/' },
   { url: '/', dir: 'src/content/seiten/' },
@@ -15,6 +15,7 @@ const PRIVATE = /[\\/]seiten[\\/]bilder([\\/]|$)/;
 
 const TYPES: Record<string, string> = {
   html: 'text/html; charset=utf-8',
+  md: 'text/markdown; charset=utf-8',
   js: 'text/javascript',
   css: 'text/css',
   svg: 'image/svg+xml',
@@ -24,8 +25,11 @@ const TYPES: Record<string, string> = {
   pdf: 'application/pdf',
 };
 
-/** One redirect per former address, plus one without .html, because GitHub Pages served both. */
-async function redirects(root: string): Promise<string[]> {
+/**
+ * Publishes the unchanged text next to its page and returns the redirects: one per former address, plus one without
+ * .html, because GitHub Pages served both, and those for ".md" appended to the address of a page.
+ */
+async function publishTexts(root: string, out: string): Promise<string[]> {
   const rules: string[] = [];
   for (const { url, dir } of FOLDERS) {
     const base = join(root, dir);
@@ -37,6 +41,12 @@ async function redirects(root: string): Promise<string[]> {
         .replaceAll('\\', '/')
         .replace(/(^|\/)index\.md$/, '$1')
         .replace(/\.md$/, '/');
+      if (!download) {
+        await cp(join(base, file), join(out, url, page, 'index.md'));
+        // Not one rule with *, because that would also match index.md itself and never end.
+        const address = encodeURI(url + page);
+        for (const from of [`${address.slice(0, -1)}.md`, `${address}.md`]) rules.push(`${from} ${address}index.md 301`);
+      }
       // A card for a PDF or a link has no page of its own. Its old address leads to the target.
       if (download) rules.push(`${encodeURI(url + page)} ${download.startsWith('http') ? download : encodeURI(url + page + download)} 301`);
       // The former news feeds.
@@ -70,9 +80,11 @@ export default function contentFiles(): AstroIntegration {
       'astro:server:setup': ({ server }) => {
         server.middlewares.use((request, response, next) => {
           const path = decodeURIComponent(new URL(request.url ?? '/', 'http://localhost').pathname);
-          if (path.includes('..') || path.endsWith('.md')) return next();
+          if (path.includes('..')) return next();
           for (const { url, dir } of FOLDERS) {
-            const file = join(root, dir, path.slice(url.length));
+            let file = join(root, dir, path.slice(url.length));
+            // The text of /info/eltern/ is info/eltern.md, but is published as /info/eltern/index.md.
+            if (path.endsWith('/index.md') && !existsSync(file)) file = file.replace(/[\\/]index\.md$/, '.md');
             if (!path.startsWith(url) || PRIVATE.test(file) || !existsSync(file) || !statSync(file).isFile()) continue;
             response.setHeader('content-type', TYPES[file.split('.').at(-1)?.toLowerCase() ?? ''] ?? 'application/octet-stream');
             createReadStream(file).pipe(response);
@@ -89,7 +101,7 @@ export default function contentFiles(): AstroIntegration {
             filter: (f) => !f.endsWith('.md') && !PRIVATE.test(f),
           });
         }
-        const rules = await redirects(root);
+        const rules = await publishTexts(root, out);
         const file = join(out, '_redirects');
         const own = (await readFile(file, 'utf8')).split('\n').filter((line) => line.trim() && !line.startsWith('#'));
         // Rules with * must come last. Cloudflare counts everything after the first one as such a rule and allows only 100.

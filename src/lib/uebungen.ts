@@ -44,6 +44,9 @@ export function neighbours(entry: Uebung) {
   return { parent, previous: pages[i - 1], next: pages[i + 1] };
 }
 
+/** Scratch, Python, Löten: what the two main topics contain. Each has its own llms.txt. */
+export const topics = all.filter((entry) => entry.id.split('/').length === 2 && isList(entry));
+
 /** Pages that get their own address. Cards for a PDF or a link do not. */
 export const pages = all.filter((entry) => !entry.data.file);
 
